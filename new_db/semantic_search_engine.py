@@ -247,7 +247,7 @@ class LocalSemanticSearchEngine:
             [{'chemical_id': 1, 'score': 0.85, 'name': '甲醛', ...}]
         """
         if not self.embeddings:
-            print("⚠️  索引为空，请先构建索引")
+            print("语义索引为空，请先构建索引")
             return []
         
         start_time = time.time()
@@ -290,7 +290,7 @@ class LocalSemanticSearchEngine:
             })
         
         elapsed_time = time.time() - start_time
-        print(f"🔍 搜索完成: 找到 {len(results)} 个结果 (耗时: {elapsed_time*1000:.0f}ms)")
+        print(f"语义搜索完成: 找到 {len(results)} 个结果 (耗时: {elapsed_time*1000:.0f}ms)")
         
         return results
     

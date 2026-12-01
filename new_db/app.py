@@ -3,13 +3,20 @@
 专业化查询界面
 """
 
-from flask import Flask, render_template, request, jsonify, send_from_directory
+from flask import Flask, render_template, request, jsonify, send_from_directory, send_file, url_for
 import pymysql
 import json
+import hmac
+import subprocess
+import tempfile
+from io import BytesIO
 from decimal import Decimal
 from datetime import datetime
 import os
+from unicodedata import normalize
 import re
+from functools import lru_cache
+from pathlib import Path
 from regulation_content_indexer import RegulationContentIndexer
 from ai_analyzer import analyze_compatibility_with_ai, extract_chapter_summary
 from smart_chapter_locator import SmartChapterLocator
@@ -62,6 +69,154 @@ def debug_search_log(message):
             f.write(f"{datetime.now().isoformat()} {message}\n")
     except Exception:
         pass
+
+
+def get_json_object():
+    data = request.get_json(silent=True)
+    return data if isinstance(data, dict) else None
+
+
+def require_admin():
+    expected_key = os.environ.get('ADMIN_API_KEY', '')
+    if not expected_key:
+        return jsonify({'error': '管理员写接口未启用，请配置ADMIN_API_KEY'}), 503
+    provided_key = request.headers.get('X-Admin-Key', '')
+    if not hmac.compare_digest(provided_key, expected_key):
+        return jsonify({'error': '管理员密钥无效'}), 401
+    return None
+
+
+def find_chemical_matches(cursor, keyword):
+    escaped_keyword = keyword.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
+    exact_token = f"%|{escaped_keyword.replace(' ', '').lower()}|%"
+
+    cursor.execute("""
+        SELECT DISTINCT c.编号, c.CAS号, c.中文名, c.英文名,
+            CASE
+                WHEN c.CAS号 = %s THEN 0
+                WHEN c.中文名 = %s THEN 1
+                WHEN c.英文名 = %s THEN 2
+                ELSE 3
+            END AS 匹配级别
+        FROM 化学品 c
+        WHERE c.CAS号 = %s
+           OR c.中文名 = %s
+           OR c.英文名 = %s
+           OR LOWER(CONCAT('|', REPLACE(COALESCE(c.英文名, ''), ' ', ''), '|')) LIKE %s ESCAPE '\\\\'
+           OR EXISTS (
+               SELECT 1 FROM 化学品别名 a
+               WHERE a.化学品编号 = c.编号 AND a.别名 = %s
+           )
+        ORDER BY 匹配级别, c.编号
+        LIMIT 11
+    """, (
+        keyword, keyword, keyword,
+        keyword, keyword, keyword, exact_token, keyword
+    ))
+    exact_matches = cursor.fetchall()
+    if exact_matches:
+        best_rank = exact_matches[0]['匹配级别']
+        return [
+            {key: row[key] for key in ('编号', 'CAS号', '中文名', '英文名')}
+            for row in exact_matches if row['匹配级别'] == best_rank
+        ], 'exact'
+
+    contains = f'%{escaped_keyword}%'
+    prefix = f'{escaped_keyword}%'
+    english_token_prefix = f"%|{escaped_keyword.lower()}%|"
+    cursor.execute("""
+        SELECT c.编号, c.CAS号, c.中文名, c.英文名,
+            CASE
+                WHEN c.中文名 LIKE %s ESCAPE '\\\\' THEN 0
+                WHEN EXISTS (
+                    SELECT 1 FROM 化学品别名 a
+                    WHERE a.化学品编号 = c.编号 AND a.别名 LIKE %s ESCAPE '\\\\'
+                ) THEN 1
+                WHEN LOWER(CONCAT('|', COALESCE(c.英文名, ''), '|')) LIKE %s ESCAPE '\\\\' THEN 2
+                WHEN c.中文名 LIKE %s ESCAPE '\\\\' THEN 3
+                WHEN EXISTS (
+                    SELECT 1 FROM 化学品别名 a
+                    WHERE a.化学品编号 = c.编号 AND a.别名 LIKE %s ESCAPE '\\\\'
+                ) THEN 4
+                ELSE 5
+            END AS 匹配级别
+        FROM 化学品 c
+        WHERE c.中文名 LIKE %s ESCAPE '\\\\'
+           OR LOWER(c.英文名) LIKE %s ESCAPE '\\\\'
+           OR c.CAS号 = %s
+           OR EXISTS (
+               SELECT 1 FROM 化学品别名 a
+               WHERE a.化学品编号 = c.编号 AND a.别名 LIKE %s ESCAPE '\\\\'
+           )
+        ORDER BY 匹配级别, c.中文名
+        LIMIT 11
+    """, (
+        prefix, prefix, english_token_prefix, contains, contains,
+        contains, contains, keyword, contains
+    ))
+    fuzzy_matches = cursor.fetchall()
+    return [
+        {key: row[key] for key in ('编号', 'CAS号', '中文名', '英文名')}
+        for row in fuzzy_matches
+    ], 'fuzzy'
+
+
+def regulation_listing_status(content, regulation_name, regulation_names):
+    lines = [line.strip() for line in content.splitlines()]
+    for index, line in enumerate(lines):
+        if regulation_name not in line:
+            continue
+        inline_status = line.split(regulation_name, 1)[1].lstrip('》：: ')
+        for status_line in [inline_status, *lines[index + 1:index + 6]]:
+            status_line = status_line.strip()
+            if not status_line:
+                continue
+            if any(other in status_line for other in regulation_names if other != regulation_name):
+                break
+            normalized_status = normalize('NFKC', status_line)
+            normalized_status = re.sub(r'^[^\w]+', '', normalized_status).strip()
+            if re.match(r'^(?:未(?:被)?(?:列入|纳入)|不(?:予)?(?:列入|纳入)|不在|不属于)', normalized_status):
+                return False
+            if normalized_status == '否':
+                return False
+            if re.match(r'^(?:已)?(?:列入|纳入)(?:$|[（(：:,，、\s\d])', normalized_status) or normalized_status == '是':
+                return True
+        return None
+    return None
+
+
+def is_regulation_listed(content, regulation_name, regulation_names):
+    """兼容旧调用方，只将明确列入状态视为真。"""
+    return regulation_listing_status(content, regulation_name, regulation_names) is True
+
+
+def word_regulation_context(chapter):
+    content = chapter['内容'] if chapter else ''
+    titles = list(dict.fromkeys(re.findall(r'《([^《》\r\n]+)》', content)))
+    cited_titles = []
+    reference_titles = {}
+    for title in titles:
+        status = regulation_listing_status(content, title, titles)
+        if status is True:
+            cited_titles.append(title)
+        if status is True:
+            catalog = re.split(r'[（(]', title, maxsplit=1)[0]
+            if catalog == '危险化学品目录':
+                reference_titles['中华人民共和国危险化学品安全法'] = title
+                reference_titles['危险化学品安全管理条例'] = title
+            elif catalog == '高毒物品目录':
+                reference_titles['使用有毒物品作业场所劳动保护条例'] = title
+    return cited_titles, reference_titles
+
+
+def ambiguous_search_response(keyword, matches, search_type):
+    return jsonify({
+        'ambiguous': True,
+        'keyword': keyword,
+        'search_type': search_type,
+        'candidates': process_results(matches[:10]),
+        'has_more': len(matches) > 10
+    })
 
 
 def get_semantic_engine():
@@ -300,14 +455,22 @@ def get_clean_lines(text):
     if not text:
         return []
 
+    raw_lines = str(text).replace('\r', '\n').split('\n')
     lines = []
-    for raw_line in str(text).replace('\r', '\n').split('\n'):
+    for idx, raw_line in enumerate(raw_lines):
         line = re.sub(r'\s+', ' ', raw_line).strip()
         if not line:
             continue
-        if re.fullmatch(r'\d+\s*[.。]?', line):
-            continue
         if re.fullmatch(r'[.。·•]+', line):
+            continue
+        # 跳过被OCR拆开的列表编号，例如单独一行的“1”下一行是“.”
+        next_non_empty = ''
+        for next_line in raw_lines[idx + 1:]:
+            normalized = re.sub(r'\s+', ' ', next_line).strip()
+            if normalized:
+                next_non_empty = normalized
+                break
+        if re.fullmatch(r'\d+', line) and re.fullmatch(r'[.。．]+', next_non_empty):
             continue
         lines.append(line)
     return lines
@@ -676,6 +839,8 @@ def build_label_data(basic_info, msds_chapters):
         'chemical_id': basic_info.get('编号'),
         'name': basic_info.get('中文名', ''),
         'cas': basic_info.get('CAS号', ''),
+        'formula': basic_info.get('分子式', ''),
+        'aliases': basic_info.get('所有别名', ''),
         'signal_word': extract_signal_word_from_chapter(chapter2_content),
         'hazard_statements': hazard_statements,
         'ghs_images': ghs_images,
@@ -704,63 +869,53 @@ def serve_msds_files(filename):
 @app.route('/api/search', methods=['POST'])
 def search():
     """搜索化学品"""
-    data = request.get_json()
-    keyword = data.get('keyword', '')
+    data = get_json_object()
+    if data is None:
+        return jsonify({'error': '请求必须是JSON对象'}), 400
+
+    keyword = data.get('keyword')
+    if not isinstance(keyword, str):
+        return jsonify({'error': '搜索关键词必须是文本'}), 400
+    keyword = keyword.strip()
     debug_search_log(f"search:start keyword={keyword!r}")
-    
+
     if not keyword:
         debug_search_log("search:empty-keyword")
         return jsonify({'error': '请输入搜索关键词'}), 400
-    
+
+    use_semantic = data.get('use_semantic', True)
+    if not isinstance(use_semantic, bool):
+        return jsonify({'error': 'use_semantic必须为布尔值'}), 400
+    selected_chemical_id = data.get('chemical_id')
+    if selected_chemical_id is not None and (
+        isinstance(selected_chemical_id, bool)
+        or not isinstance(selected_chemical_id, int)
+        or selected_chemical_id < 1
+    ):
+        return jsonify({'error': 'chemical_id必须为正整数'}), 400
+
     try:
         conn = get_db_connection()
         debug_search_log("search:db-connected")
         cursor = conn.cursor()
-        
-        # 优先精确匹配
-        cursor.execute("""
-            SELECT 编号 FROM 化学品 
-            WHERE 中文名 = %s
-               OR 英文名 = %s
-               OR CAS号 = %s
-               OR 编号 IN (
-                   SELECT 化学品编号 
-                   FROM 化学品别名 
-                   WHERE 别名 = %s
-               )
-            LIMIT 1
-        """, (keyword, keyword, keyword, keyword))
-        
-        result = cursor.fetchone()
-        debug_search_log(f"search:exact-result found={bool(result)}")
-        search_type = 'exact'
-        
-        # 如果精确匹配没找到，再进行模糊匹配（优先匹配更长、更精确的名称）
-        if not result:
-            cursor.execute("""
-                SELECT 编号, 中文名, 英文名,
-                    CASE
-                        WHEN 中文名 LIKE %s THEN LENGTH(中文名)
-                        WHEN 英文名 LIKE %s THEN LENGTH(英文名)
-                        ELSE 0
-                    END AS match_length
-                FROM 化学品 
-                WHERE 中文名 LIKE %s
-                   OR 英文名 LIKE %s
-                   OR CAS号 = %s
-                   OR 编号 IN (
-                       SELECT 化学品编号 
-                       FROM 化学品别名 
-                       WHERE 别名 LIKE %s
-                   )
-                ORDER BY match_length DESC
-                LIMIT 1
-            """, (f'%{keyword}%', f'%{keyword}%', f'%{keyword}%', f'%{keyword}%', keyword, f'%{keyword}%'))
-            
-            result = cursor.fetchone()
-            debug_search_log(f"search:fuzzy-result found={bool(result)}")
-            search_type = 'fuzzy'
-        
+        if selected_chemical_id is not None:
+            cursor.execute("SELECT 编号 FROM 化学品 WHERE 编号 = %s", (selected_chemical_id,))
+            selected_chemical = cursor.fetchone()
+            if not selected_chemical:
+                cursor.close()
+                conn.close()
+                return jsonify({'error': '化学品不存在'}), 404
+            matches = [{'编号': selected_chemical['编号']}]
+            search_type = 'selected'
+        else:
+            matches, search_type = find_chemical_matches(cursor, keyword)
+            debug_search_log(f"search:{search_type}-matches count={len(matches)}")
+        if len(matches) > 1:
+            cursor.close()
+            conn.close()
+            return ambiguous_search_response(keyword, matches, search_type)
+        result = {'编号': matches[0]['编号']} if matches else None
+
         # 如果模糊匹配也没找到，尝试提取关键词再匹配
         if not result:
             # 提取可能的化学品名称（去除常见后缀和停用词）
@@ -780,45 +935,17 @@ def search():
             
             if clean_keyword and clean_keyword != keyword and len(clean_keyword) >= 2:
                 print(f"🔍 提取关键词: '{keyword}' -> '{clean_keyword}'")
-                
-                # 用提取的关键词再次尝试精确匹配
-                cursor.execute("""
-                    SELECT 编号 FROM 化学品 
-                    WHERE 中文名 = %s
-                       OR 英文名 = %s
-                       OR CAS号 = %s
-                       OR 编号 IN (
-                           SELECT 化学品编号 
-                           FROM 化学品别名 
-                           WHERE 别名 = %s
-                       )
-                    LIMIT 1
-                """, (clean_keyword, clean_keyword, clean_keyword, clean_keyword))
-                
-                result = cursor.fetchone()
-                
-                # 如果还是没找到，再模糊匹配
-                if not result:
-                    cursor.execute("""
-                        SELECT 编号 FROM 化学品 
-                        WHERE 中文名 LIKE %s
-                           OR 英文名 LIKE %s
-                           OR CAS号 = %s
-                           OR 编号 IN (
-                               SELECT 化学品编号 
-                               FROM 化学品别名 
-                               WHERE 别名 LIKE %s
-                           )
-                        LIMIT 1
-                    """, (f'%{clean_keyword}%', f'%{clean_keyword}%', clean_keyword, f'%{clean_keyword}%'))
-                    
-                result = cursor.fetchone()
-                
+                matches, _ = find_chemical_matches(cursor, clean_keyword)
+                if len(matches) > 1:
+                    cursor.close()
+                    conn.close()
+                    return ambiguous_search_response(clean_keyword, matches, 'keyword_extraction')
+                result = {'编号': matches[0]['编号']} if matches else None
                 if result:
                     debug_search_log("search:keyword-extraction-hit")
                     search_type = 'keyword_extraction'
-        
-        if not result:
+
+        if not result and use_semantic:
             semantic_instance = get_semantic_engine()
             debug_search_log(f"search:semantic-instance available={bool(semantic_instance)}")
 
@@ -828,18 +955,19 @@ def search():
                 debug_search_log(f"search:semantic-results count={len(semantic_results) if semantic_results else 0}")
                 
                 if semantic_results:
-                    # 如果找到多个结果，显示最佳匹配
-                    best_match = semantic_results[0]
-                    chemical_id = best_match['chemical_id']
-                    search_type = 'semantic'
-                    
-                    if len(semantic_results) > 1:
-                        print(f"🤖 语义搜索找到 {len(semantic_results)} 个候选:")
-                        for i, r in enumerate(semantic_results, 1):
-                            print(f"   {i}. {r['name']} (相似度: {r['score']:.3f})")
-                        print(f"   选择最佳匹配: {best_match['name']}")
-                    else:
-                        print(f"🤖 使用语义搜索找到: {best_match['name']} (相似度: {best_match['score']:.3f})")
+                    semantic_candidates = [
+                        {
+                            '编号': item['chemical_id'],
+                            'CAS号': item.get('cas'),
+                            '中文名': item.get('name'),
+                            '英文名': item.get('english_name'),
+                            '语义相似度': item.get('score')
+                        }
+                        for item in semantic_results
+                    ]
+                    cursor.close()
+                    conn.close()
+                    return ambiguous_search_response(keyword, semantic_candidates, 'semantic')
                 else:
                     cursor.close()
                     conn.close()
@@ -849,6 +977,16 @@ def search():
                     }), 404
             else:
                 debug_search_log("search:semantic-instance unavailable")
+                cursor.close()
+                conn.close()
+                return jsonify({
+                    'error': '语义搜索未启用',
+                    'message': '请先安装语义搜索依赖并构建索引',
+                    'instructions': {
+                        'install': 'pip install sentence-transformers scikit-learn',
+                        'build': 'python build_semantic_index.py'
+                    }
+                }), 503
 
         if not result:
             cursor.close()
@@ -925,9 +1063,19 @@ def list_chemicals():
     """获取化学品列表（支持分页和搜索）"""
     try:
         # 获取分页参数
-        page = int(request.args.get('page', 1))
-        limit = int(request.args.get('limit', 100))  # 默认每页100条
+        page_value = request.args.get('page', '1')
+        limit_value = request.args.get('limit', '100')
+        try:
+            page = int(page_value)
+            limit = int(limit_value)
+        except (TypeError, ValueError):
+            return jsonify({'error': 'page和limit必须是整数'}), 400
         keyword = request.args.get('keyword', '').strip()
+
+        if page < 1:
+            return jsonify({'error': 'page必须为正整数'}), 400
+        if not 1 <= limit <= 500:
+            return jsonify({'error': 'limit必须在1到500之间'}), 400
         
         # 计算偏移量
         offset = (page - 1) * limit
@@ -997,6 +1145,10 @@ def list_chemicals():
 @app.route('/api/import', methods=['POST'])
 def import_json():
     """导入JSON格式的msds数据"""
+    admin_error = require_admin()
+    if admin_error:
+        return admin_error
+
     try:
         # 检查是否有文件上传
         if 'file' not in request.files:
@@ -1011,10 +1163,17 @@ def import_json():
             return jsonify({'error': '只支持JSON文件'}), 400
         
         # 读取JSON数据
-        json_data = json.load(file)
+        try:
+            json_data = json.load(file)
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return jsonify({'error': '上传文件不是有效的UTF-8 JSON'}), 400
         
         # 验证JSON结构
-        if 'chemical_info' not in json_data or 'msds_chapters' not in json_data:
+        if (
+            not isinstance(json_data, dict)
+            or not isinstance(json_data.get('chemical_info'), dict)
+            or not isinstance(json_data.get('msds_chapters'), list)
+        ):
             return jsonify({'error': 'JSON格式不正确'}), 400
         
         conn = get_db_connection()
@@ -1154,12 +1313,18 @@ def import_json():
 @app.route('/api/delete', methods=['POST'])
 def delete_chemical():
     """删除化学品及其所有相关数据"""
+    admin_error = require_admin()
+    if admin_error:
+        return admin_error
+
     try:
-        data = request.get_json()
+        data = get_json_object()
+        if data is None:
+            return jsonify({'error': '请求必须是JSON对象'}), 400
         chemical_id = data.get('chemical_id')
         
-        if not chemical_id:
-            return jsonify({'error': '缺少化学品ID'}), 400
+        if isinstance(chemical_id, bool) or not isinstance(chemical_id, int) or chemical_id < 1:
+            return jsonify({'error': '化学品ID必须为正整数'}), 400
         
         conn = get_db_connection()
         cursor = conn.cursor()
@@ -1260,6 +1425,21 @@ def autocomplete():
 @app.route('/api/semantic-search', methods=['POST'])
 def semantic_search():
     """语义搜索API - 支持自然语言查询"""
+    data = get_json_object()
+    if data is None:
+        return jsonify({'error': '请求必须是JSON对象'}), 400
+
+    query = data.get('query')
+    if not isinstance(query, str) or not query.strip():
+        return jsonify({'error': '请输入搜索查询'}), 400
+    query = query.strip()
+    top_k = data.get('top_k', 10)
+    threshold = data.get('threshold', 0.3)
+    if isinstance(top_k, bool) or not isinstance(top_k, int) or not 1 <= top_k <= 50:
+        return jsonify({'error': 'top_k必须是1到50之间的整数'}), 400
+    if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not 0 <= threshold <= 1:
+        return jsonify({'error': 'threshold必须在0到1之间'}), 400
+
     semantic_instance = get_semantic_engine()
     if not semantic_instance:
         return jsonify({
@@ -1270,14 +1450,6 @@ def semantic_search():
                 'build': 'python build_semantic_index.py'
             }
         }), 503
-    
-    data = request.get_json()
-    query = data.get('query', '')
-    top_k = data.get('top_k', 10)
-    threshold = data.get('threshold', 0.3)
-    
-    if not query:
-        return jsonify({'error': '请输入搜索查询'}), 400
     
     try:
         # 执行语义搜索
@@ -1400,7 +1572,8 @@ def get_regulations(chemical_id):
         chapter15 = next((ch for ch in chapters if ch['章节序号'] == 15), None)
         if chapter15:
             content = chapter15['内容']
-            
+            regulation_names = [name.strip('《》') for name in regulation_mapping['regulation_catalog_mapping']]
+
             # 解析法规列入状态
             for regulation_name, regulation_info in regulation_mapping['regulation_catalog_mapping'].items():
                 # 去掉书名号，用于匹配
@@ -1408,17 +1581,7 @@ def get_regulations(chemical_id):
                 
                 # 检查是否列入该法规
                 if clean_name in content:
-                    # 查找"列入"状态
-                    lines = content.split('\n')
-                    is_listed = False
-                    for i, line in enumerate(lines):
-                        if clean_name in line:
-                            # 在后面几行内查找"列入"
-                            for j in range(i, min(i+5, len(lines))):
-                                if '列入' in lines[j]:
-                                    is_listed = True
-                                    break
-                            break
+                    is_listed = regulation_listing_status(content, clean_name, regulation_names)
                     
                     if is_listed:
                         for file_path in regulation_info['files']:
@@ -1608,20 +1771,30 @@ def get_regulations(chemical_id):
                 
                 # 使用索引搜索相关法规
                 content_matches = regulation_indexer.search_by_keywords(keywords, max_results=10)
+                cited_titles, reference_titles = word_regulation_context(chapter15)
+                content_matches += regulation_indexer.search_word_regulations(
+                    chemical.get('CAS号'), cited_titles, reference_titles
+                )
                 
                 # 添加内容匹配的法规（优先级4）
                 for match in content_matches:
                     file_path = match['file']
                     # 避免重复添加已匹配的法规
                     if not any(r['file'] == file_path for r in matched_regulations):
-                        matched_regulations.append({
+                        regulation = {
                             'file': file_path,
                             'name': match['title'] or os.path.basename(file_path).replace('.pdf', ''),
                             'reason': match['reason'],
                             'priority': 4,  # 内容匹配优先级为4（低于配置匹配）
                             'category': match.get('category', '内容推荐'),
-                            'score': match.get('score', 0)  # 保留匹配分数
-                        })
+                            'score': match.get('score', 0),  # 保留匹配分数
+                            'format': match.get('format', 'pdf')
+                        }
+                        if file_path.startswith('word/'):
+                            regulation['download_url'] = url_for(
+                                'serve_regulation_word', filepath=file_path.removeprefix('word/')
+                            )
+                        matched_regulations.append(regulation)
             except Exception as e:
                 print(f"⚠️  内容匹配失败: {e}")
                 # 内容匹配失败不影响其他匹配，继续执行
@@ -1653,15 +1826,174 @@ def serve_regulation_pdf(filepath):
     try:
         # 法规PDF文件在化学品法规pdf文件夹中
         regulation_folder = os.path.join(os.path.dirname(__file__), '化学品法规pdf')
-        return send_from_directory(regulation_folder, filepath)
+        return send_from_directory(regulation_folder, filepath, as_attachment=request.args.get('download') == '1')
     except FileNotFoundError:
         return jsonify({'error': 'PDF文件未找到'}), 404
+
+
+@app.route('/regulation-word/<path:filepath>')
+def serve_regulation_word(filepath):
+    """提供安全生产条例目录中的DOC和DOCX法规文件"""
+    if os.path.splitext(filepath)[1].lower() not in ('.doc', '.docx'):
+        return jsonify({'error': '只支持DOC和DOCX法规文件'}), 404
+    regulation_folder = os.path.join(os.path.dirname(__file__), '安全生产条例')
+    return send_from_directory(regulation_folder, filepath, as_attachment=request.args.get('download') == '1')
+
+
+@lru_cache(maxsize=1)
+def get_document_file_catalog():
+    """收集法规、名录和协议目录中的 PDF、DOC、DOCX 文件。"""
+    root = Path(__file__).resolve().parent
+    sources = (
+        ('化学品法规pdf', '法规PDF', 'serve_regulation_pdf', 'filepath', False),
+        ('pdf', 'PDF名录', 'serve_pdf', 'filename', False),
+        ('协议pdf', '协议与声明', 'serve_agreement_pdf', 'filename', False),
+        ('安全生产条例', '安全生产条例', 'serve_regulation_word', 'filepath', True)
+    )
+    allowed_extensions = {'.pdf', '.doc', '.docx'}
+    files = []
+    format_counts = {'pdf': 0, 'doc': 0, 'docx': 0}
+
+    for folder_name, source_name, endpoint, url_parameter, supports_word_preview in sources:
+        source_folder = root / folder_name
+        if not source_folder.is_dir():
+            continue
+        for path in source_folder.rglob('*'):
+            if not path.is_file() or path.suffix.lower() not in allowed_extensions:
+                continue
+            if path.name.startswith('~$'):
+                continue
+
+            relative_path = path.relative_to(source_folder).as_posix()
+            extension = path.suffix.lower()[1:]
+            file_url = url_for(endpoint, **{url_parameter: relative_path})
+            preview_url = None
+            if supports_word_preview:
+                preview_url = url_for('preview_word_document', filepath=relative_path)
+
+            files.append({
+                'title': path.stem,
+                'name': path.name,
+                'format': extension,
+                'source': source_name,
+                'relative_path': relative_path,
+                'view_url': file_url,
+                'preview_url': preview_url,
+                'download_url': f'{file_url}?download=1'
+            })
+            format_counts[extension] += 1
+
+    files.sort(key=lambda item: (item['title'].casefold(), item['source'], item['relative_path'].casefold()))
+    return files, format_counts
+
+
+@app.route('/api/regulation-files', methods=['GET'])
+def list_regulation_files():
+    """分页列出法规、名录、协议目录中的 PDF、DOC 和 DOCX。"""
+    try:
+        page = int(request.args.get('page', '1'))
+        per_page = int(request.args.get('per_page', '25'))
+    except (TypeError, ValueError):
+        return jsonify({'error': 'page和per_page必须是整数'}), 400
+
+    if page < 1:
+        return jsonify({'error': 'page必须为正整数'}), 400
+    if not 1 <= per_page <= 100:
+        return jsonify({'error': 'per_page必须在1到100之间'}), 400
+
+    file_format = request.args.get('format', 'all').strip().lower()
+    if file_format not in {'all', 'pdf', 'doc', 'docx'}:
+        return jsonify({'error': 'format只支持all、pdf、doc、docx'}), 400
+
+    keyword = request.args.get('keyword', '').strip().casefold()
+    all_files, format_counts = get_document_file_catalog()
+    files = [
+        item for item in all_files
+        if (file_format == 'all' or item['format'] == file_format)
+        and (not keyword or keyword in item['name'].casefold() or keyword in item['source'].casefold())
+    ]
+    total = len(files)
+    total_pages = (total + per_page - 1) // per_page
+    offset = (page - 1) * per_page
+
+    return jsonify({
+        'files': files[offset:offset + per_page],
+        'pagination': {
+            'page': page,
+            'per_page': per_page,
+            'total': total,
+            'total_pages': total_pages,
+            'has_previous': page > 1,
+            'has_next': offset + per_page < total
+        },
+        'format_counts': format_counts
+    })
+
+
+@lru_cache(maxsize=4)
+def convert_word_document_to_pdf(source_path, modified_time, file_size):
+    """使用 WPS 只读转换 Word 文件，供 PDF.js 预览。"""
+    if os.name != 'nt':
+        raise RuntimeError('Word文档在线预览需要Windows和已安装的WPS')
+
+    script = Path(__file__).with_name('preview_word_document.ps1')
+    if not script.is_file():
+        raise FileNotFoundError(f'缺少Word预览脚本: {script.name}')
+
+    with tempfile.TemporaryDirectory(prefix='chemical_document_preview_') as temporary_directory:
+        preview_path = Path(temporary_directory) / 'preview.pdf'
+        result = subprocess.run(
+            [
+                'powershell.exe', '-NoProfile', '-STA', '-ExecutionPolicy', 'Bypass',
+                '-File', str(script),
+                '-SourcePath', source_path,
+                '-OutputPath', str(preview_path)
+            ],
+            capture_output=True,
+            text=True,
+            encoding='utf-8',
+            errors='replace',
+            timeout=120
+        )
+        if result.returncode != 0 or not preview_path.is_file() or preview_path.stat().st_size == 0:
+            detail = result.stderr.strip() or result.stdout.strip() or 'WPS未生成预览文件'
+            raise RuntimeError(detail[-1000:])
+        return preview_path.read_bytes()
+
+
+@app.route('/api/regulation-file-preview/<path:filepath>', methods=['GET'])
+def preview_word_document(filepath):
+    """将 DOC/DOCX 转成临时 PDF 并以内嵌方式预览。"""
+    if os.path.splitext(filepath)[1].lower() not in ('.doc', '.docx'):
+        return jsonify({'error': '只支持DOC和DOCX预览'}), 404
+
+    source_folder = (Path(__file__).resolve().parent / '安全生产条例').resolve()
+    source_path = Path(os.path.join(source_folder, filepath)).resolve()
+    if source_folder not in source_path.parents or not source_path.is_file():
+        return jsonify({'error': 'Word文件未找到'}), 404
+
+    try:
+        stat = source_path.stat()
+        pdf_bytes = convert_word_document_to_pdf(
+            str(source_path), stat.st_mtime_ns, stat.st_size
+        )
+        return send_file(
+            BytesIO(pdf_bytes),
+            mimetype='application/pdf',
+            download_name=f'{source_path.stem}.pdf',
+            conditional=False
+        )
+    except Exception as error:
+        return jsonify({'error': f'Word预览生成失败: {error}'}), 500
 
 @app.route('/pdf/<path:filename>')
 def serve_pdf(filename):
     """提供PDF文件访问"""
     try:
-        return send_from_directory(app.config['PDF_FOLDER'], filename)
+        return send_from_directory(
+            app.config['PDF_FOLDER'], filename,
+            as_attachment=request.args.get('download') == '1'
+        )
     except FileNotFoundError:
         return jsonify({'error': 'PDF文件未找到'}), 404
 
@@ -1670,18 +2002,25 @@ def serve_agreement_pdf(filename):
     """提供协议PDF文件访问"""
     try:
         agreement_folder = os.path.join(os.path.dirname(__file__), '协议pdf')
-        return send_from_directory(agreement_folder, filename)
+        return send_from_directory(
+            agreement_folder, filename,
+            as_attachment=request.args.get('download') == '1'
+        )
     except FileNotFoundError:
         return jsonify({'error': '协议文件未找到'}), 404
 
 @app.route('/api/search-multiple', methods=['POST'])
 def search_multiple():
     """多化学品查询接口（通过化学品ID）"""
-    data = request.get_json()
-    chemical_ids = data.get('chemical_ids', [])
+    data = get_json_object()
+    if data is None:
+        return jsonify({'error': '请求必须是JSON对象'}), 400
+    chemical_ids = data.get('chemical_ids')
     
-    if not chemical_ids:
+    if not isinstance(chemical_ids, list) or not chemical_ids:
         return jsonify({'error': '请提供化学品ID列表'}), 400
+    if any(isinstance(chemical_id, bool) or not isinstance(chemical_id, int) or chemical_id < 1 for chemical_id in chemical_ids):
+        return jsonify({'error': '化学品ID列表只能包含正整数'}), 400
     
     try:
         conn = get_db_connection()
@@ -1746,11 +2085,15 @@ def check_compatibility():
     """多化学品共存禁忌分析接口"""
     import re
     
-    data = request.get_json()
-    chemical_ids = data.get('chemical_ids', [])
+    data = get_json_object()
+    if data is None:
+        return jsonify({'error': '请求必须是JSON对象'}), 400
+    chemical_ids = data.get('chemical_ids')
     
-    if len(chemical_ids) < 2:
+    if not isinstance(chemical_ids, list) or len(chemical_ids) < 2:
         return jsonify({'error': '至少需要2个化学品进行共存分析'}), 400
+    if any(isinstance(chemical_id, bool) or not isinstance(chemical_id, int) or chemical_id < 1 for chemical_id in chemical_ids):
+        return jsonify({'error': '化学品ID列表只能包含正整数'}), 400
     
     try:
         conn = get_db_connection()
@@ -2008,11 +2351,15 @@ def match_substance_name(substance, chemical_name, chemical_english, cas_number,
 @app.route('/api/compatibility-ai', methods=['POST'])
 def check_compatibility_ai():
     """AI驱动的化学品共存禁忌分析"""
-    data = request.get_json()
-    chemical_ids = data.get('chemical_ids', [])
+    data = get_json_object()
+    if data is None:
+        return jsonify({'error': '请求必须是JSON对象'}), 400
+    chemical_ids = data.get('chemical_ids')
     
-    if len(chemical_ids) < 2:
+    if not isinstance(chemical_ids, list) or len(chemical_ids) < 2:
         return jsonify({'error': '至少需要2个化学品进行AI分析'}), 400
+    if any(isinstance(chemical_id, bool) or not isinstance(chemical_id, int) or chemical_id < 1 for chemical_id in chemical_ids):
+        return jsonify({'error': '化学品ID列表只能包含正整数'}), 400
     
     try:
         conn = get_db_connection()
@@ -2096,7 +2443,9 @@ def check_compatibility_ai():
         return jsonify({'error': f'AI分析失败: {str(e)}'}), 500
 
 if __name__ == '__main__':
+    debug = os.environ.get('FLASK_DEBUG', '').strip().lower() in ('1', 'true', 'yes')
+    port = int(os.environ.get('PORT', '5002'))
     print("[*] 易链危化品智能查询系统")
-    print("[*] 访问地址: http://localhost:5001")
-    app.run(host='0.0.0.0', port=5001, debug=True)
+    print(f"[*] 访问地址: http://localhost:{port}")
+    app.run(host='0.0.0.0', port=port, debug=debug)
 

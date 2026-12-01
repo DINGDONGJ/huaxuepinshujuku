@@ -14,7 +14,7 @@ import os
 # AI后端配置 - 选择使用哪个后端
 # ============================================================================
 # 可选值: "ollama", "siliconflow", "openai"
-AI_BACKEND = os.environ.get("AI_BACKEND", "ollama")  # 默认使用本地部署
+AI_BACKEND = os.environ.get("AI_BACKEND", "siliconflow")  # 默认使用硅基流动
 
 # ============================================================================
 # Ollama 本地配置（推荐，免费且隐私安全）
@@ -29,16 +29,16 @@ OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5:7b")  # 推荐模型
 # - mistral:7b       (快速响应)
 
 # ============================================================================
-# 硅基流动API配置（云端，需要API Key，测试用）
+# 硅基流动API配置（云端，需要API Key）
 # ============================================================================
-SILICONFLOW_API_KEY = os.environ.get("SILICONFLOW_API_KEY", "your_key")
+SILICONFLOW_API_KEY = os.environ.get("SILICONFLOW_API_KEY", "sk-qmquiwutnqvgxmbivsqrnpunwnnmufnpbdptwiqnfczqtpfp")
 SILICONFLOW_API_BASE = "https://api.siliconflow.cn/v1"
-SILICONFLOW_MODEL = "Qwen/QwQ-32B"  # 云端推理模型
+SILICONFLOW_MODEL = "deepseek-ai/DeepSeek-V4-Flash"  # 云端推理模型
 
 # ============================================================================
 # OpenAI兼容API配置（可用于其他兼容服务，测试用）
 # ============================================================================
-OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "your_key")
+OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
 OPENAI_API_BASE = os.environ.get("OPENAI_API_BASE", "https://api.openai.com/v1")
 OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-3.5-turbo")
 
@@ -92,6 +92,13 @@ def call_ai_api(messages, temperature=0.7, max_tokens=5000, timeout=None, retry_
         retry_count: 重试次数（默认2次）
     """
     config = get_api_config()
+    if AI_BACKEND in ("siliconflow", "openai") and not config['api_key']:
+        key_name = 'SILICONFLOW_API_KEY' if AI_BACKEND == 'siliconflow' else 'OPENAI_API_KEY'
+        return {
+            'success': False,
+            'error': f"未配置{config['name']}API密钥，请设置环境变量 {key_name}"
+        }
+
     url = f"{config['api_base']}/chat/completions"
     
     # 构建请求头

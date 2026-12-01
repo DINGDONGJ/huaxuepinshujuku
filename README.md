@@ -9,7 +9,7 @@
 - 基于 MSDS 内容的法规推荐
 - 多化学品共存风险分析
 - 可选的 AI 相容性分析
-- 可选的本地语义搜索
+- 未命中精确或模糊数据库结果时自动回退到本地语义搜索
 - 可选的 MSDS 爬取和入库
 
 这份 README 按仓库当前代码和数据状态整理，不以旧文档描述为准。
@@ -20,7 +20,7 @@
 
 - Web 服务入口：`new_db/app.py`
 - 前端页面：`new_db/templates/index.html`
-- 数据库结构：`new_db/init_simple_db.sql`
+- 数据库结构：`database_backup_clean_utf8.sql` 中的表结构
 - 数据库完整备份：`database_backup_clean_utf8.sql`
 - 爬虫脚本：`new_db/scrape_to_json.py`
 - 语义索引构建：`new_db/build_semantic_index.py`
@@ -34,12 +34,13 @@
 - `database_backup_clean_utf8.sql`：2609 条化学品、2609 条 MSDS 文档、41736 条 MSDS 章节
 - `new_db/化学品法规pdf`：475 个法规 PDF
 - `new_db/化学品法规md`：474 个法规 Markdown
+- `new_db/安全生产条例`：4,736 个 DOC/DOCX 法规原件，独立建立 Word 索引
 - `new_db/协议pdf`：3 个协议/声明 PDF
 
 说明：
 
 - 法规 PDF 比法规 Markdown 多 1 个，因此“法规内容索引”并未覆盖全部 PDF。
-- `new_db/semantic_cache` 当前只缓存了旧索引，不代表全量数据；启用语义搜索前建议重新构建。
+- 自动语义回退在普通搜索未命中时触发。首次触发会加载本地模型。
 
 ## 功能概览
 
@@ -51,11 +52,18 @@
 - `/api/autocomplete`：搜索建议
 - `/api/list`：分页列表
 - `/api/regulations/<chemical_id>`：法规匹配
+- `/api/regulation-files`：PDF、DOC、DOCX 文件库分页查询，支持 `page`、`per_page`、`format` 和 `keyword`
 - `/api/search-multiple`：多化学品信息查询
 - `/api/compatibility-check`：规则型相容性分析
 - `/api/compatibility-ai`：AI 相容性分析
 - `/api/import`：导入 JSON
 - `/api/delete`：删除化学品
+
+`/api/search` 对多个模糊候选返回 `ambiguous` 和候选列表，需用化学品 ID 确认；未找到数据库匹配时会自动尝试语义搜索，也可通过 `use_semantic: false` 禁用。
+
+法规内容索引继续包含 Markdown/PDF 配对资料，并单独索引 `new_db/安全生产条例` 下的 DOC 和 DOCX。Word 推荐优先匹配 MSDS 第 15 章明确标注“列入”的法规名称和名录主题；同名文件按名称分组，只返回文件名日期较新的一个版本。文件名日期不代表法规已核实现行有效。接口在 Word 法规条目增加 `format` 和 `download_url`，点击条目会下载原文件。
+
+导入和删除接口需设置 `ADMIN_API_KEY`，请求头使用 `X-Admin-Key`。未设置时写接口返回 `503`，页面在首次管理操作时提示输入密钥。
 
 ### 2. 法规匹配
 
@@ -63,16 +71,19 @@
 
 - 配置型匹配：根据 MSDS 第 2、9、11、14、15 章，从 `new_db/regulation_mapping.json` 映射法规
 - 内容型匹配：根据 `new_db/regulation_content_index.json` 的关键词倒排索引补充推荐
+- Word 法规匹配：单独读取 DOC/DOCX 索引，结合 MSDS 第 15 章已列入状态及法规名称匹配
+
+首页“文件库”可以分页检索法规 PDF、DOC、DOCX、名录副本和协议文件。PDF 通过内置查看器预览。DOC/DOCX 在 Windows 上由 WPS 临时转换为 PDF 预览，原件另有下载入口。接口返回文件格式、来源、预览地址和下载地址。
 
 ### 3. 语义搜索
 
-语义搜索是可选能力：
+普通查询未匹配数据库记录时自动尝试本地语义搜索。首次回退会加载模型，搜索依赖和本地模型文件需要事先准备：
 
 - 引擎文件：`new_db/semantic_search_engine.py`
 - 构建脚本：`new_db/build_semantic_index.py`
 - 依赖：`sentence-transformers`、`scikit-learn`
 
-如果依赖未安装，Web 服务仍可启动，但语义搜索接口会返回未启用状态。
+语义回退只影响未命中的查询。安装 `new_db/requirements.txt` 不会安装语义搜索依赖。
 
 ### 4. 爬虫与入库
 
@@ -94,7 +105,6 @@
 ├─ database_backup_clean_utf8.sql
 └─ new_db/
    ├─ app.py
-   ├─ init_simple_db.sql
    ├─ scrape_to_json.py
    ├─ ai_analyzer.py
    ├─ semantic_search_engine.py

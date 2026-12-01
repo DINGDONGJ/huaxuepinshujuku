@@ -320,6 +320,71 @@
             margin-top: 10px;
         }
 
+        .search-semantic-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 10px;
+            color: #52636b;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .search-semantic-toggle input {
+            accent-color: #667eea;
+        }
+
+        .search-candidate-panel {
+            margin-top: 18px;
+            padding: 18px;
+            border: 1px solid #d8e0e5;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .search-candidate-title {
+            margin-bottom: 8px;
+            color: #26343b;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .search-candidate-hint {
+            margin-bottom: 8px;
+            color: #667680;
+            font-size: 13px;
+        }
+
+        .search-candidate-button {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 4px;
+            border: 0;
+            border-top: 1px solid #edf0f2;
+            background: #fff;
+            color: #26343b;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .search-candidate-button:hover {
+            color: #4f5fc8;
+            background: #f8f9ff;
+        }
+
+        .search-candidate-name {
+            font-weight: 600;
+        }
+
+        .search-candidate-cas {
+            flex: 0 0 auto;
+            color: #667680;
+            font-size: 13px;
+        }
+
         /* 自动补全相关样式 */
         .search-input-wrapper {
             position: relative;
@@ -1138,6 +1203,166 @@
             box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
         }
 
+        .document-library-modal {
+            width: min(1050px, 94vw);
+            max-width: 1050px;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .document-library-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 18px 24px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .document-library-toolbar input,
+        .document-library-toolbar select {
+            min-width: 150px;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .document-library-toolbar input {
+            flex: 1;
+        }
+
+        .document-library-toolbar button,
+        .document-file-action,
+        .document-library-page-button {
+            border: 0;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .document-library-toolbar button,
+        .document-file-view {
+            color: white;
+            background: #667eea;
+        }
+
+        .document-library-summary {
+            padding: 12px 24px 4px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .document-library-list {
+            overflow: auto;
+            padding: 8px 24px 16px;
+        }
+
+        .document-library-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .document-library-icon {
+            width: 38px;
+            color: #667eea;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .document-library-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .document-library-name {
+            overflow-wrap: anywhere;
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .document-library-meta {
+            margin-top: 4px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .document-library-actions {
+            display: flex;
+            flex-shrink: 0;
+            gap: 8px;
+        }
+
+        .document-file-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #475569;
+            background: #eef2ff;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .document-library-pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 14px 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .document-library-page-button {
+            color: white;
+            background: #667eea;
+        }
+
+        .document-library-page-button:disabled {
+            color: #94a3b8;
+            background: #e2e8f0;
+            cursor: not-allowed;
+        }
+
+        .document-library-empty {
+            padding: 36px 12px;
+            color: #64748b;
+            text-align: center;
+        }
+
+        @media (max-width: 640px) {
+            .document-library-modal .modal-header {
+                padding: 16px 18px;
+            }
+
+            .document-library-toolbar,
+            .document-library-list {
+                padding-right: 16px;
+                padding-left: 16px;
+            }
+
+            .document-library-row {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .document-library-icon {
+                width: 26px;
+            }
+
+            .document-library-info {
+                flex-basis: calc(100% - 42px);
+            }
+
+            .document-library-actions {
+                margin-left: 34px;
+            }
+        }
+
         .sidebar {
             position: fixed;
             top: 0;
@@ -1434,6 +1659,7 @@
         }
 
         .label-preview-scale-box {
+            width: max-content;
             min-width: 1120px;
             display: flex;
             justify-content: center;
@@ -1441,7 +1667,7 @@
 
         .label-sheet-export {
             width: 1120px;
-            height: 800px;
+            min-height: 800px;
             padding: 18px;
             background:
                 linear-gradient(#ffffff, #ffffff) padding-box,
@@ -1455,11 +1681,10 @@
             border: 18px solid transparent;
             box-shadow: 0 18px 36px rgba(15, 23, 42, 0.16);
             color: #222;
-            overflow: hidden;
         }
 
         .label-sheet-inner {
-            height: 100%;
+            min-height: 728px;
             background: #fff;
             padding: 28px 34px 22px;
             display: flex;
@@ -1500,6 +1725,43 @@
             font-size: 22px;
             font-weight: 700;
             color: #3f3f46;
+        }
+
+        .label-basic-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+            margin-bottom: 6px;
+        }
+
+        .label-basic-card {
+            min-height: 70px;
+            border: 2px solid #1f2937;
+            background: linear-gradient(180deg, #fffef8 0%, #fff7d6 100%);
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 2px rgba(255, 212, 0, 0.35);
+        }
+
+        .label-basic-card-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #7c5a00;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        .label-basic-card-value {
+            font-size: 16px;
+            font-weight: 800;
+            color: #1f2937;
+            word-break: break-word;
+            line-height: 1.35;
         }
 
         .label-signal-word {
@@ -3543,16 +3805,18 @@
                     <i class="fas fa-brain"></i> 智能多化学品查询
                 </button>
                 <button class="list-btn" onclick="toggleSidebar()"><i class="fas fa-list"></i> 查看列表</button>
+                <button class="list-btn" onclick="openDocumentLibrary()"><i class="fas fa-folder-open"></i> 文件库</button>
             </div>
             
             <div class="search-hint">
                 <i class="fas fa-lightbulb"></i> 支持查询：中文名（如：甲醛）、英文名（如：formaldehyde）、CAS号（如：50-00-0）、别名（如：福尔马林）
             </div>
-                        <!-- 导入MSDS数据按钮已隐藏，只允许后端管理TODO
-            <button class="import-toggle-btn" onclick="toggleImport()" style="display: none;"> -->
-
-            <!-- 导入MSDS数据按钮 -->
-            <button class="import-toggle-btn" onclick="toggleImport()">
+            <label class="search-semantic-toggle">
+                <input type="checkbox" id="semanticSearchToggle" checked>
+                <span>未找到时使用语义搜索（首次可能需要加载模型）</span>
+            </label>
+            <!-- 导入MSDS数据按钮已正式隐藏，仅保留前端结构便于后续恢复 -->
+            <button class="import-toggle-btn" onclick="toggleImport()" style="display: none;">
                 <i class="fas fa-upload"></i> 导入MSDS数据
             </button>
             
@@ -3611,6 +3875,32 @@
                         取消
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="documentLibraryModal" role="dialog" aria-modal="true" aria-labelledby="documentLibraryTitle" style="display: none;" onclick="if(event.target === this) closeDocumentLibrary();">
+        <div class="modal-content document-library-modal" onclick="event.stopPropagation();">
+            <div class="modal-header">
+                <h2 id="documentLibraryTitle"><i class="fas fa-folder-open"></i> 文件库</h2>
+                <button class="modal-close" onclick="closeDocumentLibrary()" aria-label="关闭">&times;</button>
+            </div>
+            <div class="document-library-toolbar">
+                <select id="documentLibraryFormat" aria-label="文件格式" onchange="loadDocumentLibrary(1)">
+                    <option value="all">全部格式</option>
+                    <option value="pdf">PDF</option>
+                    <option value="doc">DOC</option>
+                    <option value="docx">DOCX</option>
+                </select>
+                <input id="documentLibrarySearch" type="search" placeholder="按文件名搜索" onkeydown="if(event.key === 'Enter') loadDocumentLibrary(1)">
+                <button type="button" onclick="loadDocumentLibrary(1)"><i class="fas fa-search"></i> 搜索</button>
+            </div>
+            <div class="document-library-summary" id="documentLibrarySummary" aria-live="polite">正在加载文件列表...</div>
+            <div class="document-library-list" id="documentLibraryList"></div>
+            <div class="document-library-pagination">
+                <button class="document-library-page-button" id="documentLibraryPrevious" type="button" onclick="changeDocumentLibraryPage(-1)" disabled>上一页</button>
+                <span id="documentLibraryPageInfo">第 1 / 1 页</span>
+                <button class="document-library-page-button" id="documentLibraryNext" type="button" onclick="changeDocumentLibraryPage(1)" disabled>下一页</button>
             </div>
         </div>
     </div>
@@ -3994,6 +4284,7 @@
         async function search() {
             const searchInput = document.getElementById('searchInput');
             const additionalQuery = searchInput.value.trim();
+            const useSemantic = document.getElementById('semanticSearchToggle').checked;
             
             // 判断是否有选中的化学品标签
             if (selectedChemical) {
@@ -4005,8 +4296,35 @@
                     alert('请输入搜索关键词或先选择化学品');
                     return;
                 }
-                searchWithKeyword(additionalQuery);
+                searchWithKeyword(additionalQuery, useSemantic);
             }
+        }
+
+        async function adminFetch(url, options) {
+            let key = sessionStorage.getItem('adminApiKey') || '';
+            if (!key) {
+                key = window.prompt('请输入管理员密钥') || '';
+                if (key) {
+                    sessionStorage.setItem('adminApiKey', key);
+                }
+            }
+            const send = () => fetch(url, {
+                ...options,
+                headers: {
+                    ...(options.headers || {}),
+                    ...(key ? { 'X-Admin-Key': key } : {})
+                }
+            });
+
+            let response = await send();
+            if (response.status === 401 && key) {
+                key = window.prompt('请输入管理员密钥') || '';
+                if (key) {
+                    sessionStorage.setItem('adminApiKey', key);
+                    response = await send();
+                }
+            }
+            return response;
         }
         
         // 使用化学品标签搜索
@@ -4024,6 +4342,7 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ 
                         keyword: chemical.CAS号 || chemical.中文名,
+                        chemical_id: chemical.编号,
                         additional_query: additionalQuery  // 传递额外查询词用于章节定位
                     })
                 });
@@ -4062,8 +4381,55 @@
             }
         }
         
+        function renderSearchCandidates(resultsSection, data) {
+            const panel = document.createElement('div');
+            panel.className = 'search-candidate-panel';
+
+            const title = document.createElement('div');
+            title.className = 'search-candidate-title';
+            title.textContent = data.search_type === 'semantic'
+                ? `“${data.keyword}”的语义搜索候选`
+                : `“${data.keyword}”匹配到多个化学品`;
+            panel.appendChild(title);
+
+            const hint = document.createElement('div');
+            hint.className = 'search-candidate-hint';
+            hint.textContent = data.search_type === 'semantic'
+                ? '语义匹配只用于提供候选，请确认化学品名称和 CAS 号。'
+                : '请按名称和 CAS 号确认后查看 MSDS。';
+            panel.appendChild(hint);
+
+            for (const candidate of data.candidates || []) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'search-candidate-button';
+
+                const name = document.createElement('span');
+                name.className = 'search-candidate-name';
+                name.textContent = candidate.中文名 || '未命名化学品';
+                button.appendChild(name);
+
+                const cas = document.createElement('span');
+                cas.className = 'search-candidate-cas';
+                cas.textContent = candidate.CAS号 || '无 CAS 号';
+                button.appendChild(cas);
+
+                button.addEventListener('click', () => searchWithTag(candidate, ''));
+                panel.appendChild(button);
+            }
+
+            if (data.has_more) {
+                const more = document.createElement('div');
+                more.className = 'search-candidate-hint';
+                more.textContent = '候选超过10项，请补充更完整的名称或 CAS 号。';
+                panel.appendChild(more);
+            }
+
+            resultsSection.replaceChildren(panel);
+        }
+
         // 使用关键词搜索（原有逻辑）
-        async function searchWithKeyword(keyword) {
+        async function searchWithKeyword(keyword, useSemantic = false) {
             const resultsSection = document.getElementById('resultsSection');
             currentLabelData = null;
             closeLabelPreview(true);
@@ -4074,12 +4440,14 @@
                 const response = await fetch('/api/search', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ keyword: keyword })
+                    body: JSON.stringify({ keyword: keyword, use_semantic: useSemantic })
                 });
 
                 const data = await response.json();
 
-                if (response.ok) {
+                if (response.ok && data.ambiguous) {
+                    renderSearchCandidates(resultsSection, data);
+                } else if (response.ok && data.basic_info) {
                     displayResults(data);
                     
                     // ✨ 智能章节定位功能
@@ -7095,7 +7463,7 @@
                 const formData = new FormData();
                         formData.append('file', file);
 
-                const response = await fetch('/api/import', {
+                const response = await adminFetch('/api/import', {
                     method: 'POST',
                     body: formData
                 });
@@ -7204,6 +7572,87 @@
                 .replace(/'/g, '&#39;');
         }
 
+        let documentLibraryPage = 1;
+        let documentLibraryRequest = 0;
+
+        function openDocumentLibrary() {
+            document.getElementById('documentLibraryModal').style.display = 'flex';
+            loadDocumentLibrary(1);
+        }
+
+        function closeDocumentLibrary() {
+            document.getElementById('documentLibraryModal').style.display = 'none';
+        }
+
+        function changeDocumentLibraryPage(offset) {
+            loadDocumentLibrary(documentLibraryPage + offset);
+        }
+
+        async function loadDocumentLibrary(page = documentLibraryPage) {
+            const requestId = ++documentLibraryRequest;
+            const list = document.getElementById('documentLibraryList');
+            const summary = document.getElementById('documentLibrarySummary');
+            const format = document.getElementById('documentLibraryFormat').value;
+            const keyword = document.getElementById('documentLibrarySearch').value.trim();
+            const query = new URLSearchParams({ page, per_page: '25', format, keyword });
+
+            list.innerHTML = '<div class="document-library-empty"><i class="fas fa-spinner fa-spin"></i> 正在加载...</div>';
+            try {
+                const response = await fetch(`/api/regulation-files?${query}`);
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || '文件列表加载失败');
+                if (requestId !== documentLibraryRequest) return;
+
+                documentLibraryPage = data.pagination.page;
+                const counts = data.format_counts;
+                summary.textContent = `匹配 ${data.pagination.total} 份 · 全库 PDF ${counts.pdf} · DOC ${counts.doc} · DOCX ${counts.docx}`;
+                document.getElementById('documentLibraryPageInfo').textContent =
+                    `第 ${data.pagination.page} / ${Math.max(data.pagination.total_pages, 1)} 页`;
+                document.getElementById('documentLibraryPrevious').disabled = !data.pagination.has_previous;
+                document.getElementById('documentLibraryNext').disabled = !data.pagination.has_next;
+
+                if (data.files.length === 0) {
+                    list.innerHTML = '<div class="document-library-empty">没有找到符合条件的文件</div>';
+                    return;
+                }
+
+                list.innerHTML = data.files.map(file => {
+                    const icon = file.format === 'pdf' ? 'fa-file-pdf' : 'fa-file-word';
+                    const previewUrl = file.format === 'pdf' ? file.view_url : file.preview_url;
+                    const viewAction = `<button class="document-file-action document-file-view" type="button" data-document-preview="${escapeHtml(previewUrl)}" data-document-title="${escapeHtml(file.title)}"><i class="fas fa-eye"></i> 查看</button>`;
+
+                    return `
+                        <div class="document-library-row">
+                            <div class="document-library-icon"><i class="fas ${icon}"></i></div>
+                            <div class="document-library-info">
+                                <div class="document-library-name">${escapeHtml(file.name)}</div>
+                                <div class="document-library-meta">${escapeHtml(file.source)} · ${file.format.toUpperCase()}</div>
+                            </div>
+                            <div class="document-library-actions">
+                                ${viewAction}
+                                <a class="document-file-action" href="${escapeHtml(file.download_url)}"><i class="fas fa-download"></i> 下载</a>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                list.querySelectorAll('[data-document-preview]').forEach(button => {
+                    button.addEventListener('click', () => {
+                        openDocumentPdf(button.dataset.documentPreview, button.dataset.documentTitle);
+                    });
+                });
+            } catch (error) {
+                if (requestId !== documentLibraryRequest) return;
+                summary.textContent = '文件列表加载失败';
+                list.innerHTML = `<div class="document-library-empty">${escapeHtml(error.message)}</div>`;
+            }
+        }
+
+        async function openDocumentPdf(url, title) {
+            closeDocumentLibrary();
+            await openPdfViewerUrl(url, title, `document_${url}`);
+        }
+
         function getLabelNameClass(name) {
             const length = (name || '').length;
             if (length >= 16) return 'is-very-long';
@@ -7237,6 +7686,30 @@
             `;
         }
 
+        function buildLabelBasicCardsHtml(data) {
+            const cards = [
+                {
+                    title: '分子式',
+                    value: data.formula || '暂无'
+                },
+                {
+                    title: '别名',
+                    value: data.aliases || '暂无'
+                }
+            ];
+
+            return `
+                <div class="label-basic-grid">
+                    ${cards.map(card => `
+                        <div class="label-basic-card">
+                            <div class="label-basic-card-title">${escapeHtml(card.title)}</div>
+                            <div class="label-basic-card-value">${escapeHtml(card.value)}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
         function buildLabelSheetHtml(data) {
             const hazardStatements = (data.hazard_statements && data.hazard_statements.length)
                 ? data.hazard_statements
@@ -7250,6 +7723,7 @@
                             <div class="label-sheet-meta">
                                 <h1 class="label-chemical-name ${nameClass}">${escapeHtml(data.name || '未命名化学品')}</h1>
                                 <div class="label-cas-line">CAS No.: ${escapeHtml(data.cas || '暂无')}</div>
+                                ${buildLabelBasicCardsHtml(data)}
                                 <div class="label-signal-word">${escapeHtml(data.signal_word || '危险')}</div>
                             </div>
                             <div class="label-ghs-group">
@@ -7361,7 +7835,7 @@
                 offscreen.style.left = '-20000px';
                 offscreen.style.top = '0';
                 offscreen.style.width = '1120px';
-                offscreen.style.height = '800px';
+                offscreen.style.height = 'auto';
                 offscreen.style.pointerEvents = 'none';
 
                 const clonedSheet = sourceSheet.cloneNode(true);
@@ -7369,15 +7843,18 @@
                 offscreen.appendChild(clonedSheet);
                 document.body.appendChild(offscreen);
 
+                const exportWidth = Math.ceil(clonedSheet.offsetWidth);
+                const exportHeight = Math.ceil(clonedSheet.offsetHeight);
+
                 const canvas = await html2canvas(clonedSheet, {
                     backgroundColor: '#ffffff',
                     scale: 2,
                     useCORS: true,
                     logging: false,
-                    width: 1120,
-                    height: 800,
-                    windowWidth: 1120,
-                    windowHeight: 800
+                    width: exportWidth,
+                    height: exportHeight,
+                    windowWidth: exportWidth,
+                    windowHeight: exportHeight
                 });
 
                 const link = document.createElement('a');
@@ -7698,7 +8175,7 @@
             let html = '';
             
             // 按分类显示
-            const categoryOrder = ['法规名录', 'GHS标准', '运输标准', '理化测试标准', '毒理测试标准', '环保标准', '通用法规', '内容推荐', '国家标准', '行业标准', '法律法规', '团体标准'];
+            const categoryOrder = ['法规名录', 'GHS标准', '运输标准', '理化测试标准', '毒理测试标准', '环保标准', '通用法规', '内容推荐', '国家标准', '行业标准', '法律法规', '团体标准', '安全生产条例'];
             const categoryIcons = {
                 '法规名录': 'fa-list-alt',
                 'GHS标准': 'fa-flask',
@@ -7711,7 +8188,8 @@
                 '国家标准': 'fa-flag',
                 '行业标准': 'fa-industry',
                 '法律法规': 'fa-gavel',
-                '团体标准': 'fa-users'
+                '团体标准': 'fa-users',
+                '安全生产条例': 'fa-shield-alt'
             };
             
             categoryOrder.forEach(category => {
@@ -7743,17 +8221,21 @@
                             }
                         }
                         
-                        // 如果有PDF文件且当前有化学品信息，使用智能搜索；否则使用普通打开
-                        const onClickFunc = (pdfFile && currentChemicalInfo && (currentChemicalInfo.cas || currentChemicalInfo.name))
-                            ? `openPdfViewerWithSearch('${pdfFile}', '${safeName}')`
-                            : `openRegulationPDF('${safeFile}', '${safeName}')`;
+                        const isWordDocument = /\.docx?$/i.test(reg.file);
+                        const enableSmartSearch = !!(!isWordDocument && pdfFile && currentChemicalInfo && (currentChemicalInfo.cas || currentChemicalInfo.name));
+                        const regulationIcon = isWordDocument ? 'fa-file-word' : 'fa-file-pdf';
                         
                         html += `
-                            <div class="regulation-item" onclick="${onClickFunc}">
+                            <div class="regulation-item"
+                                 onclick="handleRegulationItemClick(this)"
+                                 data-reg-file="${encodeURIComponent(reg.file)}"
+                                 data-reg-name="${encodeURIComponent(reg.name)}"
+                                 data-pdf-file="${pdfFile ? encodeURIComponent(pdfFile) : ''}"
+                                 data-search-mode="${enableSmartSearch ? 'smart' : 'normal'}">
                                 <div class="regulation-item-header">
-                                    <i class="fas fa-file-pdf regulation-item-icon"></i>
+                                    <i class="fas ${regulationIcon} regulation-item-icon"></i>
                                     <span class="regulation-item-name">${reg.name}</span>
-                                    ${pdfFile && currentChemicalInfo && (currentChemicalInfo.cas || currentChemicalInfo.name) ? '<span style="font-size: 10px; color: #667eea; margin-left: 5px;">[智能搜索]</span>' : ''}
+                                    ${enableSmartSearch ? '<span style="font-size: 10px; color: #667eea; margin-left: 5px;">[智能搜索]</span>' : ''}
                                 </div>
                                 <div class="regulation-item-reason">${reg.reason}</div>
                             </div>
@@ -7779,16 +8261,55 @@
             }
         }
 
+        async function handleRegulationItemClick(element) {
+            try {
+                const regFile = decodeURIComponent(element.getAttribute('data-reg-file') || '');
+                const regName = decodeURIComponent(element.getAttribute('data-reg-name') || '法规文件');
+                const pdfFile = decodeURIComponent(element.getAttribute('data-pdf-file') || '');
+                const searchMode = element.getAttribute('data-search-mode') || 'normal';
+
+                if (regFile.startsWith('word/')) {
+                    const wordPath = regFile.slice('word/'.length)
+                        .split('/')
+                        .map(encodeURIComponent)
+                        .join('/');
+                    const wordWindow = window.open(`/regulation-word/${wordPath}`, '_blank');
+                    if (wordWindow) wordWindow.opener = null;
+                    return;
+                }
+
+                console.log('📄 点击法规项:', {
+                    regFile,
+                    regName,
+                    pdfFile,
+                    searchMode,
+                    currentChemicalInfo
+                });
+
+                if (searchMode === 'smart' && pdfFile) {
+                    await openPdfViewerWithSearch(pdfFile, regName);
+                } else if (regFile) {
+                    await openRegulationPDF(regFile, regName);
+                } else {
+                    showNotification('未找到可打开的PDF文件', 'warning');
+                }
+            } catch (error) {
+                console.error('法规项点击处理失败:', error);
+                showNotification('打开法规文件失败：' + error.message, 'error');
+            }
+        }
+
         // 打开法规PDF文件
         async function openRegulationPDF(filepath, name) {
+            const pdfUrl = `/regulation-pdf/${encodeURIComponent(filepath)}`;
+            return openPdfViewerUrl(pdfUrl, name, `regulation_${filepath}`);
+        }
+
+        async function openPdfViewerUrl(pdfUrl, name, cacheKey) {
             try {
                 showNotification(`正在加载法规文件: ${name}`, 'info');
-                
-                // 构建PDF URL
-                const pdfUrl = `/regulation-pdf/${encodeURIComponent(filepath)}`;
-                
-                // 记录当前PDF文件名（用于缓存）
-                currentPdfFileName = `regulation_${filepath}`;
+
+                currentPdfFileName = cacheKey;
                 
                 // 加载PDF（配置CMap支持中文）
                 const loadingTask = pdfjsLib.getDocument({
@@ -7876,7 +8397,7 @@
         // 删除化学品
         async function deleteChemical(chemicalId) {
             try {
-                const response = await fetch('/api/delete', {
+                const response = await adminFetch('/api/delete', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'

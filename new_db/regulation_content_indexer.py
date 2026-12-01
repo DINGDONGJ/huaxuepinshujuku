@@ -6,20 +6,39 @@
 import os
 import json
 import re
+import subprocess
+import tempfile
+import zipfile
 from collections import defaultdict
 from pathlib import Path
+from xml.etree import ElementTree
+from unicodedata import normalize
+
+
+OLE_HEADER = bytes.fromhex('d0cf11e0a1b11ae1')
+WORD_NAMESPACE = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 
 class RegulationContentIndexer:
     """法规内容索引器"""
     
-    def __init__(self, md_folder='化学品法规md', index_file='regulation_content_index.json'):
+    def __init__(
+        self,
+        md_folder='化学品法规md',
+        index_file='regulation_content_index.json',
+        word_folder='安全生产条例',
+        word_index_file='regulation_word_content_index.json'
+    ):
         self.md_folder = os.path.join(os.path.dirname(__file__), md_folder)
         self.index_file = os.path.join(os.path.dirname(__file__), index_file)
+        self.word_folder = Path(os.path.join(os.path.dirname(__file__), word_folder))
+        self.word_index_file = Path(os.path.join(os.path.dirname(__file__), word_index_file))
         self.index = {
             'metadata': {},  # 文件元数据
             'keyword_index': {},  # 关键词倒排索引
             'stats': {}  # 统计信息
         }
+        self.word_index = {'metadata': {}, 'keyword_index': {}}
+        self.word_titles = defaultdict(list)
     
     def build_index(self):
         """构建完整索引"""
@@ -40,6 +59,161 @@ class RegulationContentIndexer:
         self._save_index()
         print(f"✅ 索引构建完成！共索引 {len(self.index['metadata'])} 个文件")
         print(f"📊 关键词总数: {len(self.index['keyword_index'])}")
+
+    def build_word_index(self):
+        """为DOC和DOCX法规建立独立倒排索引"""
+        word_files = sorted(
+            path for path in self.word_folder.rglob('*')
+            if path.is_file() and path.suffix.lower() in ('.doc', '.docx') and not path.name.startswith('~$')
+        )
+        legacy_paths = set()
+        for path in word_files:
+            with path.open('rb') as source:
+                if path.suffix.lower() == '.doc' or source.read(len(OLE_HEADER)) == OLE_HEADER:
+                    legacy_paths.add(path.relative_to(self.word_folder).as_posix())
+        legacy_texts = self._extract_legacy_doc_texts(legacy_paths) if legacy_paths else {}
+        index = {'metadata': {}, 'keyword_index': {}, 'stats': {}}
+        errors = []
+
+        for number, path in enumerate(word_files, 1):
+            relative_path = path.relative_to(self.word_folder).as_posix()
+            index_path = f'word/{relative_path}'
+            try:
+                if relative_path not in legacy_paths:
+                    content = self._read_docx(path)
+                else:
+                    entry = legacy_texts.get(relative_path)
+                    if entry is None:
+                        raise ValueError('WPS没有返回该文档的文本')
+                    if entry.get('error'):
+                        raise ValueError(entry['error'])
+                    content = entry.get('content', '')
+                if not content.strip():
+                    raise ValueError('文档没有可索引的正文')
+
+                title = path.stem
+                index['metadata'][index_path] = {
+                    'title': title,
+                    'relative_path': relative_path,
+                    'format': path.suffix.lower()[1:],
+                    'size': len(content),
+                    'category': '安全生产条例'
+                }
+                for keyword in set(re.findall(r'(?<![\d-])\d{2,7}-\d{2}-\d(?![\d-])', content)):
+                    index['keyword_index'].setdefault(keyword, []).append(index_path)
+            except Exception as error:
+                errors.append({'file': relative_path, 'error': str(error)})
+
+            if number % 100 == 0:
+                print(f'   Word法规索引进度: {number}/{len(word_files)}')
+
+        index['stats'] = {
+            'total_files': len(index['metadata']),
+            'total_keywords': len(index['keyword_index']),
+            'categories': self._count_categories_for_index(index)
+        }
+        self._write_json_atomic(self.word_index_file, index)
+        error_file = self.word_index_file.with_name('regulation_word_import_errors.json')
+        self._write_json_atomic(error_file, errors)
+        return {
+            'source_files': len(word_files),
+            'indexed_docx': sum(item['format'] == 'docx' for item in index['metadata'].values()),
+            'indexed_doc': sum(item['format'] == 'doc' for item in index['metadata'].values()),
+            'failed_files': len(errors),
+            'keywords': len(index['keyword_index'])
+        }
+
+    def _read_docx(self, path):
+        from docx import Document
+
+        try:
+            document = Document(path)
+        except KeyError:
+            # Some packages reference a missing custom UI part but retain the complete body.
+            with zipfile.ZipFile(path) as archive:
+                body = ElementTree.fromstring(archive.read('word/document.xml')).find(f'{WORD_NAMESPACE}body')
+            if body is None:
+                raise ValueError('DOCX文档缺少正文')
+            parts = []
+            for block in body:
+                if block.tag == f'{WORD_NAMESPACE}p':
+                    text = ''.join(node.text or '' for node in block.iter(f'{WORD_NAMESPACE}t'))
+                    if text.strip():
+                        parts.append(text)
+                elif block.tag == f'{WORD_NAMESPACE}tbl':
+                    for row in block.findall(f'{WORD_NAMESPACE}tr'):
+                        cells = []
+                        for cell in row.findall(f'{WORD_NAMESPACE}tc'):
+                            cell_paragraphs = (
+                                ''.join(node.text or '' for node in paragraph.iter(f'{WORD_NAMESPACE}t'))
+                                for paragraph in cell.iter(f'{WORD_NAMESPACE}p')
+                            )
+                            cell_text = ' '.join(text for text in cell_paragraphs if text.strip())
+                            if cell_text:
+                                cells.append(cell_text)
+                        if cells:
+                            parts.append(' '.join(cells))
+            return '\n'.join(parts)
+
+        parts = [paragraph.text for paragraph in document.paragraphs if paragraph.text.strip()]
+        for table in document.tables:
+            for row in table.rows:
+                row_text = ' '.join(cell.text.strip() for cell in row.cells if cell.text.strip())
+                if row_text:
+                    parts.append(row_text)
+        return '\n'.join(parts)
+
+    def _extract_legacy_doc_texts(self, relative_paths):
+        if os.name != 'nt':
+            raise RuntimeError('读取DOC文件需要Windows和已注册的KWPS.Application')
+
+        script = Path(__file__).with_name('extract_legacy_doc_text.ps1')
+        if not script.is_file():
+            raise FileNotFoundError(f'缺少旧版Word提取脚本: {script.name}')
+
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            input_path = Path(temporary_directory) / 'legacy_doc_paths.json'
+            input_path.write_text(json.dumps(sorted(relative_paths), ensure_ascii=False), encoding='utf-8')
+            output_path = Path(temporary_directory) / 'legacy_doc_text.jsonl'
+            result = subprocess.run(
+                [
+                    'powershell.exe', '-NoProfile', '-STA', '-ExecutionPolicy', 'Bypass',
+                    '-File', str(script),
+                    '-SourceDirectory', str(self.word_folder),
+                    '-InputPath', str(input_path),
+                    '-OutputPath', str(output_path)
+                ],
+                capture_output=True,
+                text=True,
+                encoding='utf-8',
+                errors='replace',
+                timeout=1800
+            )
+            if result.returncode != 0:
+                raise RuntimeError(f'WPS提取DOC正文失败: {result.stderr[-1000:]}')
+
+            records = {}
+            with open(output_path, 'r', encoding='utf-8-sig') as source:
+                for line in source:
+                    if line.strip():
+                        record = json.loads(line)
+                        records[record['relative_path']] = record
+            return records
+
+    @staticmethod
+    def _write_json_atomic(path, value):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary_path = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                'w', encoding='utf-8', dir=path.parent, delete=False
+            ) as output:
+                temporary_path = Path(output.name)
+                json.dump(value, output, ensure_ascii=False)
+            os.replace(temporary_path, path)
+        finally:
+            if temporary_path and temporary_path.exists():
+                temporary_path.unlink()
     
     def _index_file(self, md_path):
         """索引单个文件"""
@@ -184,18 +358,68 @@ class RegulationContentIndexer:
     
     def _count_categories(self):
         """统计各分类文件数"""
+        return self._count_categories_for_index(self.index)
+
+    @staticmethod
+    def _count_categories_for_index(index):
         categories = defaultdict(int)
-        for meta in self.index['metadata'].values():
+        for meta in index['metadata'].values():
             categories[meta['category']] += 1
         return dict(categories)
     
     def load_index(self):
         """加载索引"""
-        if os.path.exists(self.index_file):
-            with open(self.index_file, 'r', encoding='utf-8') as f:
-                self.index = json.load(f)
-            return True
-        return False
+        pdf_index_file = Path(self.index_file)
+        if pdf_index_file.is_file():
+            with pdf_index_file.open(encoding='utf-8') as source:
+                self.index = json.load(source)
+
+        if self.word_index_file.is_file():
+            with self.word_index_file.open(encoding='utf-8') as source:
+                self.word_index = json.load(source)
+            self.word_titles.clear()
+            for file_path, meta in self.word_index['metadata'].items():
+                self.word_titles[self._word_title_key(meta['title'])].append(file_path)
+
+        return pdf_index_file.is_file() or self.word_index_file.is_file()
+
+    @staticmethod
+    def _word_title_key(title):
+        title = normalize('NFKC', title).strip().strip('《》')
+        return re.sub(r'\s+|_(?:\d{8})?$', '', title).casefold()
+
+    def search_word_regulations(self, cas_number, cited_titles, reference_titles, max_results=5):
+        """按 CAS、法规标题和名录提供 Word 法规参考。"""
+        matches = {}
+        metadata = self.word_index['metadata']
+
+        def add_match(file_path, score, reason):
+            meta = metadata[file_path]
+            key = self._word_title_key(meta['title'])
+            dated_suffix = re.search(r'_(\d{8})$', meta['title'])
+            file_date = dated_suffix[1] if dated_suffix else ''
+            rank = (score, file_date, file_path)
+            if key not in matches or rank > matches[key][0]:
+                matches[key] = (rank, {
+                    'file': file_path,
+                    'title': meta['title'],
+                    'score': score,
+                    'category': meta['category'],
+                    'format': meta['format'],
+                    'reason': reason
+                })
+
+        for title, catalog in reference_titles.items():
+            for file_path in self.word_titles.get(self._word_title_key(title), ()):
+                add_match(file_path, 1, f'MSDS显示列入《{catalog}》，法规主题参考')
+        for title in cited_titles:
+            for file_path in self.word_titles.get(self._word_title_key(title), ()):
+                add_match(file_path, 3, f'MSDS第15章提及《{title}》')
+        for file_path in self.word_index['keyword_index'].get(cas_number, ()):
+            add_match(file_path, 5, f'法规正文提及CAS号 {cas_number}')
+
+        ranked = sorted(matches.values(), key=lambda match: match[0], reverse=True)
+        return [match for _, match in ranked[:max_results]]
     
     def search_by_keywords(self, keywords, max_results=20):
         """根据关键词搜索法规"""
@@ -227,6 +451,7 @@ class RegulationContentIndexer:
                     'title': meta.get('title', ''),
                     'score': score,
                     'category': meta.get('category', ''),
+                    'format': meta.get('format', 'pdf'),
                     'reason': f'内容匹配度：{int(score)}个关键词'
                 })
         

@@ -1,0 +1,554 @@
+[
+  {
+    "model": "deepseek-ai/DeepSeek-V4-Pro",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"019e72139d2f61ad066454bc8b35f75d\",\"object\":\"chat.completion\",\"created\":1780030348,\"model\":\"deepseek-ai/DeepSeek-V4-Pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"OK\",\"reasoning_content\":\"我们被要求只回复OK，所以直接回复OK。\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":8,\"completion_tokens\":14,\"total_tokens\":22,\"completion_tokens_details\":{\"reasoning_tokens\":13},\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":8},\"system_fingerp"
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-V4-Flash",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"019e7213ab3d56af6bc95a8b4fcf0c7a\",\"object\":\"chat.completion\",\"created\":1780030352,\"model\":\"deepseek-ai/DeepSeek-V4-Flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"OK\",\"reasoning_content\":\"我们被要求只回复\\\"OK\\\"。用户说\\\"请只回复OK\\\"，所以我们应该只输出\\\"OK\\\"。\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":8,\"completion_tokens\":25,\"total_tokens\":33,\"completion_tokens_details\":{\"reasoning_tokens\":24},\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss"
+  },
+  {
+    "model": "Pro/moonshotai/Kimi-K2.6",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"019e7213ba010f7b5f3330a934ba5d3e\",\"object\":\"chat.completion\",\"created\":1780030356,\"model\":\"Pro/moonshotai/Kimi-K2.6\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"OK\",\"reasoning_content\":\"用户要求我只回复\\\"OK\\\"。这是一个非常简单的指令，我需要严格遵守，只回复\\\"OK\\\"这两个字，不加任何其他内容、标点或解释。\\n\\n让我确认一下：用户说\\\"请只回复OK\\\"，意思是\\\"Please only reply OK\\\"。\\n\\n所以我应该只输出：\\nOK\\n\\n不需要引号，不需要句号，不需要换行（除非必要），就是简单的\\\"OK\\\"两个字母。\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":12,\"completion_tokens\":82,\"total_tokens\":94,\"completion_t"
+  },
+  {
+    "model": "Pro/zai-org/GLM-5.1",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"019e7213c7b2f67665fb496cc7efb889\",\"object\":\"chat.completion\",\"created\":1780030359,\"model\":\"Pro/zai-org/GLM-5.1\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"OK\",\"reasoning_content\":\"1.  **分析请求：** 用户要求我*仅*回复“OK”（请只回复OK）。\\n2.  **确定约束：** 回复必须严格为“OK”，不包含任何其他内容（无标点符号，无额外词语，无解释）。\\n3.  **构思输出：** OK\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":9,\"completion_tokens\":70,\"total_tokens\":79,\"completion_tokens_details\":{\"reasoning_tokens\":69},\"prompt_tokens_details\":{\"cached_to"
+  },
+  {
+    "model": "MiniMaxAI/MiniMax-M2.5",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"019e7213d1f3593b87b72a1c3f8795e7\",\"object\":\"chat.completion\",\"created\":1780030362,\"model\":\"MiniMaxAI/MiniMax-M2.5\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\\n\\nOK\",\"reasoning_content\":\"The user says: \\\"请只回复OK\\\" which translates to \\\"Please only reply OK\\\". So they want the assistant to respond with just \\\"OK\\\". The user is asking for a single word \\\"OK\\\". There's no policy violation. It's a simple request. The assistant should comply and respond with \\\"OK\\\". There's "
+  },
+  {
+    "model": "Pro/MiniMaxAI/MiniMax-M2.5",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"019e7213d9d9e757fdfe7625d4f5c402\",\"object\":\"chat.completion\",\"created\":1780030364,\"model\":\"Pro/MiniMaxAI/MiniMax-M2.5\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\\n\\nOK\",\"reasoning_content\":\"The user says: \\\"请只回复OK\\\" which translates to \\\"Please only reply OK\\\". They want the assistant to respond only with \\\"OK\\\". The user is explicitly requesting a single-word response \\\"OK\\\". There's no policy violation. It's a simple request. The assistant should comply and respond "
+  },
+  {
+    "model": "Tongyi-MAI/Z-Image-Turbo",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "Tongyi-MAI/Z-Image",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "baidu/ERNIE-Image-Turbo",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "Pro/zai-org/GLM-5",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"019e7213e92f399822084ef57d637e76\",\"object\":\"chat.completion\",\"created\":1780030368,\"model\":\"Pro/zai-org/GLM-5\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"OK\",\"reasoning_content\":\"用户希望我只回复“OK”。\\n\\n1.  **分析请求：**\\n    *   输入：“请只回复OK”（请只回复OK）。\\n    *   约束：输出必须*仅*包含“OK”。\\n    *   语言：用户是用中文提问的，但请求的输出是英文的“OK”。\\n\\n2.  **确定输出：**\\n    *   目标字符串：“OK”。\\n\\n3.  **验证约束：**\\n    *   我是否包含了任何额外的标点符号？没有。\\n    *   我是否包含了任何解释？没有。\\n    *   我是否翻译了“OK”？没有，用户明确要求回复“OK”。\\n\\n4.  **最终输出生成：**\\n    "
+  },
+  {
+    "model": "Pro/moonshotai/Kimi-K2.5",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"019e7213f66879ad964d38574061e8be\",\"object\":\"chat.completion\",\"created\":1780030371,\"model\":\"Pro/moonshotai/Kimi-K2.5\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"OK\",\"reasoning_content\":\"用户要求我只回复\\\"OK\\\"。这是一个非常简单的指令，要求我确认收到或同意某个请求。\\n\\n 我需要：\\n 1. 只回复\\\"OK\\\"\\n 2. 不要添加任何其他文字、解释或格式\\n 3. 确保回复完全符合用户的要求\\n\\n 用户明确说\\\"请只回复OK\\\"，所以我应该严格遵守这个要求。\\n\\n 最终回复：OK\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":12,\"completion_tokens\":80,\"total_tokens\":92,\"completion_tokens_details\":{\"reasoni"
+  },
+  {
+    "model": "Pro/zai-org/GLM-4.7",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"019e7214011853ef6120cc0465c9ff54\",\"object\":\"chat.completion\",\"created\":1780030374,\"model\":\"Pro/zai-org/GLM-4.7\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"OK\",\"reasoning_content\":\"用户希望我只回复“OK”。这是一个简单的指令。我需要遵守它，不添加任何额外的文本或标点符号，除非“OK”本身暗示了这一点（通常它只是两个字母）。\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":9,\"completion_tokens\":43,\"total_tokens\":52,\"completion_tokens_details\":{\"reasoning_tokens\":42},\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\""
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-V3.2",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"019e7214082acb1c3cec29901daf8118\",\"object\":\"chat.completion\",\"created\":1780030376,\"model\":\"deepseek-ai/DeepSeek-V3.2\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"OK\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":8,\"completion_tokens\":1,\"total_tokens\":9,\"completion_tokens_details\":{\"reasoning_tokens\":0},\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":8},\"system_fingerprint\":\"\"}"
+  },
+  {
+    "model": "Pro/deepseek-ai/DeepSeek-V3.2",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"019e72141056443e2a3cbe5cf9d9090d\",\"object\":\"chat.completion\",\"created\":1780030378,\"model\":\"Pro/deepseek-ai/DeepSeek-V3.2\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"OK\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":8,\"completion_tokens\":1,\"total_tokens\":9,\"completion_tokens_details\":{\"reasoning_tokens\":0},\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":8},\"system_fingerprint\":\"\"}"
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-V3.1-Terminus",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"019e7214141e1663dc594e1117145068\",\"object\":\"chat.completion\",\"created\":1780030379,\"model\":\"deepseek-ai/DeepSeek-V3.1-Terminus\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"OK\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":11,\"completion_tokens\":1,\"total_tokens\":12,\"completion_tokens_details\":{\"reasoning_tokens\":0},\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":11},\"system_fingerprint\":\"\"}"
+  },
+  {
+    "model": "Pro/deepseek-ai/DeepSeek-V3.1-Terminus",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"019e72144b23884d00af3aadd4cf21fd\",\"object\":\"chat.completion\",\"created\":1780030393,\"model\":\"Pro/deepseek-ai/DeepSeek-V3.1-Terminus\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"OK\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":11,\"completion_tokens\":1,\"total_tokens\":12,\"completion_tokens_details\":{\"reasoning_tokens\":0},\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":11},\"system_fingerprint\":\"\"}"
+  },
+  {
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"chatcmpl-b6e39c59bde883f2\",\"object\":\"chat.completion\",\"created\":1780030417,\"model\":\"Qwen/Qwen3.6-35B-A3B\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"Here's a thinking process:\\n\\n1\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":14,\"completion_tokens\":8,\"total_tokens\":22},\"system_fingerprint\":\"\"}"
+  },
+  {
+    "model": "Qwen/Qwen3.6-27B",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"chatcmpl-8a6268074b657bac\",\"object\":\"chat.completion\",\"created\":1780030400,\"model\":\"Qwen/Qwen3.6-27B\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"Here's a thinking process:\\n\\n1\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":14,\"completion_tokens\":8,\"total_tokens\":22},\"system_fingerprint\":\"\"}"
+  },
+  {
+    "model": "Qwen/Qwen3.5-397B-A17B",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"019e72146a726116c3c7d1ea7bb0d4fe\",\"object\":\"chat.completion\",\"created\":1780030401,\"model\":\"Qwen/Qwen3.5-397B-A17B\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\\n\\nOK\",\"reasoning_content\":\"Thinking Process:\\n\\n1.  **Analyze the Request:**\\n    *   Input: \\\"请只回复 OK\\\" (Please reply only OK).\\n    *   Constraint: \\\"只回复\\\" (only reply).\\n    *   Target Content: \\\"OK\\\".\\n\\n2.  **Determine the appropriate response:**\\n    *   The user explicitly instructs me to reply *only* wit"
+  },
+  {
+    "model": "Qwen/Qwen3.5-122B-A10B",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"chatcmpl-a223d82fdefbfbbe\",\"object\":\"chat.completion\",\"created\":1780030418,\"model\":\"Qwen/Qwen3.5-122B-A10B\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"Thinking Process:\\n\\n1.  **\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":14,\"completion_tokens\":8,\"total_tokens\":22},\"system_fingerprint\":\"\"}"
+  },
+  {
+    "model": "Qwen/Qwen3.5-35B-A3B",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"chatcmpl-a02e17e5df3624fb\",\"object\":\"chat.completion\",\"created\":1780031113,\"model\":\"Qwen/Qwen3.5-35B-A3B\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"Thinking Process:\\n\\n1.  **\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":14,\"completion_tokens\":8,\"total_tokens\":22},\"system_fingerprint\":\"\"}"
+  },
+  {
+    "model": "Qwen/Qwen3.5-27B",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"chatcmpl-b35de4bccc822dbf\",\"object\":\"chat.completion\",\"created\":1780030732,\"model\":\"Qwen/Qwen3.5-27B\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"Thinking Process:\\n\\n1.  **\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":14,\"completion_tokens\":8,\"total_tokens\":22},\"system_fingerprint\":\"\"}"
+  },
+  {
+    "model": "Qwen/Qwen3.5-9B",
+    "status": 200,
+    "code": "",
+    "snippet": "{\"id\":\"chatcmpl-815fa74483aa8e3b\",\"object\":\"chat.completion\",\"created\":1780030420,\"model\":\"Qwen/Qwen3.5-9B\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"Thinking Process:\\n\\n1.  **\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":14,\"completion_tokens\":8,\"total_tokens\":22},\"system_fingerprint\":\"\"}"
+  },
+  {
+    "model": "Qwen/Qwen3.5-4B",
+    "status": "ERR",
+    "code": "",
+    "snippet": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='api.siliconflow.cn', port=443): Read timed out. (read timeout=40)\"))"
+  },
+  {
+    "model": "Qwen/Qwen3-VL-Embedding-8B",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-VL-Reranker-8B",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "PaddlePaddle/PaddleOCR-VL-1.5",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-R1",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Pro/deepseek-ai/DeepSeek-R1",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Pro/deepseek-ai/DeepSeek-V3",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "stepfun-ai/Step-3.5-Flash",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-VL-32B-Instruct",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-VL-32B-Thinking",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-VL-8B-Thinking",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-VL-30B-A3B-Thinking",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-Omni-30B-A3B-Thinking",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-Omni-30B-A3B-Captioner",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-OCR",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "inclusionAI/Ling-flash-2.0",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "inclusionAI/Ling-mini-2.0",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen-Image-Edit-2509",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen-Image-Edit",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen-Image",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "tencent/Hunyuan-MT-7B",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "ByteDance-Seed/Seed-OSS-36B-Instruct",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Wan-AI/Wan2.2-I2V-A14B",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "Wan-AI/Wan2.2-T2V-A14B",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "zai-org/GLM-4.5V",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "zai-org/GLM-4.5-Air",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "TeleAI/TeleSpeechASR",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "tencent/Hunyuan-A13B-Instruct",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-32B",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-14B",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-8B",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-Reranker-8B",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-Embedding-8B",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-Reranker-4B",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-Embedding-4B",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen3-Embedding-0.6B",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "THUDM/GLM-4-32B-0414",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "THUDM/GLM-Z1-9B-0414",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "THUDM/GLM-4-9B-0414",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "fnlp/MOSS-TTSD-v0.5",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "FunAudioLLM/CosyVoice2-0.5B",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "FunAudioLLM/SenseVoiceSmall",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "BAAI/bge-m3",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "netease-youdao/bce-embedding-base_v1",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "netease-youdao/bce-reranker-base_v1",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "Kwai-Kolors/Kolors",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen2.5-72B-Instruct-128K",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen2.5-72B-Instruct",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen2.5-32B-Instruct",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen2.5-14B-Instruct",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "BAAI/bge-large-en-v1.5",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "BAAI/bge-large-zh-v1.5",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "Pro/BAAI/bge-m3",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "Pro/Qwen/Qwen2.5-7B-Instruct",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "Pro/BAAI/bge-reranker-v2-m3",
+    "status": 400,
+    "code": 20012,
+    "snippet": "{\"code\":20012,\"message\":\"Model does not exist. Please check it carefully.\",\"data\":null}"
+  },
+  {
+    "model": "LoRA/Qwen/Qwen2.5-32B-Instruct",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "LoRA/Qwen/Qwen2.5-14B-Instruct",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "LoRA/Qwen/Qwen2.5-72B-Instruct",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  },
+  {
+    "model": "LoRA/Qwen/Qwen2.5-7B-Instruct",
+    "status": 403,
+    "code": 30001,
+    "snippet": "{\"code\":30001,\"message\":\"Sorry, your account balance is insufficient\",\"data\":null}"
+  }
+]

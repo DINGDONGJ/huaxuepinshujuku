@@ -17,7 +17,7 @@ echo "========================================================"
 echo ""
 echo "Starting web server..."
 echo ""
-echo "Access URL: http://localhost:5001"
+echo "Access URL: http://localhost:5002"
 echo "Database: Chemical Safety Database"
 echo ""
 echo "Press Ctrl+C to stop server"
@@ -158,4 +158,3 @@ python app.py
 echo ""
 echo "Server stopped. Press Enter to exit..."
 read
-

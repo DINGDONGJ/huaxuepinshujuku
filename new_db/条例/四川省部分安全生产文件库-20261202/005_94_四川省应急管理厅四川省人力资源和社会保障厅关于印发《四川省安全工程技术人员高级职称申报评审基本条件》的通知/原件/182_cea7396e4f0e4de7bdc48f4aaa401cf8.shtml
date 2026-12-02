@@ -1,0 +1,1407 @@
+<script type="text/javascript">
+function ContentUporNext(_nNowPageID,_target,_type){
+if(!content_str)return false;
+if(content_str.lastIndexOf("#####")==content_str.length-5){
+content_str = content_str.substring(0,content_str.length-5);
+}
+var tst = content_str.split("#####");
+for(var i=0;i<tst.length;i++){
+var iscan = tst[i].indexOf(_nNowPageID+"@@@@@");
+if(iscan != -1){
+if(i==0){///此时没有上一篇
+var prevReg = /^[PREV]|[prev]$/;
+if("PREV" !=_type){
+var content_tst = tst[i+1].split("@@@@@");
+document.write("<a href='"+content_tst[2]+"' target='"+_target+"'>"+content_tst[1]+"</a>");
+}
+}else if(i==tst.length-1){//此时没有下一篇
+if("NEXT" !=_type){
+var content_tst = tst[i-1].split("@@@@@");
+document.write("<a href='"+content_tst[2]+"' target='"+_target+"'>"+content_tst[1]+"</a>");
+}
+}else{
+if("PREV" ==_type){
+var content_up = tst[i-1].split("@@@@@");
+document.write("<a href='"+content_up[2]+"' target='"+_target+"'>"+content_up[1]+"</a>");
+}
+if("NEXT" ==_type){
+var content_next = tst[i+1].split("@@@@@");
+document.write("<a href='"+content_next[2]+"' target='"+_target+"'>"+content_next[1]+"</a>");
+}
+}
+break;
+}
+}
+}
+</script><script type="text/javascript" src='/scyjt/xzgfxwj/js/content_page.js'></script>
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="keywords" content="四川省,应急管理,应急厅,应急管理厅">
+        <meta name="description" content="四川省应急管理厅,四川应急管理,四川应急,四川应急厅 ">
+        <meta name="baidu-site-verification" content="EezwHzosVa">
+         <meta name="ContentSource" content="人事处">
+        
+<meta name="SiteName" content="四川省应急管理厅"/>
+<meta name="SiteDomain" content="yjt.sc.gov.cn"/>
+<meta name="SiteIDCode" content="5100000051"/>
+<meta name="ColumnName" content="行政规范性文件" />
+<meta name="ColumnDescription" content="行政规范性文件栏目"/>
+<meta name="ColumnKeywords" content="规范性文件,政策文件,规范性"/>
+<meta name="ColumnType" content="政策文件"/>
+<meta name="ArticleTitle" content="四川省应急管理厅四川省人力资源和社会保障厅关于印发《四川省安全工程技术人员高级职称申报评审基本条件》的通知"/>
+<meta name="PubDate" content="2026-10-27 17:49:47"/>
+<meta name="Keywords" content="四川省应急管理厅四川省人力资源和社会保障厅关于印发《四川省安全工程技术人员高级职称申报评审基本条件》的通知"/>
+<meta name="Description" content="四川省应急管理厅
+四川省人力资源和社会保障厅
+关于印发《四川省安全工程技术人员高级职称
+申报评审基本条件》的通知
+"/>
+
+<meta name="others" content="页面生成时间 2026-10-27 17:49:47" />
+<meta name="template,templategroup,version" content="97aa8f599e7c41b1b25bb7933a2c78e8,default,2.0" />
+<title>
+             行政规范性文件  
+            四川省应急管理厅
+        </title>
+        <script src="/scyjt/xhtml/./js/checkIsPcForDetail.js">
+        </script>
+<link href="/scyjt/xhtml/css/normalize.css" rel="stylesheet">
+        <link href="/scyjt/xhtml/css/default.min.css" rel="stylesheet">
+    
+        <link href="/scyjt/xhtml/css/index.min.css" rel="stylesheet">
+
+        <link href="/scyjt/xhtml/css/font-awesome.min.css" rel="stylesheet">
+
+       <link href="/scyjt/xhtml/css/froala_style.min.css" rel="stylesheet">
+
+        <base target="_blank">
+
+    </head>
+ <body style="">
+   <div class="pc">
+    <header class="top-bar-container">
+
+            <div class="top-bar-wrapper">
+                <ul class="menu-wrapper">
+                    <li>
+                        <a href="https://weibo.com/u/3881660513?refer_flag=1005055014_&is_hot=1" target="_blank">
+                            <img src="/scyjt/xhtml/./img/sina-weibo.png">
+                            官方微博
+                        </a>
+                    </li>
+                    <li class="wechat">
+                        <a>
+                            <img src="/scyjt/xhtml/./img/wechat.png">
+                            官方微信
+                            <img src="/scyjt/xhtml/./img/wechatCode.jpg" class="qr-code">
+                        </a>
+                    </li>
+                    
+                    <li>
+                      <a href="javascript:void(0)" id="zh_cn_tw" target="_self">
+                          <img src="/scyjt/xhtml/./img/chinese-simple-traditional.png">
+                            <span>简／繁</span>
+                        </a>
+                     
+                    </li>
+                      <li>
+                  <a id="toolbarCtrl" href="javascript:void(0);" onclick="openToolbar();" title="无障碍辅助工具">  <span>无障碍</span></a>
+                     
+                    </li>
+                </ul>
+                <div class="search-container">
+                  <form action="" method="get"  name="form1" target="_blank" id="form1">
+                 <input name="searchWord" type="text" id="searchWord" size="50"   placeholder="请输入关键字" class="search"/>
+                
+                    <button class="search-btn" type="submit" name="button" id="button"  onclick="checkForm();"><i class="fa fa-search"></i></button>
+                 </form>
+                </div>
+            </div>
+        </header>
+<header class="header-wrapper">
+    <div class="header-container">
+        <a href="/scyjt/index.shtml" class="logo">
+            <img src="/scyjt/xhtml/./img/logo.png" alt="四川省应急管理厅 Logo" title="四川省应急管理厅">
+        </a>
+        <div class="words">
+            <p>
+                <img src="/scyjt/xhtml/./img/word.png" style="width: 300px;" class="fr-fic fr-dib">
+            </p>
+        </div>
+    </div>
+</header>
+<nav class="nav-container" id="main_menu">
+    <ul class="nav-body">
+        <li>
+            <img src="/scyjt/xhtml/./img/china.png">
+            四川应急厅
+        </li>
+        <li>
+            <a href="/scyjt/index.shtml" style="">
+                四川应急
+            </a>
+        </li>
+        <li>
+            <a href="https://yjt.sc.gov.cn/scyjt/shengtingdongtai/list.shtml">
+             新闻动态
+            </a>
+        </li>
+        <li>
+            <a href="/scyjt/jigouzhize/list_jgzz.shtml">
+               机构职责
+            </a>
+        </li>
+        <li>
+            <a href="https://yjt.sc.gov.cn/scyjt/gongkaizhinan/govInfoPublic2.shtml">
+                政府信息公开
+            </a>
+        </li>
+        <li>
+            <a href=" https://yjt.sc.gov.cn/scyjt/anquanshengchan/list_yjgl.shtml">
+                应急管理
+            </a>
+        </li>
+        <li>
+            <a href="https://yjt.sc.gov.cn/scyjt/zaixianfangtan/list.shtml">
+               政务互动
+            </a>
+        </li>
+    </ul>
+</nav>
+
+        <section class="detail-container">
+            <div class="body-inner">
+                <nav class="nav" id="nav2">
+                    <b>
+                        当前位置：
+                    </b>
+<a href='/scyjt/index.shtml'  target="_parent">首页</a>＞<a href='https://yjt.sc.gov.cn/scyjt/gongkaizhinan/govInfoPublic2.shtml'  target="_parent">信息公开</a>＞<a href='https://yjt.sc.gov.cn/scyjt/gongkaizhinan/govInfoPublic2.shtml'  target="_parent">政府信息公开</a>＞<a href='https://yjt.sc.gov.cn/scyjt/zhengcewenjian/GovInfoPublic.shtml'  target="_parent">政策文件</a>＞<a href='/scyjt/xzgfxwj/govPublic_list1.shtml'  target="_parent"><span>行政规范性文件</span></a>
+
+                </nav>
+               <div class="topbox">
+                    <ul class="clearfix">
+                        <li><strong>索 引 号 ：</strong>
+                            <span>
+                                746916859/2023-00006
+                            </span>
+                        </li>
+                        <li><strong>公文种类：</strong><span><label title="其他">
+                                    通知
+                                </label></span></li>
+                        <li><strong>发布机构：</strong><span title="人事处">
+                                人事处
+                            </span></li>
+                        <li><strong>成文日期：</strong><span>
+                                2023-12-07
+                            </span></li>
+                        <li><strong>发布日期：</strong><span>
+                                2023-12-11
+                            </span></li>
+                        <li><strong>文  号：</strong><span class="n_wh">
+                                川应急规〔2023〕6号
+                            </span></li>
+                        <li><strong>有 效 性 ：</strong><span id="invalidTime">
+                                有效
+                            </span></li>
+                        <li class="fzrq" style="display: none;"><strong>废止日期：</strong> <span id="fzrq_Time">
+                                
+                            </span></li>
+
+                    </ul>
+
+                </div>
+                <div class="body-container">
+                    <div style="width: 78%;">
+                        <h1 class="title zc-title">
+                            四川省应急管理厅四川省人力资源和社会保障厅关于印发《四川省安全工程技术人员高级职称申报评审基本条件》的通知
+                        </h1>
+
+                        <article class="content fr-view">
+                            <p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">各市（州）应急管理局、人力资源和社会保障局，省直有关部门，有关企事业单位：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">现将《四川省安全工程技术人员高级职称申报评审基本条件》印发给你们，请认真贯彻执行。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: right; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">四川省应急管理厅	四川省人力资源和社会保障厅</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: right; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">2023年12月7日&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">四川省安全工程技术人员高级职称</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">申报评审基本条件</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">第一章&ensp; 总&ensp; 则</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第一条</span>&ensp; 为进一步深化我省职称制度改革，加快推进安全工程专业技术人才队伍建设，根据《关于深化工程技术人才职称制度改革的指导意见》（人社部发〔2019〕16号）和《四川省工程技术人员职称申报评审基本条件》（川经信规〔2022〕7号）等文件精神，结合我省实际，制定本条件。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二条</span>&ensp; 本条件适用于我省各类企事业单位从事安全工程技术工作的在职在岗专业技术人员。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">离退休人员、公务员及参照公务员法管理的事业单位人员不得参加职称评审。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三条</span>&ensp; 安全工程设初级、中级和高级职称。初级职称只设助理级，高级职称分设副高级和正高级，初级、中级、副高级、正高级职称名称依次为：助理工程师、工程师、高级工程师和正高级工程师。安全工程初级、中级职称实行以考代评的方式，不再进行相应的职称评审或认定。副高级、正高级职称采取评审方式。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第四条</span>&ensp; 安全工程技术工作是指在安全生产领域从事安全科学技术研究及应用、安全生产管理和安全技术服务等工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）安全科学技术研究及应用：指从事安全科学理论研究，安全技术标准（规程）、工法编写，安全生产领域新工艺、新技术、新材料、新设备研发，安全科学技术推广及应用等技术工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）安全生产管理：指从事安全生产技术管理、事故预防与调查评估、应急救援等技术工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）安全技术服务：指从事安全评价、认证、检测、检验，安全生产教育和培训，安全生产技术咨询服务等技术工作。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">第二章&ensp; 基本申报条件</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第五条&ensp;</span> 思想政治和职业道德要求</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）遵守中华人民共和国宪法和法律法规，贯彻落实党和国家方针政策，具有良好的职业道德和敬业精神。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）坚持德才兼备、以德为先。坚持把品德放在专业技术人员评价的首位，重点考察专业技术人员的政治立场、职业道德、职业操守、专业技术水平和履行社会责任情况，倡导诚实守信、敬业奉献。用人单位通过个人述职、考核测评、民意调查等方式全面考察专业技术人员的职业操守和从业行为，倡导科学精神，强化社会责任，坚守道德底线。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）任现职以来，申报前规定任职年限的年度考核结果均为合格以上。未建立考核机制的单位，由专业技术人员所在单位提供规定任职年限内履职情况书面说明。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）任现职期间，如有下列情况的不得申报或延迟申报：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">1.受到党纪、政务处分或治安处罚或因犯罪受到刑事处罚的专业技术人员，在处分、处罚影响期、服刑期内不得申报。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">2.对在申报评审各阶段查实的学术、业绩、经历造假等弄虚作假行为，实行“一票否决”，一经发现，取消评审资格，且从次年起3年内不得申报。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">3.申报前规定任职年限的年度考核每出现1次考核结果为基本合格及以下者，延迟1年申报。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">4.在生产经营等活动中造成重大损失，并负有技术责任或定性为主要责任人的，在影响（处罚）期内不得申报。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">5.法律法规规定的其他不得申报的情形。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第六条</span>&ensp; 高级工程师</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）学历、资历条件</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">具备下列条件之一：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">1.博士后期满合格出站，从事安全工程技术工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">2.具备博士学位，取得中级注册安全工程师或其他专业工程师职称后，从事安全工程技术工作满2年。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">3.具备硕士学位，或第二学士学位，或大学本科学历，或学士学位，取得中级注册安全工程师或其他专业工程师职称后，从事安全工程技术工作满5年。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">4.技工院校全日制预备技师（技师）毕业，取得中级注册安全工程师或其他专业工程师职称后，从事安全工程技术工作满5年。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">5.获得高级技师职业资格或职业技能等级后从事安全工程技术技能工作满4年。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）能力、业绩条件</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">1.系统掌握安全工程专业基础理论知识和专业技术知识，具有跟踪安全工程专业科技发展前沿水平的能力，熟练运用安全工程专业技术标准和规程，在安全生产领域取得重要成果。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">2.长期从事安全工程专业相关工作，业绩突出，能够独立主持（主要参与）科研项目或课题、建设重大工程项目，能够解决关键技术问题，取得了较高的社会效益或经济效益。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">3.在指导、培养中青年技术骨干方面发挥重要作用，具有指导工程师或研究生工作和学习的能力。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">4.取得中级注册安全工程师或其他专业工程师职称后，业绩、成果符合下列条件之一：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（1）获得安全生产领域发明专利1项以上（排名前3，以发明专利证书为准），或实用新型专利2项以上（排名前2，以实用新型专利证书为准）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（2）获得安全生产领域国家或省（部）级科学技术奖，或中国政府友谊奖，或天府友谊奖等奖项1项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（3）获得安全生产领域工程类国际知名奖项1项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（4）获得安全生产领域省级专利奖、优秀工程勘察设计奖、优秀工程咨询成果奖二等奖1项以上或三等奖2项以上或四川省建设工程天府杯奖（省优质工程）等专业性奖项1项以上，或中国安全生产协会安全科技进步奖等纳入科技部社会奖励名录的专业性奖项二等奖1项以上或三等奖2项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（5）参与完成的安全生产领域技术成果（排名前6），成果评价达到国内领先水平以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（6）参与编写安全生产领域国家、行业标准（规程）、工法1项以上，或主持编写地方标准（规程）、工法1项以上，或参与编写地方标准（规程）、工法2项以上（排名前6）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（7）主持完成安全生产领域省（部）级以上科研项目（课题）1项以上，或市（厅、局）级以上科研项目（课题）3项以上，并通过验收或成果评价。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（8）主持完成安全生产领域科技成果转化，取得显著的社会效益或经济效益。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（9）主持开展企业安全生产技术管理工作，创建安全生产标准化二级以上等级，或主持完成的安全技术改造工程项目经省级行业专家论证具有显著安全成效。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（10）作为主要参与人员，研究开发安全生产领域新工艺、新技术、新材料、新设备1项以上，并已开始推广应用，取得显著的社会效益或经济效益；或推广应用新工艺、新技术、新材料、新设备2项以上，经省级行业专家论证具有显著的社会效益或经济效益。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（11）参加生产安全事故等突发事件的应急救援、调查处理等技术工作，解决了关键技术问题，获得了省级以上部门表彰；主持完成的安全生产领域相关仲裁技术工作中，解决了关键技术问题2项以上，并经省级行业专家论证。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">5.论文、论著具备下列条件之一：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（1）取得中级注册安全工程师或其他专业工程师职称以来，作为第一作者或通讯作者在专业刊物上公开发表安全工程专业学术论文1篇以上；或独著（合著）出版安全工程专业著作1部，本人撰写2万字以上，且著作已正式出版。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（2）未发表论文的，应提供与安全工程专业相关，且由本人撰写代表自身专业理论水平和反映本人专业技术水平的标准（规程）、发明专利报告、科技成果评价报告、技术可行性论证报告、课题验收报告等材料2篇以上（排名前3），并经2名高级职称以上省级行业专家推荐。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第七条</span>&ensp; 正高级工程师</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）学历、资历条件</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">具备下列条件之一：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">1.具备大学本科以上学历或学士以上学位，取得高级工程师职称后，从事安全工程技术工作满5年。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">2.技工院校全日制预备技师（技师）毕业，取得高级工程师职称后，从事安全工程技术工作满5年。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">3.获得高级技师职业资格或职业技能等级后，从事安全工程技术技能工作满10年。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）能力、业绩条件</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">1.具有全面系统的安全工程专业理论和实践功底，科研水平、学术造诣或科学实践能力强，全面掌握本专业国内外前沿发展动态，具有引领本专业科技发展前沿水平的能力，取得重大理论研究成果或关键技术突破，或在安全生产领域取得创新性研究成果，推动了本专业发展。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">2.长期从事安全工程专业工作，业绩突出，能够主持完成本专业领域重大项目，能够解决重大技术问题或掌握关键核心技术，取得了显著的社会效益或经济效益。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">3.在安全生产领域具有较高的知名度和影响力，在突破关键核心技术或自主创新方面作出突出贡献，发挥了较强的引领和示范作用。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">4.具有指导安全工程高级工程师的能力和培养、指导研究生的能力，以及组建和指挥跨单位团队的能力。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">5.取得高级工程师职称后，业绩、成果符合下列条件之一：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（1）获得安全生产领域国家科学技术奖二等奖以上奖项，或中国政府友谊奖等奖项1项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（2）获得安全生产领域省（部）级科学技术奖一等奖1项或二等奖2项以上，或天府友谊奖、四川省科技杰出贡献奖等奖项1项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（3）在全省安全生产领域内享有较高声誉和知名度，获得省（部）级以上专家称号或被纳入省（部）级以上人才计划等。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（4）主持开发、研制的安全生产领域新工艺、新技术、新材料、新设备等市场前景好，纳税额1000万元以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（5）获得安全生产领域国家级优质工程奖、优秀工程勘察设计奖、优秀工程咨询成果奖、中国建设工程鲁班奖、中国土木工程詹天佑奖等奖项1项以上，或省级专利奖、优秀工程勘察设计奖、优秀工程咨询成果奖一等奖1项以上或二等奖2项以上或三等奖3项以上，或中国安全生产协会安全科技进步奖等纳入科技部社会奖励名录的专业性奖项一等奖1项以上或二等奖2项以上或三等奖3项以上，或四川省建设工程天府杯奖（省优质工程）等专业性奖项2项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（6）产品技术开发、升级、换代适应市场需求，经省（部）级产品技术鉴定，其主要技术指标达到国际先进或国内领先水平。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（7）获得安全生产领域国家发明专利2项以上（排名前2，以发明专利证书为准）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（8）主持编写安全生产领域国家标准（规程）、工法1项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（9）主持完成安全生产领域国家级科研项目（课题）1项以上，或安全生产领域省（部）级科研项目（课题）3项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">6.论文、论著具备下列条件之一：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（1）任高级工程师以来，作为第一作者或通讯作者在专业刊物上公开发表安全工程专业学术论文2篇以上，或独著（合著）出版本专业著作1部、本人撰写5万字以上，且著作均已正式出版。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（2）在安全工程专业技术岗位上业绩和成果特别突出，未发表论文或论文发表数量不足2篇或未出版著作的人员，应提供本人作为主要参与人员（排名前2）为解决复杂疑难技术问题而撰写的较高水平的标准（规程）、发明专利报告、科技成果评价报告、技术可行性论证报告、课题验收报告等材料4篇以上（已公开发表1篇第一作者论文可只提供2篇），并经2名正高级职称省级行业专家推荐。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第八条&ensp; </span>任现职期间，符合以下条件之一的，且年度考核均为合格以上的专业技术人才，可提前1年申报高一级职称：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）参加援彝援藏服务期满1年以上的。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）88个脱贫县外的专业技术人才，任现职务期间到88个脱贫县服务满1年或与88个脱贫县企事业单位建立3年以上支援服务关系或参加乡村振兴工作，取得显著成效的。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）在基层工作的普通高校毕业生，首次申报评审职称的。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）在民族地区、艰苦边远地区和88个脱贫县连续工作4年以上且考核合格的。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（五）获得工程类专业学位的。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">同时符合两项以上条件的，提前申报年限不能累计计算。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第九条</span>&ensp; 在基层工作累计满25年且年度考核均为合格以上的专业技术人才，可降低一个学历等次申报评审高级职称。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十条</span>&ensp; 海外归国人员、党政机关交流或部队转业安置到企事业单位从事安全工程技术工作的人员，首次申报职称时可根据专业水平和工作业绩并参照同类人员评审标准，直接申报相应职称。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十一条</span>&ensp; 对职称外语、计算机应用能力考试不作统一要求，由用人单位自主确定。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十二条&ensp; </span>任现职期间，按照《专业技术人员继续教育规定》（人力资源社会保障部令第25号）、《关于〈专业技术人员继续教育规定〉的贯彻实施意见》（川人社发〔2016〕20号）等文件要求，结合专业技术工作实际需要，参加继续教育。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">第三章&ensp; 破格申报条件</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十三条</span>&ensp; 从事安全工程技术工作，确有真才实学、成绩显著、贡献突出，且具备下列条件之一者，可不受学历、资历、层级限制，破格申报评审高级工程师。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）获得安全生产领域省（部）级科学技术奖二等奖1项以上奖项，或四川省专利奖二等奖2项以上奖项。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）获得安全生产领域发明专利1项以上（排名前3，以发明专利证书为准），经推广应用取得显著的经济效益和社会效益，创造税收1000万元以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）从事安全工程技术工作期间，获得全国技术能手、天府工匠、天府质量奖、四川技能大师、中国质量提名奖，或担任国家级技能大师工作室领办人，国家级质检中心学术带头人，或获得世界技能大赛铜牌以上奖励，或获得国家级一类技能竞赛前5名（双人赛项前3名、三人赛项前2名）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）获得“全国应急管理系统一级英雄模范”“全国应急管理系统二级英雄模范”荣誉称号；或承担重特大地震、地质、水旱、森林草原火灾等自然灾害和重特大火灾、重特大生产安全事故的应急抢险救援救灾以及重大活动安全保障等有关重大任务，成绩特别突出且个人受到省部级以上表彰。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（五）参加依法组成的较大以上生产安全事故调查组，从事技术调查、分析、论证等工作，解决事故调查中的关键性技术问题，作为生产安全事故调查处理的重要技术依据的，以市（厅）级以上行政机关证明材料为准。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（六）主持完成安全生产领域省级科研项目（课题）2项以上，取得显著经济效益和社会效益，并累计实现税收500万元以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十四条&ensp;</span> 从事安全工程技术工作，取得重大基础研究和前沿技术突破、解决重大工程建设难题，在安全工程专业技术岗位上业绩和成果特别突出，作出重大贡献，且具备下列条件之一者，可不受学历、资历、层级限制，破格申报评审正高级工程师。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）获得安全生产领域国家科学技术奖1项（排名前5），或中国专利银奖1项以上奖项（排名前5），或中国质量奖1项以上奖项（排名前5），或省（部）级科学技术奖一等奖1项或二等奖2项以上奖项（排名前3），或四川省专利奖一等奖1项或二等奖2项以上奖项（排名前3）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）获得安全生产领域发明专利1项以上（排名第1，以发明专利证书为准），经推广应用取得显著的经济效益和社会效益，创造税收3000万元以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）从事安全工程技术工作期间，获得国家或省批准的有突出贡献的中青年科学技术专家称号（含享受政府特殊津贴专家），或获得中华技能大奖称号，或获得世界技能大赛金牌，或担任世界技能大赛金奖选手技术指导专家组组长（教练组组长）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）主持安全生产领域国际标准1项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（五）主持完成安全生产领域省级科研项目（课题）2项以上，取得显著经济效益和社会效益，并累计实现税收1000万元以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十五条</span>&ensp; 不具备规定学历但业绩显著、贡献突出的，可由2名以上本专业或相近专业正高级工程师推荐破格申报高级职称。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十六条</span>&ensp; 取得非工程系列高级职称的专业技术人员，取得该职称后从事安全工程技术工作满1年以上，能胜任本职工作，用人单位考核合格，可根据专业能力和取得现职称以来的相关成果，申报评审安全工程专业高级职称，申报层级不得高于其现有职称层级。同层级工作年限可以合并计算。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十七条</span>&ensp; 国家和我省有其他相关职称申报评审破格规定的，从其规定。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">第四章&ensp; 答&ensp; 辩</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十八条&ensp;</span> 安全工程高级职称评审应组织同行专家进行全员答辩。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">第五章&ensp; 附&ensp; 则</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十九条</span>&ensp; 本条件作为申报四川省安全工程专业高级职称评审的基本条件，不作为评审结果的直接依据，有关市（州）和单位，可根据各地、各单位产业发展和人才队伍建设需要，研究制定适用于本地、本单位的职称评审或推荐标准条件，但均不得低于本标准条件和国家标准。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十条</span>&ensp; 以中级注册安全工程师职业资格申报的企业人员，需在本单位注册且申报职称时在注册有效期内；未注册的事业单位在编人员，需提供从事专业技术工作相关证明材料。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十一条</span>&ensp; 本条件中涉及的业绩、成果、论文论著等均须与安全工程技术工作相关且为任现职以来取得，并需提供相应的佐证材料。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十二条&ensp;</span> 国家、省、市（厅、局）科研项目（课题）级别的划分参照项目批准单位级别确定。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十三条</span>&ensp; 本条件中词（语）的特定解释：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）本条件中规定的学历、年限、数量、等级，凡冠有“以上”者，均包含本级。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）本条件中的“主持”是指承担该工作的第一负责人或项目（课题）负责人；“主要参与”是指项目（课题）中承担主要工作或关键性工作，或解决关键问题的研究人员；“参与”是指在项目（课题）中承担次要工作或一般性工作，或配合开展工作；“标准（规程）”“工法”是指已经发布的。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）国家科学技术奖，是指国务院设立的国家科学技术奖励（包括国家最高科学技术奖、国家自然科学奖、国家技术发明奖、国家科学技术进步奖、国际科学技术合作奖等）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">省级科学技术奖，是指省、</span><span style="font-family: 微软雅黑;">自治区、</span><span style="font-family: 微软雅黑; font-size: 12pt; text-indent: 2em;">直辖市人民政府设立的省级科学技术奖励（包括科技杰出贡献奖、杰出青年科学技术创新奖、自然科学奖、技术发明奖、科学技术进步奖、国际科学技术合作奖等）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">部级科学技术奖是指国务院有关部门根据国防、国家安全的特殊情况设立的部级科学技术奖项。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">相关奖项以获奖证书为依据。同一项目多次获奖，取最高奖项计。以单位名义获得的科技奖励不得作为个人业绩材料上报。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）国际知名奖项包括国际重大设计奖IF、IDEA、G-Mark奖项。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（五）重大损失，是指经济损失在10万元以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（六）著作是指取得ISBN统一书号，公开出版发行的专业学术专著或译著（不含科普类、手册类、论文汇编等）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（七）专业刊物是指公开发行具有国际国内刊号的专业学术刊物（不含增刊、特刊等）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（八）各类表彰、推广等，应有正式的依据。表彰应提供表彰文件和证书；推广应用须提交业务主管部门提供的文件原件或评审条件中规定的相关单位或部门所出具的相关证明。科技成果转化工作，须提供该项目验收（评价）、产生利润的账务账目、纳税证明等佐证材料。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（九）基层是指全省乡镇、脱贫县、国家和省乡村振兴重点帮扶县、民族地区〔甘孜州、阿坝州、凉山州各县（市）及其他民族自治县、少数民族待遇县〕所属有关单位。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十）省级行业专家是指我省负有安全生产监督管理职责的相关部门聘任的安全生产领域专家。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十一）“任现职以来”是指取得现有职称后从事与现有职称相关工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十二）显著的社会效益，是指成果实现了技术创新的社会价值，为社会发展作出了很大贡献，须提供有关行业、企业（3家以上）认可的改善环境、劳动、生活条件、节能、降耗等的效益证明。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十三）经济效益，是指按人均上缴利税计算，不含潜在经济效益。显著的经济效益，是指创造利税3000万元以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十四条</span>&ensp; 本条件自印发之日施行，有效期5年。《四川省安全工程专业技术人员职称申报评审基本条件（试行）》（川应急〔2020〕160号）同时废止。本条件中未尽事宜，按国家和我省现行有关规定执行。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十五条</span>&ensp; 本条件由四川省应急管理厅、四川省人力资源和社会保障厅按职责分工解释。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><br>
+</span></p>
+
+                        </article>
+
+                        <div class="editor">
+                            【编辑:  吴若霞】
+
+                        </div>
+                        <nav>
+                            <ul class="foot-nav">
+                                <li class="pre">
+                                    <b>
+                                    </b>
+                                    <script>ContentUporNext('cea7396e4f0e4de7bdc48f4aaa401cf8','_self','PREV')</script>
+
+                                </li>
+                                <li class="next">
+                                    <b>
+                                    </b>
+                                    <script>ContentUporNext('cea7396e4f0e4de7bdc48f4aaa401cf8','_self','NEXT')</script>
+
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                    <div class="artright">
+                        <div id="artrightbox">
+                            <div id="xqygb22" class="lineLeft">
+                                <div class="fujian" style="text-align:center;">
+ 
+                                      <a href="cea7396e4f0e4de7bdc48f4aaa401cf8/files/点击下载此文件.pdf">
+		                                <img src="/scyjt/xhtml/./img/gbpdf.png" />
+		                                <p>点击下载此文件.pdf</p >
+		                            </a >
+                                     
+                                </div>
+
+
+
+                                <li>
+                                    <div class="zfwj_jdList">
+                                        <div>
+                                            <div class="rightTitle">政策解读：</div>
+                                        </div>
+ 
+                                            <a href="/scyjt/zhengcejiedu/2023/12/12/e66a982570cf4b8282cfaf9d50d10745.shtml" target="_blank" title="title"  >《四川省安全工程技术人员高级职称申报评审基本条件》政策解读</a>
+                                           
+
+                         
+                         
+
+                                       
+                                    </div>
+                                </li>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+             
+             
+           
+            </div>
+            <form action="#" id="dc" method="post">
+                <input name="__RequestVerificationToken" type="hidden" value="oTZHVWE0Ld0wJo7ecLcaKoB0bTtsQnDOY62_pSYT2CJmenmLaMA4xfwW-D2x-Xdtr8UIzadwXkZ56BEeTXs2Rwjvn_KZsNs2AGxZwgdhoXM1">
+            </form>
+        </section>
+         <footer class="foot-container">
+            <div class="foot-inner">
+                <div class="foot-info">
+                    <div>
+                       	<ul class="link-wrapper">
+					<li>相关链接：
+						<select>                 
+							<option>--------------请选择--------------</option>
+							<option value="http://www.gov.cn/">中国政府网</option>
+							<option value="https://www.mem.gov.cn/">应急管理部</option>
+							<option value="http://www.sc.gov.cn/">四川省人民政府</option>
+
+							<option value="http://www.people.com.cn/">人民网</option>
+							<option value="https://www.scdaily.cn/">四川日报</option>
+							<option value="http://scfy.scssfw.gov.cn/index.shtml">省高级人民法院</option>
+							<option value="http://www.sc.jcy.gov.cn/  ">省人民检察院</option>
+							<option value="http://www.scwsb.gov.cn/">省外事办</option>
+							<option value="http://fgw.sc.gov.cn/">省发展改革委</option>
+							<option value="http://jxt.sc.gov.cn/">经济和信息化厅</option>
+							<option value="http://mzw.sc.gov.cn/ ">省民族宗教委</option>
+							<option value="http://edu.sc.gov.cn/">教育厅</option>
+							<option value="http://kjt.sc.gov.cn/">科技厅</option>
+							<option value="http://gat.sc.gov.cn/  ">公安厅</option>
+							<option value="http://mzt.sc.gov.cn/">民政厅</option>
+							<option value="http://sft.sc.gov.cn/ ">司法厅</option>
+							<option value="http://czt.sc.gov.cn/ ">财政厅</option>
+							<option value="http://rst.sc.gov.cn/">人力资源社会保障厅</option>
+							<option value="http://dnr.sc.gov.cn/ ">自然资源厅</option>
+							<option value="http://sthjt.sc.gov.cn/">生态环境厅</option>
+							<option value="http://jst.sc.gov.cn/">住房城乡建设厅</option>
+							<option value="http://jtt.sc.gov.cn/ ">交通运输厅</option>
+							<option value="http://slt.sc.gov.cn/ ">水利厅</option>
+							<option value="http://nynct.sc.gov.cn/ ">农业农村厅</option>
+							<option value="http://swt.sc.gov.cn/ ">商务厅</option>
+							<option value="http://wlt.sc.gov.cn/">文化和旅游厅</option>
+							<option value="http://wsjkw.sc.gov.cn/ ">省卫生健康委</option>
+							<option value="http://dva.sc.gov.cn/">退役军人厅</option>
+							<option value="http://sjt.sc.gov.cn/">审计厅</option>
+							<option value="http://gzw.sc.gov.cn/">省国资委</option>
+							<option value="http://scjgj.sc.gov.cn/">省市场监管局</option>
+							<option value="http://tyj.sc.gov.cn/  ">省体育局</option>
+							<option value="http://gdj.sc.gov.cn/">省广电局</option>
+							<option value="http://www.scjg.gov.cn/ ">省国防科工办</option>
+							<option value="http://rfb.sc.gov.cn/ ">省人防办</option>
+							<option value="http://xn.caac.gov.cn/ ">民航西南地区管理局</option>
+							<option value="http://dfjrjgj.sc.gov.cn/">省地方金融监管局</option>
+							<option value="https://sc.chinamine-safety.gov.cn/">国家矿山安监局四川局</option>
+							<option value="https://lwj.sc.gov.cn/">省粮食和储备局</option>
+							<option value="http://scb.nea.gov.cn/">四川能源监管办</option>
+							<option value="http://chengdu.customs.gov.cn/">成都海关</option>
+							<option value="http://www.scdzj.gov.cn/ ">省地震局</option>
+							<option value="http://sc.cma.gov.cn/ ">省气象局</option>
+							<option value="http://scsm.mnr.gov.cn/ ">省测绘地理信息局</option>
+							<option value="http://chengdu.pbc.gov.cn/ ">中国人民银行四川省分行</option>
+							<option value="https://www.nfra.gov.cn/branch/sichuan/view/pages/index/index.html">国家金融监督管理总局四川监督局</option>
+							<option value="http://www.csrc.gov.cn/sichuan/ ">四川证监局</option>
+							<option value="http://scca.miit.gov.cn/ ">省通信管理局</option>
+							<option value="http://www.scyol.com/#/home/">团省委</option>
+							<option value="http://www.scredcross.org.cn/ ">省红十字会</option>
+							<option value="http://www.sichuanair.com/">川航集团公司</option>
+							<option value="http://sc.119.gov.cn/ ">省消防救援总队</option>  </select>
+					</li>
+					<li>直属单位：
+						<select>                 
+							<option>--------------请选择--------------</option>
+							
+						    <option value="https://www.scasst.com.cn/">四川省安全科学技术研究院</option>
+							<option value="http://www.scfzjzjyg.com.cn/">四川省防灾减灾教育馆</option> </select>
+					</li>
+					<li>市州链接：
+						<select>                 
+							<option>--------------请选择--------------</option>
+							<option value="http://yjglj.chengdu.gov.cn/">成都市应急局</option>
+							<option value="http://yjglj.cnbz.gov.cn/">巴中市应急局</option>
+							<option value="https://www.deyang.gov.cn/info/iList.jsp?tm_id=2016#%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86">德阳市应急局</option>
+							<option value="http://yjj.luzhou.gov.cn/">泸州市应急局</option>
+							<option value="http://www.zg.gov.cn/zgsrmzf/sajjzfxxg468/pc/list.html?_refluxos=a10">自贡市应急局</option>
+							<option value="http://yjglj.panzhihua.gov.cn/">攀枝花市应急局 </option>
+							<option value="http://yjj.my.gov.cn/">绵阳市应急局 </option>
+							<option value="http://gysyjglj.cngy.gov.cn/">广元市应急局 </option>
+							<option value="http://yjglj.suining.gov.cn/">遂宁市应急局</option>
+							<option value="https://www.neijiang.gov.cn/yjj/zfxxgk/zfxxgkzn/zfxxgk_xxgkzn.shtml">内江市应急局</option>
+							<option value="https://www.leshan.gov.cn/lsswszf/gsgg/92337840/index.html">乐山市应急局</option>
+							<option value="http://www.nanchong.gov.cn/yjglj/">南充市应急局</option>
+							<option value="http://yjglj.yibin.gov.cn/">宜宾市应急局</option>
+							<option value="https://www.guang-an.gov.cn/zfxxgk/zfxxgkzn/pc/list.html?gkfwjg=%E5%B9%BF%E5%AE%89%E5%B8%82%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86%E5%B1%80">广安市应急局</option>
+							<option value="http://yjglj.dazhou.gov.cn/">达州市应急局</option>
+							<option value="http://yjglj.yaan.gov.cn/">雅安市应急局</option>
+							<option value="https://www.ziyang.gov.cn/zysrmzf/bmjgjj/pc/list.html?gkfwjg=%E8%B5%84%E9%98%B3%E5%B8%82%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86%E5%B1%80&cid=1819771618112503808&status=hvzlm">资阳市应急局 </option>
+							<option value="https://www.abazhou.gov.cn/abazhou/c109892/bmxxgk_list.shtml">阿坝州应急局 </option>
+							<option value="http://yjj.gzz.gov.cn/">甘孜州应急局</option>
+							<option value="http://yjglj.lsz.gov.cn/">凉山州应急局</option>  </select>
+					</li>
+				</ul>
+                    </div>
+                    <div>
+                        <ul>
+                            <li>
+                                <a href="/scyjt/wangzhanshengming/list1.shtml">
+                                    网站声明
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/scyjt/lianxiwomen/list1.shtml">
+                                    联系我们
+                                </a>
+                            </li>
+                            <li>
+                                蜀ICP备19017581号-1
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul>
+                            <li>
+                                主办单位：四川省应急管理厅
+                            </li>
+                            <li>
+                                承办单位：四川省应急管理厅宣传动员处
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul>
+                            <li>
+                                网站标识码：5100000051
+                            </li>
+                            <li>
+                                <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=51010402000507">
+                                    公安备案编号：51010402000507
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul class="foot-tags">
+                            <li>
+                                <a href="http://121.43.68.40/exposure/jiucuo.html?site_code=5100000051&url=http%3A%2F%2Fyjt.sc.gov.cn%2F">
+                                    <img src="/scyjt/xhtml/./img/foot-jiucuo.png" class="fr-fic fr-dii">
+                                </a>
+                            </li>
+                            <li>
+                                <a href="http://bszs.conac.cn/sitename?method=show&id=09E877C322A76100E053012819AC0C7E">
+                                    <img src="/scyjt/xhtml/./img/foot-gov.png" class="fr-fic fr-dii">
+                                </a>
+                            </li>
+                          <li class="back-mobile" style="display:none;position:absolute;bottom:20px;left:10px;"><img src="/scyjt/xhtml/./img/back_mobile.jpg" style="width:120px;"></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+   <section class="float-menu float-menu-left">
+    <ul>
+         <!-- <li>
+          <a href="https://b.eqxiu.com/s/8GdczLL2" title="森林防火">
+               <img src="/scyjt/xhtml/./img/foot-float-menu-slfh.gif">
+          </a>
+      </li> -->
+     <li>
+          <a href="https://yjt.sc.gov.cn/scyjt/gongshigonggao/2025/1/10/c4e95b0861f946929c36f63645d31095.shtml" title="我为十五五应急管理规划建言献策">
+               <img src="/scyjt/xhtml/./img/yjglgh.jpg">
+          </a>
+      </li>
+    </ul>
+</section>
+<section class="float-menu float-menu-right">
+    <ul>
+     <!-- <li>
+  <a href="https://mp.weixin.qq.com/s/TwS27OJrdG0Zi_vUMUZ_lQ" title="最美森林草原守护员评选活动">
+       <img src="/scyjt/xhtml/./img/banner-cyshy.gif">
+  </a>
+</li> -->
+         <li>
+           <a href="/scyjt/aqscjbts/list.shtml">
+             <img src="/scyjt/xhtml/./img/foot-float-menu-12350.png">
+           </a>
+      </li>
+      <li>
+        <img src="/scyjt/xhtml/./img/float_aqscjb_index.jpg" alt="安全生产举报">
+      </li>
+         <li>
+           <a href="https://yjt.sc.gov.cn/scyjt/aqscjbts/2024/6/6/23e637a341704750a0d347419afc0981.shtml"  target='_self'>
+              <img src="/scyjt/xhtml/./img/ts.png">
+           </a>
+      </li>
+    </ul>
+
+</section>
+<!--<div class="floatWindow">
+    <h3 class="floatWindow-close">×关闭</h3>
+         <a href="https://yjt.sc.gov.cn/scyjt/gongshigonggao/2025/3/21/d00311bbc871458eb326c9b2bbb2467e.shtml" title="">
+               <img src="/scyjt/xhtml/./img/xunshi_bac_img.jpg">
+          </a>
+    </div> -->
+      
+        <script type="text/javascript">
+         (function (w) {
+
+            var trs = {};
+
+            trs.share = {};
+
+
+            var _top = (screen.height - 600) / 2,
+                _left = (screen.width - 600) / 2,
+                _pic="";
+
+            $("article  img").each(function (i) {
+                    _pic = "https://yjt.sc.gov.cn/" + $(this).attr("src");
+
+            });
+
+            trs.share.shareToSinaWB = function (event) {
+                event.preventDefault();
+                var _shareUrl = 'http://v.t.sina.com.cn/share/share.php?&appkey=3875658675';     //真实的appkey，必选参数
+                _shareUrl += '&url=' + encodeURIComponent(document.location);     //参数url设置分享的内容链接|默认当前页location，可选参数
+                _shareUrl += '&title=' + encodeURIComponent("@Model.Title");    //参数title设置分享的标题|默认当前页标题，可选参数
+                _shareUrl += '&source=' + encodeURIComponent("@Model.Source");
+                _shareUrl += '&sourceUrl=' + encodeURIComponent("@Model.ReferenceUrl");
+                _shareUrl += '&content=' + 'utf-8';   //参数content设置页面编码gb2312|utf-8，可选参数
+                _shareUrl += '&pic=' + encodeURIComponent(_pic);  //参数pic设置图片链接|默认为空，可选参数
+                window.open(_shareUrl, '_blank', 'width=' + 600 + ',height=' + 600 + ',top=' + _top + ',left=' + _left + ',toolbar=no,menubar=no,scrollbars=no, resizable=1,location=no,status=0');
+            }
+
+            trs.share.shareToWeiXin = function (event) {
+                event.preventDefault();
+                window.open('http://www.sc.gov.cn/10462/xhtml/erwe.html?url=' + document.location);
+                }
+
+            w.trs = trs;
+
+
+        })(window);
+       </script>
+        <div style="position: fixed; z-index: 999; height: 100%; width: 100%; display: none; top: 0px; left: 0px; background: rgba(0, 0, 0, 0.8);">
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%; width: 100%; font-size: 36px; color: white;">
+            </div>
+        </div>
+        <script>
+            function ContentUporNext(_nNowPageID, _target, _type) {
+                if (!content_str) return false;
+                if (content_str.lastIndexOf(",") == content_str.length - 1) {
+                    content_str = content_str.substring(0, content_str.length - 1);
+                }
+                var tst = content_str.split(",");
+                for (var i = 0; i < tst.length; i++) {
+                    var iscan = tst[i].indexOf(_nNowPageID + ":");
+                    if (iscan != -1) {
+                        if (i == 0) { ///此时没有上一篇 var prevReg = /^[PREV]|[prev]$/;
+                            if ("PREV" != _type) {
+                                var content_tst = tst[i + 1].split(":");
+                                document.write("
+            <a href="" +="" content_tst[2]="" ""="" target="" _target="">
+                " + content_tst[1] + "
+                <font face="Webdings ">
+                    4
+                </font>
+            </a>
+            ");
+                            }
+                        } else if (i == tst.length - 1) { //此时没有下一篇 if ("NEXT" != _type) { var content_tst = tst[i - 1].split(":"); document.write("
+                            < a href = "" += ""content_tst[2] = """" = ""target = ""_target = "" > <font face = "Webdings " > 3 < /font>
+                " + content_tst[1] + "
+             "); } } else { if ("PREV " == _type) { var content_up = tst[i - 1].split(": "); document.write(" < a href="/scyjt/xhtml/"" += ""content_up[2] = """" = ""target = ""_target = "" > <font face="Webdings "> 3 < /font > " + content_up[1] + ""); } if ("NEXT " == _type) { var content_next = tst[i + 1].split(": "); document.write(" < a href = "" += ""content_next[2] = """" = ""target = ""_target = "" > " + content_next[1] + " < font face = "Webdings " > 4 < /font>
+             "); } } break; } } }
+        "
+        </font > </font>/
+        </script>
+        <font face="Webdings ">
+            <font face="Webdings ">
+                <div class="xl-chrome-ext-bar" id="xl_chrome_ext_{4DB361DE-01F7-4376-B494-639E489D19ED}" style="display: none;">
+                    <div class="xl-chrome-ext-bar__logo">
+                    </div>
+                    <a id="xl_chrome_ext_download" href="javascript:;" class="xl-chrome-ext-bar__option">
+                        下载视频
+                    </a>
+                    <a id="xl_chrome_ext_close" href="javascript:;" class="xl-chrome-ext-bar__close">
+                    </a>
+                </div>
+            </font>
+        </font>
+  </div>
+        <div class="mobile">
+            <div class="container">
+                <div class="top-back">
+                    <div class="top-container">
+                        <img src="/scyjt/xhtml/./img/mobileImg/arrow-left.svg" alt="" class="back">
+                        <span class="top-title">
+                       行政规范性文件
+                      </span>
+                        <div class="top-right">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-title">
+                    四川省应急管理厅四川省人力资源和社会保障厅关于印发《四川省安全工程技术人员高级职称申报评审基本条件》的通知
+                </div>
+                <div class="time">
+                    <span>发布时间：2023-12-11</span>
+                    <span>
+                  
+                        人事处
+                    </span>
+                </div>
+                <article class="article-details">
+                    <p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">各市（州）应急管理局、人力资源和社会保障局，省直有关部门，有关企事业单位：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">现将《四川省安全工程技术人员高级职称申报评审基本条件》印发给你们，请认真贯彻执行。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: right; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">四川省应急管理厅	四川省人力资源和社会保障厅</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: right; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">2023年12月7日&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">四川省安全工程技术人员高级职称</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">申报评审基本条件</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">第一章&ensp; 总&ensp; 则</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第一条</span>&ensp; 为进一步深化我省职称制度改革，加快推进安全工程专业技术人才队伍建设，根据《关于深化工程技术人才职称制度改革的指导意见》（人社部发〔2019〕16号）和《四川省工程技术人员职称申报评审基本条件》（川经信规〔2022〕7号）等文件精神，结合我省实际，制定本条件。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二条</span>&ensp; 本条件适用于我省各类企事业单位从事安全工程技术工作的在职在岗专业技术人员。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">离退休人员、公务员及参照公务员法管理的事业单位人员不得参加职称评审。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三条</span>&ensp; 安全工程设初级、中级和高级职称。初级职称只设助理级，高级职称分设副高级和正高级，初级、中级、副高级、正高级职称名称依次为：助理工程师、工程师、高级工程师和正高级工程师。安全工程初级、中级职称实行以考代评的方式，不再进行相应的职称评审或认定。副高级、正高级职称采取评审方式。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第四条</span>&ensp; 安全工程技术工作是指在安全生产领域从事安全科学技术研究及应用、安全生产管理和安全技术服务等工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）安全科学技术研究及应用：指从事安全科学理论研究，安全技术标准（规程）、工法编写，安全生产领域新工艺、新技术、新材料、新设备研发，安全科学技术推广及应用等技术工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）安全生产管理：指从事安全生产技术管理、事故预防与调查评估、应急救援等技术工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）安全技术服务：指从事安全评价、认证、检测、检验，安全生产教育和培训，安全生产技术咨询服务等技术工作。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">第二章&ensp; 基本申报条件</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第五条&ensp;</span> 思想政治和职业道德要求</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）遵守中华人民共和国宪法和法律法规，贯彻落实党和国家方针政策，具有良好的职业道德和敬业精神。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）坚持德才兼备、以德为先。坚持把品德放在专业技术人员评价的首位，重点考察专业技术人员的政治立场、职业道德、职业操守、专业技术水平和履行社会责任情况，倡导诚实守信、敬业奉献。用人单位通过个人述职、考核测评、民意调查等方式全面考察专业技术人员的职业操守和从业行为，倡导科学精神，强化社会责任，坚守道德底线。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）任现职以来，申报前规定任职年限的年度考核结果均为合格以上。未建立考核机制的单位，由专业技术人员所在单位提供规定任职年限内履职情况书面说明。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）任现职期间，如有下列情况的不得申报或延迟申报：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">1.受到党纪、政务处分或治安处罚或因犯罪受到刑事处罚的专业技术人员，在处分、处罚影响期、服刑期内不得申报。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">2.对在申报评审各阶段查实的学术、业绩、经历造假等弄虚作假行为，实行“一票否决”，一经发现，取消评审资格，且从次年起3年内不得申报。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">3.申报前规定任职年限的年度考核每出现1次考核结果为基本合格及以下者，延迟1年申报。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">4.在生产经营等活动中造成重大损失，并负有技术责任或定性为主要责任人的，在影响（处罚）期内不得申报。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">5.法律法规规定的其他不得申报的情形。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第六条</span>&ensp; 高级工程师</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）学历、资历条件</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">具备下列条件之一：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">1.博士后期满合格出站，从事安全工程技术工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">2.具备博士学位，取得中级注册安全工程师或其他专业工程师职称后，从事安全工程技术工作满2年。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">3.具备硕士学位，或第二学士学位，或大学本科学历，或学士学位，取得中级注册安全工程师或其他专业工程师职称后，从事安全工程技术工作满5年。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">4.技工院校全日制预备技师（技师）毕业，取得中级注册安全工程师或其他专业工程师职称后，从事安全工程技术工作满5年。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">5.获得高级技师职业资格或职业技能等级后从事安全工程技术技能工作满4年。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）能力、业绩条件</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">1.系统掌握安全工程专业基础理论知识和专业技术知识，具有跟踪安全工程专业科技发展前沿水平的能力，熟练运用安全工程专业技术标准和规程，在安全生产领域取得重要成果。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">2.长期从事安全工程专业相关工作，业绩突出，能够独立主持（主要参与）科研项目或课题、建设重大工程项目，能够解决关键技术问题，取得了较高的社会效益或经济效益。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">3.在指导、培养中青年技术骨干方面发挥重要作用，具有指导工程师或研究生工作和学习的能力。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">4.取得中级注册安全工程师或其他专业工程师职称后，业绩、成果符合下列条件之一：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（1）获得安全生产领域发明专利1项以上（排名前3，以发明专利证书为准），或实用新型专利2项以上（排名前2，以实用新型专利证书为准）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（2）获得安全生产领域国家或省（部）级科学技术奖，或中国政府友谊奖，或天府友谊奖等奖项1项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（3）获得安全生产领域工程类国际知名奖项1项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（4）获得安全生产领域省级专利奖、优秀工程勘察设计奖、优秀工程咨询成果奖二等奖1项以上或三等奖2项以上或四川省建设工程天府杯奖（省优质工程）等专业性奖项1项以上，或中国安全生产协会安全科技进步奖等纳入科技部社会奖励名录的专业性奖项二等奖1项以上或三等奖2项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（5）参与完成的安全生产领域技术成果（排名前6），成果评价达到国内领先水平以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（6）参与编写安全生产领域国家、行业标准（规程）、工法1项以上，或主持编写地方标准（规程）、工法1项以上，或参与编写地方标准（规程）、工法2项以上（排名前6）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（7）主持完成安全生产领域省（部）级以上科研项目（课题）1项以上，或市（厅、局）级以上科研项目（课题）3项以上，并通过验收或成果评价。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（8）主持完成安全生产领域科技成果转化，取得显著的社会效益或经济效益。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（9）主持开展企业安全生产技术管理工作，创建安全生产标准化二级以上等级，或主持完成的安全技术改造工程项目经省级行业专家论证具有显著安全成效。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（10）作为主要参与人员，研究开发安全生产领域新工艺、新技术、新材料、新设备1项以上，并已开始推广应用，取得显著的社会效益或经济效益；或推广应用新工艺、新技术、新材料、新设备2项以上，经省级行业专家论证具有显著的社会效益或经济效益。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（11）参加生产安全事故等突发事件的应急救援、调查处理等技术工作，解决了关键技术问题，获得了省级以上部门表彰；主持完成的安全生产领域相关仲裁技术工作中，解决了关键技术问题2项以上，并经省级行业专家论证。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">5.论文、论著具备下列条件之一：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（1）取得中级注册安全工程师或其他专业工程师职称以来，作为第一作者或通讯作者在专业刊物上公开发表安全工程专业学术论文1篇以上；或独著（合著）出版安全工程专业著作1部，本人撰写2万字以上，且著作已正式出版。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（2）未发表论文的，应提供与安全工程专业相关，且由本人撰写代表自身专业理论水平和反映本人专业技术水平的标准（规程）、发明专利报告、科技成果评价报告、技术可行性论证报告、课题验收报告等材料2篇以上（排名前3），并经2名高级职称以上省级行业专家推荐。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第七条</span>&ensp; 正高级工程师</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）学历、资历条件</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">具备下列条件之一：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">1.具备大学本科以上学历或学士以上学位，取得高级工程师职称后，从事安全工程技术工作满5年。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">2.技工院校全日制预备技师（技师）毕业，取得高级工程师职称后，从事安全工程技术工作满5年。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">3.获得高级技师职业资格或职业技能等级后，从事安全工程技术技能工作满10年。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）能力、业绩条件</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">1.具有全面系统的安全工程专业理论和实践功底，科研水平、学术造诣或科学实践能力强，全面掌握本专业国内外前沿发展动态，具有引领本专业科技发展前沿水平的能力，取得重大理论研究成果或关键技术突破，或在安全生产领域取得创新性研究成果，推动了本专业发展。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">2.长期从事安全工程专业工作，业绩突出，能够主持完成本专业领域重大项目，能够解决重大技术问题或掌握关键核心技术，取得了显著的社会效益或经济效益。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">3.在安全生产领域具有较高的知名度和影响力，在突破关键核心技术或自主创新方面作出突出贡献，发挥了较强的引领和示范作用。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">4.具有指导安全工程高级工程师的能力和培养、指导研究生的能力，以及组建和指挥跨单位团队的能力。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">5.取得高级工程师职称后，业绩、成果符合下列条件之一：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（1）获得安全生产领域国家科学技术奖二等奖以上奖项，或中国政府友谊奖等奖项1项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（2）获得安全生产领域省（部）级科学技术奖一等奖1项或二等奖2项以上，或天府友谊奖、四川省科技杰出贡献奖等奖项1项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（3）在全省安全生产领域内享有较高声誉和知名度，获得省（部）级以上专家称号或被纳入省（部）级以上人才计划等。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（4）主持开发、研制的安全生产领域新工艺、新技术、新材料、新设备等市场前景好，纳税额1000万元以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（5）获得安全生产领域国家级优质工程奖、优秀工程勘察设计奖、优秀工程咨询成果奖、中国建设工程鲁班奖、中国土木工程詹天佑奖等奖项1项以上，或省级专利奖、优秀工程勘察设计奖、优秀工程咨询成果奖一等奖1项以上或二等奖2项以上或三等奖3项以上，或中国安全生产协会安全科技进步奖等纳入科技部社会奖励名录的专业性奖项一等奖1项以上或二等奖2项以上或三等奖3项以上，或四川省建设工程天府杯奖（省优质工程）等专业性奖项2项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（6）产品技术开发、升级、换代适应市场需求，经省（部）级产品技术鉴定，其主要技术指标达到国际先进或国内领先水平。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（7）获得安全生产领域国家发明专利2项以上（排名前2，以发明专利证书为准）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（8）主持编写安全生产领域国家标准（规程）、工法1项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（9）主持完成安全生产领域国家级科研项目（课题）1项以上，或安全生产领域省（部）级科研项目（课题）3项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">6.论文、论著具备下列条件之一：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（1）任高级工程师以来，作为第一作者或通讯作者在专业刊物上公开发表安全工程专业学术论文2篇以上，或独著（合著）出版本专业著作1部、本人撰写5万字以上，且著作均已正式出版。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（2）在安全工程专业技术岗位上业绩和成果特别突出，未发表论文或论文发表数量不足2篇或未出版著作的人员，应提供本人作为主要参与人员（排名前2）为解决复杂疑难技术问题而撰写的较高水平的标准（规程）、发明专利报告、科技成果评价报告、技术可行性论证报告、课题验收报告等材料4篇以上（已公开发表1篇第一作者论文可只提供2篇），并经2名正高级职称省级行业专家推荐。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第八条&ensp; </span>任现职期间，符合以下条件之一的，且年度考核均为合格以上的专业技术人才，可提前1年申报高一级职称：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）参加援彝援藏服务期满1年以上的。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）88个脱贫县外的专业技术人才，任现职务期间到88个脱贫县服务满1年或与88个脱贫县企事业单位建立3年以上支援服务关系或参加乡村振兴工作，取得显著成效的。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）在基层工作的普通高校毕业生，首次申报评审职称的。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）在民族地区、艰苦边远地区和88个脱贫县连续工作4年以上且考核合格的。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（五）获得工程类专业学位的。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">同时符合两项以上条件的，提前申报年限不能累计计算。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第九条</span>&ensp; 在基层工作累计满25年且年度考核均为合格以上的专业技术人才，可降低一个学历等次申报评审高级职称。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十条</span>&ensp; 海外归国人员、党政机关交流或部队转业安置到企事业单位从事安全工程技术工作的人员，首次申报职称时可根据专业水平和工作业绩并参照同类人员评审标准，直接申报相应职称。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十一条</span>&ensp; 对职称外语、计算机应用能力考试不作统一要求，由用人单位自主确定。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十二条&ensp; </span>任现职期间，按照《专业技术人员继续教育规定》（人力资源社会保障部令第25号）、《关于〈专业技术人员继续教育规定〉的贯彻实施意见》（川人社发〔2016〕20号）等文件要求，结合专业技术工作实际需要，参加继续教育。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">第三章&ensp; 破格申报条件</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十三条</span>&ensp; 从事安全工程技术工作，确有真才实学、成绩显著、贡献突出，且具备下列条件之一者，可不受学历、资历、层级限制，破格申报评审高级工程师。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）获得安全生产领域省（部）级科学技术奖二等奖1项以上奖项，或四川省专利奖二等奖2项以上奖项。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）获得安全生产领域发明专利1项以上（排名前3，以发明专利证书为准），经推广应用取得显著的经济效益和社会效益，创造税收1000万元以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）从事安全工程技术工作期间，获得全国技术能手、天府工匠、天府质量奖、四川技能大师、中国质量提名奖，或担任国家级技能大师工作室领办人，国家级质检中心学术带头人，或获得世界技能大赛铜牌以上奖励，或获得国家级一类技能竞赛前5名（双人赛项前3名、三人赛项前2名）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）获得“全国应急管理系统一级英雄模范”“全国应急管理系统二级英雄模范”荣誉称号；或承担重特大地震、地质、水旱、森林草原火灾等自然灾害和重特大火灾、重特大生产安全事故的应急抢险救援救灾以及重大活动安全保障等有关重大任务，成绩特别突出且个人受到省部级以上表彰。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（五）参加依法组成的较大以上生产安全事故调查组，从事技术调查、分析、论证等工作，解决事故调查中的关键性技术问题，作为生产安全事故调查处理的重要技术依据的，以市（厅）级以上行政机关证明材料为准。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（六）主持完成安全生产领域省级科研项目（课题）2项以上，取得显著经济效益和社会效益，并累计实现税收500万元以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十四条&ensp;</span> 从事安全工程技术工作，取得重大基础研究和前沿技术突破、解决重大工程建设难题，在安全工程专业技术岗位上业绩和成果特别突出，作出重大贡献，且具备下列条件之一者，可不受学历、资历、层级限制，破格申报评审正高级工程师。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）获得安全生产领域国家科学技术奖1项（排名前5），或中国专利银奖1项以上奖项（排名前5），或中国质量奖1项以上奖项（排名前5），或省（部）级科学技术奖一等奖1项或二等奖2项以上奖项（排名前3），或四川省专利奖一等奖1项或二等奖2项以上奖项（排名前3）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）获得安全生产领域发明专利1项以上（排名第1，以发明专利证书为准），经推广应用取得显著的经济效益和社会效益，创造税收3000万元以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）从事安全工程技术工作期间，获得国家或省批准的有突出贡献的中青年科学技术专家称号（含享受政府特殊津贴专家），或获得中华技能大奖称号，或获得世界技能大赛金牌，或担任世界技能大赛金奖选手技术指导专家组组长（教练组组长）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）主持安全生产领域国际标准1项以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（五）主持完成安全生产领域省级科研项目（课题）2项以上，取得显著经济效益和社会效益，并累计实现税收1000万元以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十五条</span>&ensp; 不具备规定学历但业绩显著、贡献突出的，可由2名以上本专业或相近专业正高级工程师推荐破格申报高级职称。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十六条</span>&ensp; 取得非工程系列高级职称的专业技术人员，取得该职称后从事安全工程技术工作满1年以上，能胜任本职工作，用人单位考核合格，可根据专业能力和取得现职称以来的相关成果，申报评审安全工程专业高级职称，申报层级不得高于其现有职称层级。同层级工作年限可以合并计算。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十七条</span>&ensp; 国家和我省有其他相关职称申报评审破格规定的，从其规定。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">第四章&ensp; 答&ensp; 辩</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十八条&ensp;</span> 安全工程高级职称评审应组织同行专家进行全员答辩。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">第五章&ensp; 附&ensp; 则</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十九条</span>&ensp; 本条件作为申报四川省安全工程专业高级职称评审的基本条件，不作为评审结果的直接依据，有关市（州）和单位，可根据各地、各单位产业发展和人才队伍建设需要，研究制定适用于本地、本单位的职称评审或推荐标准条件，但均不得低于本标准条件和国家标准。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十条</span>&ensp; 以中级注册安全工程师职业资格申报的企业人员，需在本单位注册且申报职称时在注册有效期内；未注册的事业单位在编人员，需提供从事专业技术工作相关证明材料。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十一条</span>&ensp; 本条件中涉及的业绩、成果、论文论著等均须与安全工程技术工作相关且为任现职以来取得，并需提供相应的佐证材料。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十二条&ensp;</span> 国家、省、市（厅、局）科研项目（课题）级别的划分参照项目批准单位级别确定。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十三条</span>&ensp; 本条件中词（语）的特定解释：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）本条件中规定的学历、年限、数量、等级，凡冠有“以上”者，均包含本级。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）本条件中的“主持”是指承担该工作的第一负责人或项目（课题）负责人；“主要参与”是指项目（课题）中承担主要工作或关键性工作，或解决关键问题的研究人员；“参与”是指在项目（课题）中承担次要工作或一般性工作，或配合开展工作；“标准（规程）”“工法”是指已经发布的。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）国家科学技术奖，是指国务院设立的国家科学技术奖励（包括国家最高科学技术奖、国家自然科学奖、国家技术发明奖、国家科学技术进步奖、国际科学技术合作奖等）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">省级科学技术奖，是指省、</span><span style="font-family: 微软雅黑;">自治区、</span><span style="font-family: 微软雅黑; font-size: 12pt; text-indent: 2em;">直辖市人民政府设立的省级科学技术奖励（包括科技杰出贡献奖、杰出青年科学技术创新奖、自然科学奖、技术发明奖、科学技术进步奖、国际科学技术合作奖等）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">部级科学技术奖是指国务院有关部门根据国防、国家安全的特殊情况设立的部级科学技术奖项。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">相关奖项以获奖证书为依据。同一项目多次获奖，取最高奖项计。以单位名义获得的科技奖励不得作为个人业绩材料上报。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）国际知名奖项包括国际重大设计奖IF、IDEA、G-Mark奖项。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（五）重大损失，是指经济损失在10万元以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（六）著作是指取得ISBN统一书号，公开出版发行的专业学术专著或译著（不含科普类、手册类、论文汇编等）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（七）专业刊物是指公开发行具有国际国内刊号的专业学术刊物（不含增刊、特刊等）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（八）各类表彰、推广等，应有正式的依据。表彰应提供表彰文件和证书；推广应用须提交业务主管部门提供的文件原件或评审条件中规定的相关单位或部门所出具的相关证明。科技成果转化工作，须提供该项目验收（评价）、产生利润的账务账目、纳税证明等佐证材料。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（九）基层是指全省乡镇、脱贫县、国家和省乡村振兴重点帮扶县、民族地区〔甘孜州、阿坝州、凉山州各县（市）及其他民族自治县、少数民族待遇县〕所属有关单位。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十）省级行业专家是指我省负有安全生产监督管理职责的相关部门聘任的安全生产领域专家。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十一）“任现职以来”是指取得现有职称后从事与现有职称相关工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十二）显著的社会效益，是指成果实现了技术创新的社会价值，为社会发展作出了很大贡献，须提供有关行业、企业（3家以上）认可的改善环境、劳动、生活条件、节能、降耗等的效益证明。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十三）经济效益，是指按人均上缴利税计算，不含潜在经济效益。显著的经济效益，是指创造利税3000万元以上。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十四条</span>&ensp; 本条件自印发之日施行，有效期5年。《四川省安全工程专业技术人员职称申报评审基本条件（试行）》（川应急〔2020〕160号）同时废止。本条件中未尽事宜，按国家和我省现行有关规定执行。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十五条</span>&ensp; 本条件由四川省应急管理厅、四川省人力资源和社会保障厅按职责分工解释。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><br>
+</span></p>
+                  
+                </article>
+ 
+                      <div class="relation">
+                          <span>
+               【相关链接】  <a href="/scyjt/zhengcejiedu/2023/12/12/e66a982570cf4b8282cfaf9d50d10745.shtml" target="_blank" title="title"  >《四川省安全工程技术人员高级职称申报评审基本条件》政策解读</a>
+                 </span>
+                      </div>
+                   
+
+        
+        
+
+                <div class="article-page">
+                    <div class="foward-next">
+                        <div class="pre">
+                            <b>
+                               上一篇:
+                            </b>
+                            <script>ContentUporNext('cea7396e4f0e4de7bdc48f4aaa401cf8','_self','PREV')</script>
+
+                          
+                        </div>
+                        <div class="next">
+                            <b>
+                                 下一篇:
+                            </b>
+                            <script>ContentUporNext('cea7396e4f0e4de7bdc48f4aaa401cf8','_self','NEXT')</script>
+
+                          
+                        </div>
+                    </div>
+                </div>
+                <!-- <form action="#" id="dc" method="post">
+                    <input name="__RequestVerificationToken" type="hidden" value="oTZHVWE0Ld0wJo7ecLcaKoB0bTtsQnDOY62_pSYT2CJmenmLaMA4xfwW-D2x-Xdtr8UIzadwXkZ56BEeTXs2Rwjvn_KZsNs2AGxZwgdhoXM1">
+                </form> -->
+           <div class="bottom-select">
+            <div class="select-item">
+                <span>相关链接</span>
+                <select name="" id="" class="select-option">
+                    <option value="/scyjt/xhtml/">请选择...</option>
+                  <option value="http://www.gov.cn/">中国政府网</option>
+							<option value="https://www.mem.gov.cn/">应急管理部</option>
+							<option value="http://www.sc.gov.cn/">四川省人民政府</option>
+
+							<option value="http://www.people.com.cn/">人民网</option>
+							<option value="https://www.scdaily.cn/">四川日报</option>
+							<option value="http://scfy.scssfw.gov.cn/index.shtml">省高级人民法院</option>
+							<option value="http://www.sc.jcy.gov.cn/  ">省人民检察院</option>
+							<option value="http://www.scwsb.gov.cn/">省外事办</option>
+							<option value="http://fgw.sc.gov.cn/">省发展改革委</option>
+							<option value="http://jxt.sc.gov.cn/">经济和信息化厅</option>
+							<option value="http://mzw.sc.gov.cn/ ">省民族宗教委</option>
+							<option value="http://edu.sc.gov.cn/">教育厅</option>
+							<option value="http://kjt.sc.gov.cn/">科技厅</option>
+							<option value="http://gat.sc.gov.cn/  ">公安厅</option>
+							<option value="http://mzt.sc.gov.cn/">民政厅</option>
+							<option value="http://sft.sc.gov.cn/ ">司法厅</option>
+							<option value="http://czt.sc.gov.cn/ ">财政厅</option>
+							<option value="http://rst.sc.gov.cn/">人力资源社会保障厅</option>
+							<option value="http://dnr.sc.gov.cn/ ">自然资源厅</option>
+							<option value="http://sthjt.sc.gov.cn/">生态环境厅</option>
+							<option value="http://jst.sc.gov.cn/">住房城乡建设厅</option>
+							<option value="http://jtt.sc.gov.cn/ ">交通运输厅</option>
+							<option value="http://slt.sc.gov.cn/ ">水利厅</option>
+							<option value="http://nynct.sc.gov.cn/ ">农业农村厅</option>
+							<option value="http://swt.sc.gov.cn/ ">商务厅</option>
+							<option value="http://wlt.sc.gov.cn/">文化和旅游厅</option>
+							<option value="http://wsjkw.sc.gov.cn/ ">省卫生健康委</option>
+							<option value="http://dva.sc.gov.cn/">退役军人厅</option>
+							<option value="http://sjt.sc.gov.cn/">审计厅</option>
+							<option value="http://gzw.sc.gov.cn/">省国资委</option>
+							<option value="http://scjgj.sc.gov.cn/">省市场监管局</option>
+							<option value="http://tyj.sc.gov.cn/  ">省体育局</option>
+							<option value="http://gdj.sc.gov.cn/">省广电局</option>
+							<option value="http://www.scjg.gov.cn/ ">省国防科工办</option>
+							<option value="http://rfb.sc.gov.cn/ ">省人防办</option>
+							<option value="http://xn.caac.gov.cn/ ">民航西南地区管理局</option>
+							<option value="http://dfjrjgj.sc.gov.cn/">省地方金融监管局</option>
+							<option value="https://sc.chinamine-safety.gov.cn/">国家矿山安监局四川局</option>
+							<option value="https://lwj.sc.gov.cn/">省粮食和储备局</option>
+							<option value="http://scb.nea.gov.cn/">四川能源监管办</option>
+							<option value="http://chengdu.customs.gov.cn/">成都海关</option>
+							<option value="http://www.scdzj.gov.cn/ ">省地震局</option>
+							<option value="http://sc.cma.gov.cn/ ">省气象局</option>
+							<option value="http://scsm.mnr.gov.cn/ ">省测绘地理信息局</option>
+							<option value="http://chengdu.pbc.gov.cn/ ">中国人民银行四川省分行</option>
+							<option value="https://www.nfra.gov.cn/branch/sichuan/view/pages/index/index.html">国家金融监督管理总局四川监督局</option>
+							<option value="http://www.csrc.gov.cn/sichuan/ ">四川证监局</option>
+							<option value="http://scca.miit.gov.cn/ ">省通信管理局</option>
+							<option value="http://www.scyol.com/#/home/">团省委</option>
+							<option value="http://www.scredcross.org.cn/ ">省红十字会</option>
+							<option value="http://www.sichuanair.com/">川航集团公司</option>
+							<option value="http://sc.119.gov.cn/ ">省消防救援总队</option>  </select>
+            </div>
+            <div class="select-item select-items">
+                <span>直属单位</span>
+                <select name="" id="" class="select-option">
+                    <option value="/scyjt/xhtml/">请选择...</option>
+                    
+               <!--  <option value="http://www.scasst.com.cn/">四川省安全科学技术研究院</option>!-->
+							<option value="http://www.scfzjzjyg.com.cn/">四川省防灾减灾教育馆</option> </select>
+                </select>
+            </div>
+            <div class="select-item select-items">
+                <span>市州连接</span>
+                <select name="" id="" class="select-option">
+                    <option value="/scyjt/xhtml/">请选择...</option>
+							<option value="http://yjglj.chengdu.gov.cn/">成都市应急局</option>
+							<option value="http://yjglj.cnbz.gov.cn/">巴中市应急局</option>
+							<option value="https://www.deyang.gov.cn/info/iList.jsp?tm_id=2016#%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86">德阳市应急局</option>
+							<option value="http://yjj.luzhou.gov.cn/">泸州市应急局</option>
+							<option value="http://www.zg.gov.cn/zgsrmzf/sajjzfxxg468/pc/list.html?_refluxos=a10">自贡市应急局</option>
+							<option value="http://yjglj.panzhihua.gov.cn/">攀枝花市应急局 </option>
+							<option value="http://yjj.my.gov.cn/">绵阳市应急局 </option>
+							<option value="http://gysyjglj.cngy.gov.cn/">广元市应急局 </option>
+							<option value="http://yjglj.suining.gov.cn/">遂宁市应急局</option>
+							<option value="https://www.neijiang.gov.cn/yjj/zfxxgk/zfxxgkzn/zfxxgk_xxgkzn.shtml">内江市应急局</option>
+							<option value="https://www.leshan.gov.cn/lsswszf/gsgg/92337840/index.html">乐山市应急局</option>
+							<option value="http://www.nanchong.gov.cn/yjglj/">南充市应急局</option>
+							<option value="http://yjglj.yibin.gov.cn/">宜宾市应急局</option>
+							<option value="https://www.guang-an.gov.cn/zfxxgk/zfxxgkzn/pc/list.html?gkfwjg=%E5%B9%BF%E5%AE%89%E5%B8%82%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86%E5%B1%80">广安市应急局</option>
+							<option value="http://yjglj.dazhou.gov.cn/">达州市应急局</option>
+							<option value="http://yjglj.yaan.gov.cn/">雅安市应急局</option>
+							<option value="https://www.ziyang.gov.cn/zysrmzf/bmjgjj/pc/list.html?gkfwjg=%E8%B5%84%E9%98%B3%E5%B8%82%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86%E5%B1%80&cid=1819771618112503808&status=hvzlm">资阳市应急局 </option>
+							<option value="https://www.abazhou.gov.cn/abazhou/c109892/bmxxgk_list.shtml">阿坝州应急局 </option>
+							<option value="http://yjj.gzz.gov.cn/">甘孜州应急局</option>
+							<option value="http://yjglj.lsz.gov.cn/">凉山州应急局</option>  </select>
+
+                </select>
+            </div>
+            <div class="contact">
+                <span>网站声明</span>
+                <span>联系我们</span>
+            </div>
+            <div class="unit">
+                主办单位：四川省应急管理厅
+            </div>
+            <div class="copy">承办单位：四川省应急管理厅宣传动员处 四川省安全科学技术研究院
+            </div>
+            <div class="switch-mode">
+                <span class="switch-mobile">移动端</span>
+                <span class="switch-pc">电脑端</span>
+            </div>
+            <div class="bottom-picture">
+                <a href="http://121.43.68.40/exposure/jiucuo.html?site_code=5100000051&url=http%3A%2F%2Fa.yjt.scaqjg.com%2F"> <img src="/scyjt/xhtml/./img/mobileImg/foot-jiucuo.png" alt="" class="jiucuo"></a>
+               <a href="http://bszs.conac.cn/sitename?method=show&id=09E877C322A76100E053012819AC0C7E"> <img src="/scyjt/xhtml/./img/mobileImg/foot-gov.png" alt="" class="gov"></a>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="footer-container">
+                <span>网站标识码：5100000051 </span>
+               <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=51010402000507"><span>公安备案编号: 51010402000507 </span></a> 
+                <span>蜀ICP备19017581号-1</span>
+            </div>
+        </div>
+                  <div class="cover"  style="top: 0px;position: fixed;">
+    <div class="top">
+        <div class="top-container">
+            <img src="/scyjt/xhtml/./img/mobileImg/logo.png" alt="">
+            <div id="close">×</div>
+        </div>
+    </div>
+    <div class="s-side">
+        <ul>
+            <!--这部分是导航栏信息。-->
+            <li class="s-firstItem first">
+                <!-- <i class="fa fa-home"></i> -->
+                <a href="https://yjt.sc.gov.cn/" class="first-a">
+                    <img src="/scyjt/xhtml/./img/mobileImg/category-news-icon.png" alt="" class="icon">
+                    <span class="first-title">首页</span>
+                </a>
+            </li>
+            <li class="first">
+                <div class="d-firstNav s-firstNav">
+                    <!-- <i class="fa fa-bars"></i> -->
+                    <div class="leftNav">
+                        <img src="/scyjt/xhtml/./img/mobileImg/category-news-icon.png" alt="" class="icon">
+                        <span class="first-title">新闻动态</span>
+                    </div>
+                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                </div>
+                <ul class="d-firstDrop s-firstDrop">
+                    <a href="/scyjt/yaowenzhuanzai/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>要闻转载</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/shengtingdongtai/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>省厅动态</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/shizhoudongtai/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>市州动态</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/meitijujiao/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>媒体聚焦</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/shuanzhisheng/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>蜀安之声</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/tupianbaodao/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>图片报道</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/shipinbobao/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>视频播报</span>
+                        </li>
+                    </a>
+                    <a
+                        href="/scyjt/anquanyinhuanbaoguangtai/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>安全隐患曝光台</span>
+                        </li>
+                    </a>
+                </ul>
+            </li>
+            <li class="first">
+                <div class="d-firstNav s-firstNav">
+                    <!-- <i class="fa fa-bars"></i> -->
+                    <div class="leftNav">
+                        <img src="/scyjt/xhtml/./img/test/org-icon.png" alt="" class="icon">
+                        <span class="first-title">省厅介绍</span>
+                    </div>
+                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                </div>
+                <ul class="d-firstDrop s-firstDrop">
+                    <a href="/scyjt/tinglingdao/leaderlist.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>厅领导</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/jigouzhize/list_jgzz.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>机构职责</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/jiguanchushi/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>机关处室</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/zhishudanwei/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>直属单位</span>
+                        </li>
+                    </a>
+                </ul>
+            </li>
+            <li class="first">
+                <div class="d-firstNav s-firstNav" >
+                    <!-- <i class="fa fa-bars"></i> -->
+                    <div class="leftNav">
+                        <img src="/scyjt/xhtml/./img/test/gov-publish-icon.png" alt="" class="icon">
+                        <span class="first-title">信息公开</span>
+                    </div>
+                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                </div>
+                <ul class="d-firstDrop s-firstDrop">
+                    <li>
+                        <div class="d-secondNav s-secondNav" >
+                            <div>
+                                <span class="circle"></span>
+                                <span>政策</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            <li class="s-thirdItem">
+                                <a href=""><span>规范性文件</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/falv/govPublic_list1.shtml"><span>法律法规</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href=""><span>其他文件</span></a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/gongkaizhinan/govInfoPublic2.shtml"> <span>政府信息公开指南</span></a>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/zfxxgkzd/govPublic_list1.shtml"><span>政府信息公开制度</span></a>
+                    </li>
+                    <li>
+                        <div class="d-secondNav s-secondNav" >
+                            <div>
+                                <span class="circle"></span>
+                                <span>法定主动公开内容</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            <a href="https://yjt.sc.gov.cn/scyjt/jigouzhize/list_jgzz.shtml">
+                                <li class="s-thirdItem">
+                                    <span>机关简介</span>
+                                </li>
+                            </a>
+                            <a href="/scyjt/ghxx/govPublic_list1.shtml">
+                                <li class="s-thirdItem">
+                                    <span>规划信息</span>
+                                </li>
+                            </a>
+                            <a href="/scyjt/tongjifenxi/govPublic_list1.shtml">
+                                <li class="s-thirdItem">
+                                    <span>统计信息</span>
+                                </li>
+                            </a>
+                            <li>
+                                <div class="d-fourNav s-fourNav">
+                                    <div >
+                                        <span>行政许可、处罚</span>
+                                    </div>
+                                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                                </div>
+                                <ul class="d-fourDrop s-fourDrop">
+                                   
+                                        <a href="/scyjt/xingzhengxukegongshi/govPublic_list1.shtml"> <li class="s-fourItem">
+                                            <span>行政许可公示</span>
+                                        </li></a>
+                                       <a href="/scyjt/xingzhengchufagongshi/govPublic_list1.shtml"><li class="s-fourItem">
+                                        <span>行政处罚公示</span>
+                                    </li></a>
+                                        
+                                     
+                                </ul>
+                            </li>
+                            <li>
+                                <div class="d-fourNav s-fourNav">
+                                    <div >
+                                        <span>事故及灾害查处</span>
+                                    </div>
+                                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                                </div>
+                                <ul class="d-fourDrop s-fourDrop">
+                                   
+                                        <a href="/scyjt/gpdb/govPublic_list1.shtml"> <li class="s-fourItem">
+                                            <span>挂牌督办</span>
+                                        </li></a>
+                                       <a href="/scyjt/dcbg/govPublic_list1.shtml"><li class="s-fourItem">
+                                        <span>调查报告</span>
+                                    </li></a>
+                                        
+                                     
+                                </ul>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/caizhengyujuesuan/govPublic_list1.shtml"><span>预算决算</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/sfxm/govPublic_list1.shtml"><span>收费项目</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/zfcg/govPublic_list1.shtml"><span>政府采购</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/juecegongkai/govPublic_list1.shtml"><span>应急管理</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/zhongdaminshengxinxi/govPublic_list1.shtml"><span>重大民生信息</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/gongkaizhaolu/govPublic_list1.shtml"><span>招考录用</span></a>
+                            </li>
+                            <li>
+                                <div class="d-fourNav s-fourNav">
+                                    <div >
+                                        <span>其他法定信息</span>
+                                    </div>
+                                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                                </div>
+                                <ul class="d-fourDrop s-fourDrop">
+                                   
+                                        <a href="/scyjt/rddb/govPublic_list1.shtml"> <li class="s-fourItem">
+                                            <span>提案议案</span>
+                                        </li></a>
+                                       <a href="/scyjt/gongshigonggao/govPublic_list1.shtml"><li class="s-fourItem">
+                                        <span>公示公告</span>
+                                    </li></a>
+                                        
+                                     
+                                </ul>
+                            </li>
+                          
+                           
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="d-secondNav s-secondNav" >
+                            <div>
+                                <span class="circle"></span>
+                                <span>政府信息公开年报</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/xxgkgzndbg/govPublic_list1.shtml"><span>政府信息公开工作年度报告</span></a>
+                            </li>
+                           
+                            
+                        </ul>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/ysqgk/govInfoPublic2.shtml"> <span>依申请公开</span></a>
+                    </li>
+                </ul>
+            </li>
+            <li class="first">
+                <div class="d-firstNav s-firstNav" >
+                    <!-- <i class="fa fa-bars"></i> -->
+                    <div class="leftNav">
+                        <img src="/scyjt/xhtml/./img/test/emg-icon.png" alt="" class="icon">
+                        <span class="first-title">应急管理</span>
+                    </div>
+                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                </div>
+                <ul class="d-firstDrop s-firstDrop">
+                   
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/anquanshengchan/list_yjgl.shtml"><span>地方应急</span></a>
+                    </li>
+
+                    <li>
+                        <div class="d-secondNav s-secondNav" target="https://www.baidu.com/">
+                            <div>
+                                <span class="circle"></span>
+                                <span>科普知识</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/shengchananquan/list.shtml"><span>生产安全</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/zhanyikepu/list.shtml"><span>应急科普</span></a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li class="s-firstItem first">
+                <!-- <i class="fa fa-home"></i> -->
+                <img src="/scyjt/xhtml/./img/test/service-icon.png" alt="" class="icon">
+                <a href="http://www.sczwfw.gov.cn/jiq/front/item/bmft_index?deptCode=746916859&areaCode=510000000000"><span class="first-title">办事服务</span></a>
+            </li>
+            <li class="first">
+                <div class="d-firstNav s-firstNav" target="https://www.baidu.com/">
+                    <!-- <i class="fa fa-bars"></i> -->
+                    <div class="leftNav">
+                        <img src="/scyjt/xhtml/./img/test/chat-icon.png" alt="" class="icon">
+                        <span class="first-title">政务互动</span>
+                    </div>
+                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                </div>
+                <ul class="d-firstDrop s-firstDrop">
+                    <li>
+                        <div class="d-secondNav s-secondNav" target="https://www.baidu.com/">
+                            <div>
+                                <span class="circle"></span>
+                                <span>互动交流</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            <li class="s-thirdItem">
+                                <a href="https://yjt.sc.gov.cn/scyjt/xxxz/hd_notice.shtml"><span>写信须知</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="https://yjt.sc.gov.cn/scyjt/xjlb/mail_list.shtml"><span>信件列表</span></a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/zaixianfangtan/list.shtml"><span>在线访谈</span></a>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/chaxunxitong/list.shtml"><span>查询系统</span></a>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="https://www.scanquan.com.cn/#/login"><span>风险评测与承诺公告</span></a>
+                    </li>
+                    <li>
+                        <div class="d-secondNav s-secondNav" >
+                            <div>
+                                <span class="circle"></span>
+                                <span>安全生产诚信体系建设</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            <li class="s-thirdItem">
+                                <a href=""><span>法律法规政策</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href=""><span>备忘录</span></a>
+                            </li><li class="s-thirdItem">
+                                <a href=""><span>红黑名单</span></a>
+                            </li><li class="s-thirdItem">
+                                <a href=""><span>工作信息</span></a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+            </div>
+      </div>
+    </body>
+    <script src="/scyjt/xhtml/./js/checkPcOrMobile.js">
+    </script>
+</html>

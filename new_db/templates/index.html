@@ -2003,41 +2003,10 @@
             display: none;
         }
 
-        .regulation-category {
-            background: #f8fafc;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .regulation-category-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 12px 18px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 600;
-        }
-
-        .regulation-category-header .fas {
-            font-size: 16px;
-        }
-
-        .regulation-category-title {
-            flex: 1;
-        }
-
-        .regulation-category-count {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 2px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-        }
-
         .regulation-items {
             padding: 12px;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
             gap: 12px;
         }
 
@@ -7271,7 +7240,7 @@
                 countEl.style.color = '#667eea';
                 
                 // 渲染法规列表，传入化学品信息
-                renderRegulations(data.by_category, containerEl, chemicalInfo);
+                renderRegulations(data.regulations || data.by_category, containerEl, chemicalInfo);
                 
             } catch (error) {
                 loadingEl.innerHTML = `<i class="fas fa-exclamation-circle"></i> 加载失败: ${error.message}`;
@@ -7618,7 +7587,7 @@
 
                 list.innerHTML = data.files.map(file => {
                     const icon = file.format === 'pdf' ? 'fa-file-pdf' : 'fa-file-word';
-                    const previewUrl = file.format === 'pdf' ? file.view_url : file.preview_url;
+                    const previewUrl = file.preview_url || file.view_url;
                     const viewAction = `<button class="document-file-action document-file-view" type="button" data-document-preview="${escapeHtml(previewUrl)}" data-document-title="${escapeHtml(file.title)}"><i class="fas fa-eye"></i> 查看</button>`;
 
                     return `
@@ -8157,7 +8126,7 @@
                 countEl.style.color = '#667eea';
                 
                 // 渲染法规列表
-                renderRegulations(data.by_category, containerEl);
+                renderRegulations(data.regulations || data.by_category, containerEl);
                 
             } catch (error) {
                 loadingEl.innerHTML = `<i class="fas fa-exclamation-circle"></i> 加载失败: ${error.message}`;
@@ -8166,90 +8135,54 @@
         }
 
         // 渲染法规列表
-        function renderRegulations(byCategory, container, chemicalInfo = null) {
+        function renderRegulations(regulations, container, chemicalInfo = null) {
             // 如果有传入的化学品信息，临时更新currentChemicalInfo用于搜索
             const savedChemicalInfo = currentChemicalInfo;
             if (chemicalInfo) {
                 currentChemicalInfo = chemicalInfo;
             }
-            let html = '';
-            
-            // 按分类显示
-            const categoryOrder = ['法规名录', 'GHS标准', '运输标准', '理化测试标准', '毒理测试标准', '环保标准', '通用法规', '内容推荐', '国家标准', '行业标准', '法律法规', '团体标准', '安全生产条例'];
-            const categoryIcons = {
-                '法规名录': 'fa-list-alt',
-                'GHS标准': 'fa-flask',
-                '运输标准': 'fa-truck',
-                '理化测试标准': 'fa-thermometer-half',
-                '毒理测试标准': 'fa-skull-crossbones',
-                '环保标准': 'fa-leaf',
-                '通用法规': 'fa-book',
-                '内容推荐': 'fa-lightbulb',
-                '国家标准': 'fa-flag',
-                '行业标准': 'fa-industry',
-                '法律法规': 'fa-gavel',
-                '团体标准': 'fa-users',
-                '安全生产条例': 'fa-shield-alt'
-            };
-            
-            categoryOrder.forEach(category => {
-                if (byCategory[category] && byCategory[category].length > 0) {
-                    const regulations = byCategory[category];
-                    const icon = categoryIcons[category] || 'fa-file-alt';
-                    
-                    html += `
-                        <div class="regulation-category">
-                            <div class="regulation-category-header">
-                                <i class="fas ${icon}"></i>
-                                <span class="regulation-category-title">${category}</span>
-                                <span class="regulation-category-count">${regulations.length}项</span>
-                            </div>
-                            <div class="regulation-items">
-                    `;
-                    
-                    regulations.forEach(reg => {
-                        // 转义单引号，防止JavaScript错误
-                        const safeFile = reg.file.replace(/'/g, "\\'");
-                        const safeName = reg.name.replace(/'/g, "\\'");
-                        
-                        // 检查是否有对应的PDF文件（在pdf目录下）
-                        let pdfFile = null;
-                        for (const [keyword, pdf] of Object.entries(regulationPdfMap)) {
-                            if (reg.name.includes(keyword)) {
-                                pdfFile = pdf;
-                                break;
-                            }
-                        }
-                        
-                        const isWordDocument = /\.docx?$/i.test(reg.file);
-                        const enableSmartSearch = !!(!isWordDocument && pdfFile && currentChemicalInfo && (currentChemicalInfo.cas || currentChemicalInfo.name));
-                        const regulationIcon = isWordDocument ? 'fa-file-word' : 'fa-file-pdf';
-                        
-                        html += `
-                            <div class="regulation-item"
-                                 onclick="handleRegulationItemClick(this)"
-                                 data-reg-file="${encodeURIComponent(reg.file)}"
-                                 data-reg-name="${encodeURIComponent(reg.name)}"
-                                 data-pdf-file="${pdfFile ? encodeURIComponent(pdfFile) : ''}"
-                                 data-search-mode="${enableSmartSearch ? 'smart' : 'normal'}">
-                                <div class="regulation-item-header">
-                                    <i class="fas ${regulationIcon} regulation-item-icon"></i>
-                                    <span class="regulation-item-name">${reg.name}</span>
-                                    ${enableSmartSearch ? '<span style="font-size: 10px; color: #667eea; margin-left: 5px;">[智能搜索]</span>' : ''}
-                                </div>
-                                <div class="regulation-item-reason">${reg.reason}</div>
-                            </div>
-                        `;
-                    });
-                    
-                    html += `
-                            </div>
-                        </div>
-                    `;
+            const regulationList = Array.isArray(regulations)
+                ? regulations
+                : Object.values(regulations || {}).flat();
+            let html = '<div class="regulation-items">';
+
+            regulationList.forEach(reg => {
+                const file = reg.file || '';
+                const previewUrl = reg.preview_url || '';
+                let pdfFile = null;
+                for (const [keyword, pdf] of Object.entries(regulationPdfMap)) {
+                    if (reg.name.includes(keyword)) {
+                        pdfFile = pdf;
+                        break;
+                    }
                 }
+
+                const isWordDocument = /\.docx?$/i.test(file);
+                const enableSmartSearch = !!(!previewUrl && !isWordDocument && pdfFile && currentChemicalInfo && (currentChemicalInfo.cas || currentChemicalInfo.name));
+                const regulationIcon = isWordDocument ? 'fa-file-word' : 'fa-file-pdf';
+
+                html += `
+                    <div class="regulation-item"
+                         onclick="handleRegulationItemClick(this)"
+                         data-reg-file="${encodeURIComponent(file)}"
+                         data-reg-name="${encodeURIComponent(reg.name)}"
+                         data-preview-url="${encodeURIComponent(previewUrl)}"
+                         data-download-url="${encodeURIComponent(reg.download_url || '')}"
+                         data-pdf-file="${pdfFile ? encodeURIComponent(pdfFile) : ''}"
+                         data-search-mode="${enableSmartSearch ? 'smart' : 'normal'}">
+                        <div class="regulation-item-header">
+                            <i class="fas ${regulationIcon} regulation-item-icon"></i>
+                            <span class="regulation-item-name">${escapeHtml(reg.name)}</span>
+                            ${enableSmartSearch ? '<span style="font-size: 10px; color: #667eea; margin-left: 5px;">[智能搜索]</span>' : ''}
+                            ${reg.download_url ? `<a href="${escapeHtml(reg.download_url)}" onclick="event.stopPropagation()" title="下载原文件" aria-label="下载原文件" style="color: #667eea; font-size: 14px;"><i class="fas fa-download"></i></a>` : ''}
+                        </div>
+                        <div class="regulation-item-reason">${escapeHtml(reg.reason || '')}</div>
+                    </div>
+                `;
             });
-            
-            if (html === '') {
+            html += '</div>';
+
+            if (regulationList.length === 0) {
                 html = '<div class="no-regulations"><i class="fas fa-info-circle"></i> 暂无匹配的法规信息</div>';
             }
             
@@ -8265,15 +8198,22 @@
             try {
                 const regFile = decodeURIComponent(element.getAttribute('data-reg-file') || '');
                 const regName = decodeURIComponent(element.getAttribute('data-reg-name') || '法规文件');
+                const previewUrl = decodeURIComponent(element.getAttribute('data-preview-url') || '');
+                const downloadUrl = decodeURIComponent(element.getAttribute('data-download-url') || '');
                 const pdfFile = decodeURIComponent(element.getAttribute('data-pdf-file') || '');
                 const searchMode = element.getAttribute('data-search-mode') || 'normal';
+
+                if (previewUrl) {
+                    await openPdfViewerUrl(previewUrl, regName, `regulation_${previewUrl}`);
+                    return;
+                }
 
                 if (regFile.startsWith('word/')) {
                     const wordPath = regFile.slice('word/'.length)
                         .split('/')
                         .map(encodeURIComponent)
                         .join('/');
-                    const wordWindow = window.open(`/regulation-word/${wordPath}`, '_blank');
+                    const wordWindow = window.open(downloadUrl || `/regulation-word/${wordPath}`, '_blank');
                     if (wordWindow) wordWindow.opener = null;
                     return;
                 }

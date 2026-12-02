@@ -3,7 +3,7 @@
 专业化查询界面
 """
 
-from flask import Flask, render_template, request, jsonify, send_from_directory, send_file, url_for
+from flask import Flask, abort, render_template, request, jsonify, send_from_directory, send_file, url_for
 import pymysql
 import json
 import hmac
@@ -17,7 +17,8 @@ from unicodedata import normalize
 import re
 from functools import lru_cache
 from pathlib import Path
-from regulation_content_indexer import RegulationContentIndexer
+from threading import Event, Lock, Thread
+from regulation_library import RegulationLibrary
 from ai_analyzer import analyze_compatibility_with_ai, extract_chapter_summary
 from smart_chapter_locator import SmartChapterLocator
 
@@ -27,15 +28,41 @@ chapter_locator = SmartChapterLocator()
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 限制上传文件大小为16MB
 app.config['UPLOAD_FOLDER'] = 'uploads'
-app.config['PDF_FOLDER'] = 'pdf'
 
 # 确保文件夹存在
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
-os.makedirs(app.config['PDF_FOLDER'], exist_ok=True)
 
-# 初始化法规内容索引器
-regulation_indexer = RegulationContentIndexer()
-regulation_indexer.load_index()  # 静默加载
+REGULATION_ROOT = Path(app.root_path) / '条例'
+regulation_library = RegulationLibrary(root=REGULATION_ROOT)
+regulation_refresh_lock = Lock()
+regulation_refresh_thread = None
+
+
+def start_regulation_refresh():
+    """首次启动后在后台检查法规文件变更。"""
+    global regulation_refresh_thread
+
+    with regulation_refresh_lock:
+        if regulation_refresh_thread is not None:
+            return
+
+        def refresh_loop():
+            interval = Event()
+            while True:
+                try:
+                    summary = regulation_library.refresh()
+                    if any(summary.get(key) for key in ('added', 'updated', 'deleted')):
+                        app.logger.info('法规索引更新 %s', {
+                            key: summary.get(key) for key in ('total', 'indexed', 'no_text', 'added', 'updated', 'deleted')
+                        })
+                        if summary.get('errors'):
+                            app.logger.warning('有 %d 份法规文件读取失败', len(summary['errors']))
+                except Exception:
+                    app.logger.exception('法规索引更新失败')
+                interval.wait(10)
+
+        regulation_refresh_thread = Thread(target=refresh_loop, name='regulation-index', daemon=True)
+        regulation_refresh_thread.start()
 
 # 初始化语义搜索引擎（可选功能，静默加载）
 semantic_engine = None
@@ -185,28 +212,85 @@ def regulation_listing_status(content, regulation_name, regulation_names):
     return None
 
 
-def is_regulation_listed(content, regulation_name, regulation_names):
-    """兼容旧调用方，只将明确列入状态视为真。"""
-    return regulation_listing_status(content, regulation_name, regulation_names) is True
+@lru_cache(maxsize=1)
+def load_regulation_rules():
+    with open(Path(app.root_path) / 'regulation_mapping.json', encoding='utf-8') as source:
+        return json.load(source)
 
 
-def word_regulation_context(chapter):
-    content = chapter['内容'] if chapter else ''
+def regulation_match_context(chapters):
+    """整理 MSDS 中可用于匹配法规的证据。"""
+    rules = load_regulation_rules()
+    content = chapters.get(15, '')
     titles = list(dict.fromkeys(re.findall(r'《([^《》\r\n]+)》', content)))
-    cited_titles = []
+    catalogs = {title.strip('《》'): rule for title, rule in rules['regulation_catalog_mapping'].items()}
+    catalog_names = set(titles) | catalogs.keys()
     reference_titles = {}
-    for title in titles:
-        status = regulation_listing_status(content, title, titles)
-        if status is True:
+
+    def add_files(rule, reason):
+        for file_path in rule['files']:
+            reference_titles.setdefault(Path(file_path).stem, reason)
+
+    cited_titles = []
+    for title in dict.fromkeys([*titles, *catalogs]):
+        status = regulation_listing_status(content, title, catalog_names)
+        if status is False:
+            continue
+        # 名录标题需要有明确列入状态，一般法规引文可直接作为匹配依据。
+        is_catalog = title in catalogs or '名录' in title or '目录' in title
+        if title in titles and (status is True or not is_catalog):
             cited_titles.append(title)
-        if status is True:
-            catalog = re.split(r'[（(]', title, maxsplit=1)[0]
-            if catalog == '危险化学品目录':
-                reference_titles['中华人民共和国危险化学品安全法'] = title
-                reference_titles['危险化学品安全管理条例'] = title
-            elif catalog == '高毒物品目录':
-                reference_titles['使用有毒物品作业场所劳动保护条例'] = title
-    return cited_titles, reference_titles
+        if status is not True:
+            continue
+
+        reason = f'MSDS 第15章显示列入《{title}》'
+        if title in catalogs:
+            add_files(catalogs[title], reason)
+        catalog = re.split(r'[（(]', title, maxsplit=1)[0]
+        if catalog == '危险化学品目录':
+            reference_titles.setdefault('中华人民共和国危险化学品安全法', reason + '，法规主题参考')
+            reference_titles.setdefault('危险化学品安全管理条例', reason + '，法规主题参考')
+        elif catalog == '高毒物品目录':
+            reference_titles.setdefault('使用有毒物品作业场所劳动保护条例', reason + '，法规主题参考')
+
+    chapter2 = chapters.get(2, '')
+    ghs_lines = extract_block_after_heading(
+        chapter2, 'GHS危险性类别', stop_prefixes=('GHS标签要素', '危险性说明')
+    )
+    hazards = []
+    for hazard, rule in rules['ghs_category_mapping'].items():
+        if any(
+            line.startswith(keyword)
+            for line in ghs_lines
+            for keyword in rule.get('keywords', [hazard])
+        ):
+            hazards.append(hazard)
+            add_files(rule, f'MSDS 第2章危险类别：{hazard}')
+
+    transport_class, marine_pollutant = extract_transport_class(chapters.get(14, ''))
+    transport_rule = rules['transport_class_mapping'].get(transport_class)
+    if transport_rule:
+        add_files(transport_rule, f'MSDS 第14章运输分类：{transport_rule["name"]}')
+    if marine_pollutant:
+        add_files(rules['marine_pollutant_mapping']['是'], 'MSDS 第14章标记为海洋污染物')
+
+    for value, ranges, label, unit in (
+        (extract_flash_point(chapters.get(9, '')), rules['flash_point_mapping'].values(), '闪点', '℃'),
+        (extract_ld50(chapters.get(11, '')), rules['toxicity_mapping']['ld50_ranges'], 'LD50', 'mg/kg'),
+        (extract_aquatic_lc50(chapters.get(12, '')), rules['aquatic_toxicity_mapping']['lc50_ranges'], 'LC50', 'mg/L'),
+    ):
+        if value is None:
+            continue
+        for rule in ranges:
+            if rule.get('min', float('-inf')) <= value < rule.get('max', float('inf')):
+                add_files(rule, f'MSDS {label}：{value:g} {unit}')
+                break
+
+    for hazard, key in (('易燃液体', '易燃'), ('易燃固体', '固体_易燃')):
+        if hazard in hazards:
+            add_files(rules['flammability_mapping'][key], f'MSDS 第2章{hazard}参考')
+
+    return cited_titles, hazards, reference_titles
 
 
 def ambiguous_search_response(keyword, matches, search_type):
@@ -276,44 +360,19 @@ def extract_number_from_text(text, pattern=r'(\d+\.?\d*)'):
     return None
 
 def extract_transport_class(content):
-    """从第14章提取UN运输分类"""
-    import re
-    # 匹配联合国危险货物编号（UN编号）和类别
-    patterns = [
-        r'UN\s*编号[：:]\s*(\d+)',
-        r'联合国危险货物编号[：:]\s*(\d+)',
-        r'联合国编号[：:]\s*(\d+)',
-        r'UN\s+No\.\s*[：:]?\s*(\d+)'
-    ]
-    
-    un_number = None
-    for pattern in patterns:
-        match = re.search(pattern, content, re.IGNORECASE)
-        if match:
-            un_number = match.group(1)
-            break
-    
-    # 提取运输危险类别
-    class_patterns = [
-        r'运输危险类别[：:]\s*(\d+\.?\d*)',
-        r'危险性类别[：:]\s*(\d+\.?\d*)',
-        r'类别[：:]\s*(\d+\.?\d*)',
-        r'Class\s*[：:]?\s*(\d+\.?\d*)'
-    ]
-    
-    transport_class = None
-    for pattern in class_patterns:
-        match = re.search(pattern, content, re.IGNORECASE)
-        if match:
-            transport_class = match.group(1).split('.')[0]  # 取整数部分
-            break
-    
-    # 检查是否为海洋污染物
-    marine_pollutant = False
-    if any(keyword in content for keyword in ['海洋污染物', '海洋污染', 'Marine pollutant', 'MARPOL']):
-        marine_pollutant = True
-    
-    return transport_class, marine_pollutant
+    """兼容同行和分行的运输类别与海洋污染物字段。"""
+    text = normalize('NFKC', content)
+    class_match = re.search(
+        r'^\s*(?:运输(?:主要)?危险类别|危险性类别|类别|Class)\s*:?\s*([1-9])(?:\.\d+)?(?!\d)',
+        text, flags=re.MULTILINE | re.IGNORECASE,
+    )
+    marine_states = re.findall(
+        r'^\s*(?:海洋污染物|Marine pollutant)(?:\s*\([^\n)]*\))?\s*:?\s*(是|否|无|yes|no)(?![\w])',
+        text, flags=re.MULTILINE | re.IGNORECASE,
+    )
+    return class_match[1] if class_match else None, bool(
+        marine_states and marine_states[-1].casefold() in ('是', 'yes')
+    )
 
 def extract_flash_point(content):
     """从第9章提取闪点"""
@@ -369,86 +428,6 @@ def extract_aquatic_lc50(content):
             except:
                 pass
     return None
-
-def extract_keywords_from_msds(chemical_name, cas_number, chapters):
-    """从化学品信息和msds章节中提取关键词"""
-    import re
-    keywords = set()
-    
-    # 1. 添加化学品基本信息
-    if chemical_name:
-        keywords.add(chemical_name)
-        # 提取化学品名称中的关键部分
-        # 例如："甲醇" -> "甲", "醇"
-        for char in chemical_name:
-            if len(char) >= 2:
-                keywords.add(char)
-    
-    if cas_number:
-        keywords.add(cas_number)
-    
-    # 2. 从各章节提取关键词
-    for chapter in chapters:
-        content = chapter.get('内容', '')
-        chapter_num = chapter.get('章节序号', 0)
-        
-        # 第2章：危险性概述 - 提取GHS分类
-        if chapter_num == 2:
-            ghs_keywords = [
-                '易燃液体', '易燃气体', '易燃固体', '爆炸物', '氧化性液体', 
-                '氧化性固体', '氧化性气体', '加压气体', '自反应物质', 
-                '自燃液体', '自燃固体', '自热物质', '遇水放出易燃气体',
-                '有机过氧化物', '金属腐蚀物', '急性毒性', '皮肤腐蚀',
-                '严重眼损伤', '呼吸道致敏', '皮肤致敏', '生殖细胞致突变',
-                '致癌', '生殖毒性', '特异性靶器官毒性', '吸入危害',
-                '对水生环境的危害', '对臭氧层的危害', '腐蚀', '刺激'
-            ]
-            for kw in ghs_keywords:
-                if kw in content:
-                    keywords.add(kw)
-            
-            # 提取类别信息
-            category_matches = re.findall(r'类别\s*[1-4A-E]', content)
-            keywords.update(category_matches)
-        
-        # 第9章：理化特性 - 提取物态和特性
-        elif chapter_num == 9:
-            property_keywords = ['易燃', '可燃', '液体', '固体', '气体', '粉末']
-            for kw in property_keywords:
-                if kw in content:
-                    keywords.add(kw)
-        
-        # 第11章：毒理学信息 - 提取毒性关键词
-        elif chapter_num == 11:
-            toxicity_keywords = ['剧毒', '高毒', '中等毒性', '低毒', '微毒', '急性毒性', '慢性毒性']
-            for kw in toxicity_keywords:
-                if kw in content:
-                    keywords.add(kw)
-        
-        # 第14章：运输信息 - 提取运输分类
-        elif chapter_num == 14:
-            # 提取UN编号
-            un_matches = re.findall(r'UN\s*(\d{4})', content)
-            keywords.update(f'UN{un}' for un in un_matches)
-            
-            # 提取运输类别
-            class_matches = re.findall(r'类别\s*[：:]\s*(\d)', content)
-            keywords.update(f'运输类别{c}' for c in class_matches)
-            
-            if '海洋污染物' in content:
-                keywords.add('海洋污染物')
-        
-        # 第15章：法规信息 - 提取已列入的法规
-        elif chapter_num == 15:
-            # 提取法规名称（书名号内容）
-            regulation_matches = re.findall(r'《(.+?)》', content)
-            keywords.update(regulation_matches)
-    
-    # 过滤太短或无效的关键词
-    keywords = {kw for kw in keywords if len(kw) >= 2 and kw.strip()}
-    
-    return list(keywords)
-
 
 def get_clean_lines(text):
     """清洗章节文本，移除空行和无意义的编号行"""
@@ -1526,370 +1505,105 @@ def semantic_status():
             }
         })
 
+def regulation_file_urls(filepath):
+    file_url = url_for('serve_library_regulation', filepath=filepath)
+    preview_url = file_url if Path(filepath).suffix.lower() == '.pdf' else url_for(
+        'preview_word_document', filepath=filepath
+    )
+    return {
+        'view_url': file_url,
+        'preview_url': preview_url,
+        'download_url': url_for('serve_library_regulation', filepath=filepath, download=1),
+    }
+
+
 @app.route('/api/regulations/<int:chemical_id>', methods=['GET'])
 def get_regulations(chemical_id):
-    """获取化学品相关法规"""
+    """查询统一法规目录内与化学品相关的文件。"""
+    start_regulation_refresh()
     try:
-        # 1. 查询化学品信息和msds数据
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        
-        # 获取化学品基本信息
-        cursor.execute("""
-            SELECT c.编号, c.CAS号, c.中文名, c.英文名
-            FROM 化学品 c
-            WHERE c.编号 = %s
-        """, (chemical_id,))
-        chemical = cursor.fetchone()
-        
-        if not chemical:
-            cursor.close()
-            conn.close()
-            return jsonify({'error': '化学品不存在'}), 404
-        
-        # 获取msds章节数据（第2,9,11,14,15章）
-        cursor.execute("""
-            SELECT s.章节序号, s.章节标题, s.内容
-            FROM msds文档 d
-            JOIN msds章节 s ON d.编号 = s.文档编号
-            WHERE d.化学品编号 = %s AND s.章节序号 IN (2, 9, 11, 14, 15)
-            ORDER BY s.章节序号
-        """, (chemical_id,))
-        chapters = cursor.fetchall()
-        
-        cursor.close()
-        conn.close()
-        
-        # 2. 加载法规映射配置
-        mapping_file = os.path.join(os.path.dirname(__file__), 'regulation_mapping.json')
-        with open(mapping_file, 'r', encoding='utf-8') as f:
-            regulation_mapping = json.load(f)
-        
-        # 3. 智能匹配法规
-        matched_regulations = []
-        
-        # 3.1 从第15章提取法规列入状态
-        chapter15 = next((ch for ch in chapters if ch['章节序号'] == 15), None)
-        if chapter15:
-            content = chapter15['内容']
-            regulation_names = [name.strip('《》') for name in regulation_mapping['regulation_catalog_mapping']]
+        with get_db_connection() as conn, conn.cursor() as cursor:
+            cursor.execute(
+                'SELECT 编号, CAS号, 中文名, 英文名 FROM 化学品 WHERE 编号 = %s',
+                (chemical_id,),
+            )
+            chemical = cursor.fetchone()
+            if not chemical:
+                return jsonify({'error': '化学品不存在'}), 404
 
-            # 解析法规列入状态
-            for regulation_name, regulation_info in regulation_mapping['regulation_catalog_mapping'].items():
-                # 去掉书名号，用于匹配
-                clean_name = regulation_name.strip('《》')
-                
-                # 检查是否列入该法规
-                if clean_name in content:
-                    is_listed = regulation_listing_status(content, clean_name, regulation_names)
-                    
-                    if is_listed:
-                        for file_path in regulation_info['files']:
-                            matched_regulations.append({
-                                'file': file_path,
-                                'name': os.path.basename(file_path).replace('.pdf', ''),
-                                'reason': f'msds数据显示可能涉及{regulation_name}',
-                                'priority': regulation_info['priority'],
-                                'category': regulation_info['category']
-                            })
-        
-        # 3.2 从第2章提取GHS危险性类别
-        chapter2 = next((ch for ch in chapters if ch['章节序号'] == 2), None)
-        if chapter2:
-            content = chapter2['内容']
-            
-            # 匹配GHS分类
-            for ghs_name, ghs_info in regulation_mapping['ghs_category_mapping'].items():
-                # 检查关键词
-                keywords = ghs_info.get('keywords', [ghs_name])
-                for keyword in keywords:
-                    if keyword in content:
-                        for file_path in ghs_info['files']:
-                            # 避免重复添加
-                            if not any(r['file'] == file_path for r in matched_regulations):
-                                matched_regulations.append({
-                                    'file': file_path,
-                                    'name': os.path.basename(file_path).replace('.pdf', ''),
-                                    'reason': f'危险特性匹配度：{ghs_name}',
-                                    'priority': ghs_info['priority'],
-                                    'category': ghs_info['category']
-                                })
-                        break  # 找到一个关键词即可
-        
-        # 3.3 从第14章提取运输分类信息
-        chapter14 = next((ch for ch in chapters if ch['章节序号'] == 14), None)
-        if chapter14:
-            content = chapter14['内容']
-            transport_class, marine_pollutant = extract_transport_class(content)
-            
-            # 匹配运输分类法规
-            if transport_class and 'transport_class_mapping' in regulation_mapping:
-                if transport_class in regulation_mapping['transport_class_mapping']:
-                    class_info = regulation_mapping['transport_class_mapping'][transport_class]
-                    for file_path in class_info['files']:
-                        if not any(r['file'] == file_path for r in matched_regulations):
-                            matched_regulations.append({
-                                'file': file_path,
-                                'name': os.path.basename(file_path).replace('.pdf', ''),
-                                'reason': f'运输分类匹配：{class_info["name"]}（第{transport_class}类）',
-                                'priority': class_info['priority'],
-                                'category': class_info['category']
-                            })
-            
-            # 匹配海洋污染物
-            if marine_pollutant and 'marine_pollutant_mapping' in regulation_mapping:
-                marine_info = regulation_mapping['marine_pollutant_mapping']['是']
-                for file_path in marine_info['files']:
-                    if not any(r['file'] == file_path for r in matched_regulations):
-                        matched_regulations.append({
-                            'file': file_path,
-                            'name': os.path.basename(file_path).replace('.pdf', ''),
-                            'reason': 'msds数据显示该物质可能为海洋污染物',
-                            'priority': marine_info['priority'],
-                            'category': marine_info['category']
-                        })
-        
-        # 3.4 从第9章提取理化特性
-        chapter9 = next((ch for ch in chapters if ch['章节序号'] == 9), None)
-        if chapter9:
-            content = chapter9['内容']
-            flash_point = extract_flash_point(content)
-            
-            # 匹配闪点范围
-            if flash_point is not None and 'flash_point_mapping' in regulation_mapping:
-                for range_key, range_info in regulation_mapping['flash_point_mapping'].items():
-                    min_val = range_info.get('min', float('-inf'))
-                    max_val = range_info.get('max', float('inf'))
-                    
-                    if min_val <= flash_point < max_val:
-                        for file_path in range_info['files']:
-                            if not any(r['file'] == file_path for r in matched_regulations):
-                                matched_regulations.append({
-                                    'file': file_path,
-                                    'name': os.path.basename(file_path).replace('.pdf', ''),
-                                    'reason': f'闪点特性：{range_info["name"]}（{flash_point}℃）',
-                                    'priority': range_info['priority'],
-                                    'category': range_info['category']
-                                })
-                        break  # 只匹配一个范围
-            
-            # 检查易燃性描述
-            if 'flammability_mapping' in regulation_mapping:
-                if '易燃' in content:
-                    # 判断是液体还是固体
-                    if any(keyword in content for keyword in ['液体', '液态']):
-                        if '易燃' in regulation_mapping['flammability_mapping']:
-                            flam_info = regulation_mapping['flammability_mapping']['易燃']
-                            for file_path in flam_info['files']:
-                                if not any(r['file'] == file_path for r in matched_regulations):
-                                    matched_regulations.append({
-                                        'file': file_path,
-                                        'name': os.path.basename(file_path).replace('.pdf', ''),
-                                        'reason': '理化特性显示该物质可能为易燃物',
-                                        'priority': flam_info['priority'],
-                                        'category': flam_info['category']
-                                    })
-                    elif any(keyword in content for keyword in ['固体', '固态', '粉末']):
-                        if '固体_易燃' in regulation_mapping['flammability_mapping']:
-                            flam_info = regulation_mapping['flammability_mapping']['固体_易燃']
-                            for file_path in flam_info['files']:
-                                if not any(r['file'] == file_path for r in matched_regulations):
-                                    matched_regulations.append({
-                                        'file': file_path,
-                                        'name': os.path.basename(file_path).replace('.pdf', ''),
-                                        'reason': '理化特性显示该物质可能为易燃固体',
-                                        'priority': flam_info['priority'],
-                                        'category': flam_info['category']
-                                    })
-        
-        # 3.5 从第11章提取毒理学信息
-        chapter11 = next((ch for ch in chapters if ch['章节序号'] == 11), None)
-        if chapter11:
-            content = chapter11['内容']
-            ld50 = extract_ld50(content)
-            
-            # 匹配LD50范围
-            if ld50 is not None and 'toxicity_mapping' in regulation_mapping:
-                if 'ld50_ranges' in regulation_mapping['toxicity_mapping']:
-                    for range_info in regulation_mapping['toxicity_mapping']['ld50_ranges']:
-                        min_val = range_info.get('min', float('-inf'))
-                        max_val = range_info.get('max', float('inf'))
-                        
-                        if min_val <= ld50 < max_val:
-                            for file_path in range_info['files']:
-                                if not any(r['file'] == file_path for r in matched_regulations):
-                                    matched_regulations.append({
-                                        'file': file_path,
-                                        'name': os.path.basename(file_path).replace('.pdf', ''),
-                                        'reason': f'毒性指标：{range_info["name"]}（LD50={ld50} mg/kg）',
-                                        'priority': range_info['priority'],
-                                        'category': range_info['category']
-                                    })
-                            break  # 只匹配一个范围
-            
-            # 提取水生生物毒性
-            aquatic_lc50 = extract_aquatic_lc50(content)
-            if aquatic_lc50 is not None and 'aquatic_toxicity_mapping' in regulation_mapping:
-                if 'lc50_ranges' in regulation_mapping['aquatic_toxicity_mapping']:
-                    for range_info in regulation_mapping['aquatic_toxicity_mapping']['lc50_ranges']:
-                        min_val = range_info.get('min', float('-inf'))
-                        max_val = range_info.get('max', float('inf'))
-                        
-                        if min_val <= aquatic_lc50 < max_val:
-                            for file_path in range_info['files']:
-                                if not any(r['file'] == file_path for r in matched_regulations):
-                                    matched_regulations.append({
-                                        'file': file_path,
-                                        'name': os.path.basename(file_path).replace('.pdf', ''),
-                                        'reason': f'水生毒性：{range_info["name"]}（LC50={aquatic_lc50} mg/L）',
-                                        'priority': range_info['priority'],
-                                        'category': range_info['category']
-                                    })
-                            break
-        
-        # 3.6 添加通用法规
-        common_info = regulation_mapping['common_regulations']
-        for file_path in common_info['files']:
-            if not any(r['file'] == file_path for r in matched_regulations):
-                matched_regulations.append({
-                    'file': file_path,
-                    'name': os.path.basename(file_path).replace('.pdf', ''),
-                    'reason': '基础法规参考',
-                    'priority': common_info['priority'],
-                    'category': common_info['category']
-                })
-        
-        # 3.7 内容智能匹配（基于法规文本内容）
-        if regulation_indexer.index:  # 确保索引已加载
-            try:
-                # 提取msds关键词
-                keywords = extract_keywords_from_msds(
-                    chemical.get('中文名', ''),
-                    chemical.get('CAS号', ''),
-                    chapters
-                )
-                
-                # 使用索引搜索相关法规
-                content_matches = regulation_indexer.search_by_keywords(keywords, max_results=10)
-                cited_titles, reference_titles = word_regulation_context(chapter15)
-                content_matches += regulation_indexer.search_word_regulations(
-                    chemical.get('CAS号'), cited_titles, reference_titles
-                )
-                
-                # 添加内容匹配的法规（优先级4）
-                for match in content_matches:
-                    file_path = match['file']
-                    # 避免重复添加已匹配的法规
-                    if not any(r['file'] == file_path for r in matched_regulations):
-                        regulation = {
-                            'file': file_path,
-                            'name': match['title'] or os.path.basename(file_path).replace('.pdf', ''),
-                            'reason': match['reason'],
-                            'priority': 4,  # 内容匹配优先级为4（低于配置匹配）
-                            'category': match.get('category', '内容推荐'),
-                            'score': match.get('score', 0),  # 保留匹配分数
-                            'format': match.get('format', 'pdf')
-                        }
-                        if file_path.startswith('word/'):
-                            regulation['download_url'] = url_for(
-                                'serve_regulation_word', filepath=file_path.removeprefix('word/')
-                            )
-                        matched_regulations.append(regulation)
-            except Exception as e:
-                print(f"⚠️  内容匹配失败: {e}")
-                # 内容匹配失败不影响其他匹配，继续执行
-        
-        # 4. 按优先级排序
-        matched_regulations.sort(key=lambda x: x['priority'])
-        
-        # 5. 按分类分组
-        regulations_by_category = {}
-        for reg in matched_regulations:
-            category = reg['category']
-            if category not in regulations_by_category:
-                regulations_by_category[category] = []
-            regulations_by_category[category].append(reg)
-        
+            cursor.execute(
+                'SELECT 别名 FROM 化学品别名 WHERE 化学品编号 = %s',
+                (chemical_id,),
+            )
+            names = [chemical['中文名'], chemical['英文名'], *(row['别名'] for row in cursor.fetchall())]
+            cursor.execute("""
+                SELECT s.章节序号, s.内容
+                FROM msds文档 d
+                JOIN msds章节 s ON d.编号 = s.文档编号
+                WHERE d.化学品编号 = %s AND s.章节序号 IN (2, 9, 11, 12, 14, 15)
+                ORDER BY d.编号, s.章节序号
+            """, (chemical_id,))
+            chapters = {}
+            for chapter in cursor.fetchall():
+                chapters.setdefault(chapter['章节序号'], chapter['内容'] or '')
+
+        names = dedupe_keep_order(
+            part for value in names for part in re.split(r'[|；;、]', value or '')
+        )
+        citations, hazards, references = regulation_match_context(chapters)
+        matches = regulation_library.search(
+            cas_number=chemical['CAS号'],
+            names=names,
+            cited_titles=citations,
+            hazards=hazards,
+            reference_titles=references,
+        )
+        regulations = []
+        by_category = {}
+        for match in matches:
+            regulation = {**match, **regulation_file_urls(match['file'])}
+            regulations.append(regulation)
+            by_category.setdefault(match['category'], []).append(regulation)
         return jsonify({
-            'chemical': process_results([chemical])[0] if chemical else None,
-            'total': len(matched_regulations),
-            'regulations': matched_regulations,
-            'by_category': regulations_by_category
+            'chemical': process_results([chemical])[0],
+            'total': len(regulations),
+            'regulations': regulations,
+            'by_category': by_category,
         })
-    
-    except Exception as e:
-        return jsonify({'error': f'获取法规失败: {str(e)}'}), 500
+    except Exception:
+        app.logger.exception('获取法规失败')
+        return jsonify({'error': '获取法规失败'}), 500
+
 
 @app.route('/regulation-pdf/<path:filepath>')
 def serve_regulation_pdf(filepath):
-    """提供法规PDF文件访问"""
-    try:
-        # 法规PDF文件在化学品法规pdf文件夹中
-        regulation_folder = os.path.join(os.path.dirname(__file__), '化学品法规pdf')
-        return send_from_directory(regulation_folder, filepath, as_attachment=request.args.get('download') == '1')
-    except FileNotFoundError:
-        return jsonify({'error': 'PDF文件未找到'}), 404
+    """兼容旧法规 PDF 链接。"""
+    if filepath == '国家标准/固体化学品的可燃性测定方法.pdf':
+        filepath = '行业标准/固体化学品的可燃性测定方法.pdf'
+    return send_regulation_file(f'化学品法规pdf/{filepath}', {'.pdf'})
 
 
 @app.route('/regulation-word/<path:filepath>')
 def serve_regulation_word(filepath):
-    """提供安全生产条例目录中的DOC和DOCX法规文件"""
-    if os.path.splitext(filepath)[1].lower() not in ('.doc', '.docx'):
-        return jsonify({'error': '只支持DOC和DOCX法规文件'}), 404
-    regulation_folder = os.path.join(os.path.dirname(__file__), '安全生产条例')
-    return send_from_directory(regulation_folder, filepath, as_attachment=request.args.get('download') == '1')
+    """兼容旧 Word 法规下载链接。"""
+    return send_regulation_file(f'安全生产条例/{filepath}', {'.doc', '.docx'}, as_attachment=True)
 
 
-@lru_cache(maxsize=1)
-def get_document_file_catalog():
-    """收集法规、名录和协议目录中的 PDF、DOC、DOCX 文件。"""
-    root = Path(__file__).resolve().parent
-    sources = (
-        ('化学品法规pdf', '法规PDF', 'serve_regulation_pdf', 'filepath', False),
-        ('pdf', 'PDF名录', 'serve_pdf', 'filename', False),
-        ('协议pdf', '协议与声明', 'serve_agreement_pdf', 'filename', False),
-        ('安全生产条例', '安全生产条例', 'serve_regulation_word', 'filepath', True)
-    )
-    allowed_extensions = {'.pdf', '.doc', '.docx'}
-    files = []
-    format_counts = {'pdf': 0, 'doc': 0, 'docx': 0}
+@app.route('/regulation-file/<path:filepath>')
+def serve_library_regulation(filepath):
+    return send_regulation_file(filepath, {'.pdf', '.doc', '.docx'})
 
-    for folder_name, source_name, endpoint, url_parameter, supports_word_preview in sources:
-        source_folder = root / folder_name
-        if not source_folder.is_dir():
-            continue
-        for path in source_folder.rglob('*'):
-            if not path.is_file() or path.suffix.lower() not in allowed_extensions:
-                continue
-            if path.name.startswith('~$'):
-                continue
 
-            relative_path = path.relative_to(source_folder).as_posix()
-            extension = path.suffix.lower()[1:]
-            file_url = url_for(endpoint, **{url_parameter: relative_path})
-            preview_url = None
-            if supports_word_preview:
-                preview_url = url_for('preview_word_document', filepath=relative_path)
-
-            files.append({
-                'title': path.stem,
-                'name': path.name,
-                'format': extension,
-                'source': source_name,
-                'relative_path': relative_path,
-                'view_url': file_url,
-                'preview_url': preview_url,
-                'download_url': f'{file_url}?download=1'
-            })
-            format_counts[extension] += 1
-
-    files.sort(key=lambda item: (item['title'].casefold(), item['source'], item['relative_path'].casefold()))
-    return files, format_counts
+def send_regulation_file(filepath, extensions, as_attachment=False):
+    source = regulation_library.resolve(filepath)
+    if source is None or source.suffix.lower() not in extensions:
+        abort(404)
+    return send_file(source, as_attachment=as_attachment or request.args.get('download') == '1')
 
 
 @app.route('/api/regulation-files', methods=['GET'])
 def list_regulation_files():
-    """分页列出法规、名录、协议目录中的 PDF、DOC 和 DOCX。"""
+    """递归列出条例目录的 PDF、DOC 和 DOCX。"""
     try:
         page = int(request.args.get('page', '1'))
         per_page = int(request.args.get('per_page', '25'))
@@ -1906,18 +1620,35 @@ def list_regulation_files():
         return jsonify({'error': 'format只支持all、pdf、doc、docx'}), 400
 
     keyword = request.args.get('keyword', '').strip().casefold()
-    all_files, format_counts = get_document_file_catalog()
+    start_regulation_refresh()
+    all_files = regulation_library.list_files()
+    format_counts = {'pdf': 0, 'doc': 0, 'docx': 0}
+    for item in all_files:
+        format_counts[item['format']] += 1
     files = [
         item for item in all_files
         if (file_format == 'all' or item['format'] == file_format)
-        and (not keyword or keyword in item['name'].casefold() or keyword in item['source'].casefold())
+        and keyword in item['file'].casefold()
     ]
+    files.sort(key=lambda item: (item['name'].casefold(), item['file']))
     total = len(files)
     total_pages = (total + per_page - 1) // per_page
     offset = (page - 1) * per_page
 
+    page_files = []
+    for item in files[offset:offset + per_page]:
+        path = Path(item['file'])
+        page_files.append({
+            'title': item['title'],
+            'name': path.name,
+            'format': item['format'],
+            'source': path.parent.as_posix() if path.parent.parts else '条例',
+            'relative_path': item['file'],
+            **regulation_file_urls(item['file']),
+        })
+
     return jsonify({
-        'files': files[offset:offset + per_page],
+        'files': page_files,
         'pagination': {
             'page': page,
             'per_page': per_page,
@@ -1967,16 +1698,18 @@ def preview_word_document(filepath):
     if os.path.splitext(filepath)[1].lower() not in ('.doc', '.docx'):
         return jsonify({'error': '只支持DOC和DOCX预览'}), 404
 
-    source_folder = (Path(__file__).resolve().parent / '安全生产条例').resolve()
-    source_path = Path(os.path.join(source_folder, filepath)).resolve()
-    if source_folder not in source_path.parents or not source_path.is_file():
+    source_path = regulation_library.resolve(filepath)
+    if source_path is None:
+        source_path = regulation_library.resolve(f'安全生产条例/{filepath}')
+    if source_path is None:
         return jsonify({'error': 'Word文件未找到'}), 404
 
     try:
         stat = source_path.stat()
-        pdf_bytes = convert_word_document_to_pdf(
-            str(source_path), stat.st_mtime_ns, stat.st_size
-        )
+        with regulation_library.word_lock:
+            pdf_bytes = convert_word_document_to_pdf(
+                str(source_path), stat.st_mtime_ns, stat.st_size
+            )
         return send_file(
             BytesIO(pdf_bytes),
             mimetype='application/pdf',
@@ -1988,14 +1721,8 @@ def preview_word_document(filepath):
 
 @app.route('/pdf/<path:filename>')
 def serve_pdf(filename):
-    """提供PDF文件访问"""
-    try:
-        return send_from_directory(
-            app.config['PDF_FOLDER'], filename,
-            as_attachment=request.args.get('download') == '1'
-        )
-    except FileNotFoundError:
-        return jsonify({'error': 'PDF文件未找到'}), 404
+    """兼容旧名录 PDF 链接。"""
+    return send_regulation_file(filename, {'.pdf'})
 
 @app.route('/agreement-pdf/<path:filename>')
 def serve_agreement_pdf(filename):
@@ -2447,5 +2174,7 @@ if __name__ == '__main__':
     port = int(os.environ.get('PORT', '5002'))
     print("[*] 易链危化品智能查询系统")
     print(f"[*] 访问地址: http://localhost:{port}")
+    if not debug or os.environ.get('WERKZEUG_RUN_MAIN') == 'true':
+        start_regulation_refresh()
     app.run(host='0.0.0.0', port=port, debug=debug)
 

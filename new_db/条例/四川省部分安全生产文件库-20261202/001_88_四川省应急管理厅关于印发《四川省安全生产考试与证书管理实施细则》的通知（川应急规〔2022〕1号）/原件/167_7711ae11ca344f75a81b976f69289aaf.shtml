@@ -1,0 +1,1362 @@
+<script type="text/javascript">
+function ContentUporNext(_nNowPageID,_target,_type){
+if(!content_str)return false;
+if(content_str.lastIndexOf("#####")==content_str.length-5){
+content_str = content_str.substring(0,content_str.length-5);
+}
+var tst = content_str.split("#####");
+for(var i=0;i<tst.length;i++){
+var iscan = tst[i].indexOf(_nNowPageID+"@@@@@");
+if(iscan != -1){
+if(i==0){///此时没有上一篇
+var prevReg = /^[PREV]|[prev]$/;
+if("PREV" !=_type){
+var content_tst = tst[i+1].split("@@@@@");
+document.write("<a href='"+content_tst[2]+"' target='"+_target+"'>"+content_tst[1]+"</a>");
+}
+}else if(i==tst.length-1){//此时没有下一篇
+if("NEXT" !=_type){
+var content_tst = tst[i-1].split("@@@@@");
+document.write("<a href='"+content_tst[2]+"' target='"+_target+"'>"+content_tst[1]+"</a>");
+}
+}else{
+if("PREV" ==_type){
+var content_up = tst[i-1].split("@@@@@");
+document.write("<a href='"+content_up[2]+"' target='"+_target+"'>"+content_up[1]+"</a>");
+}
+if("NEXT" ==_type){
+var content_next = tst[i+1].split("@@@@@");
+document.write("<a href='"+content_next[2]+"' target='"+_target+"'>"+content_next[1]+"</a>");
+}
+}
+break;
+}
+}
+}
+</script><script type="text/javascript" src='/scyjt/xzgfxwj/js/content_page.js'></script>
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="keywords" content="四川省,应急管理,应急厅,应急管理厅">
+        <meta name="description" content="四川省应急管理厅,四川应急管理,四川应急,四川应急厅 ">
+        <meta name="baidu-site-verification" content="EezwHzosVa">
+         <meta name="ContentSource" content="教育训练处">
+        
+<meta name="SiteName" content="四川省应急管理厅"/>
+<meta name="SiteDomain" content="yjt.sc.gov.cn"/>
+<meta name="SiteIDCode" content="5100000051"/>
+<meta name="ColumnName" content="行政规范性文件" />
+<meta name="ColumnDescription" content="行政规范性文件栏目"/>
+<meta name="ColumnKeywords" content="规范性文件,政策文件,规范性"/>
+<meta name="ColumnType" content="政策文件"/>
+<meta name="ArticleTitle" content="四川省应急管理厅关于印发《四川省安全生产考试与证书管理实施细则》的通知（川应急规〔2022〕1号）"/>
+<meta name="PubDate" content="2023-12-25 09:35:25"/>
+<meta name="Keywords" content="四川省应急管理厅关于印发《四川省安全生产考试与证书管理实施细则》的通知（川应急规〔2022〕1号）"/>
+<meta name="Description" content="四川省应急管理厅
+关于印发《四川省安全生产考试与证书管理
+实施细则》的通知（川应急规〔2022〕1号
+）"/>
+
+<meta name="others" content="页面生成时间 2023-12-25 09:35:25" />
+<meta name="template,templategroup,version" content="97aa8f599e7c41b1b25bb7933a2c78e8,default,2.0" />
+<title>
+             行政规范性文件  
+            四川省应急管理厅
+        </title>
+        <script src="/scyjt/xhtml/./js/checkIsPcForDetail.js">
+        </script>
+<link href="/scyjt/xhtml/css/normalize.css" rel="stylesheet">
+        <link href="/scyjt/xhtml/css/default.min.css" rel="stylesheet">
+    
+        <link href="/scyjt/xhtml/css/index.min.css" rel="stylesheet">
+
+        <link href="/scyjt/xhtml/css/font-awesome.min.css" rel="stylesheet">
+
+       <link href="/scyjt/xhtml/css/froala_style.min.css" rel="stylesheet">
+
+        <base target="_blank">
+
+    </head>
+ <body style="">
+   <div class="pc">
+    <header class="top-bar-container">
+
+            <div class="top-bar-wrapper">
+                <ul class="menu-wrapper">
+                    <li>
+                        <a href="https://weibo.com/u/3881660513?refer_flag=1005055014_&is_hot=1" target="_blank">
+                            <img src="/scyjt/xhtml/./img/sina-weibo.png">
+                            官方微博
+                        </a>
+                    </li>
+                    <li class="wechat">
+                        <a>
+                            <img src="/scyjt/xhtml/./img/wechat.png">
+                            官方微信
+                            <img src="/scyjt/xhtml/./img/wechatCode.jpg" class="qr-code">
+                        </a>
+                    </li>
+                    
+                    <li>
+                      <a href="javascript:void(0)" id="zh_cn_tw" target="_self">
+                          <img src="/scyjt/xhtml/./img/chinese-simple-traditional.png">
+                            <span>简／繁</span>
+                        </a>
+                     
+                    </li>
+                      <li>
+                  <a id="toolbarCtrl" href="javascript:void(0);" onclick="openToolbar();" title="无障碍辅助工具">  <span>无障碍</span></a>
+                     
+                    </li>
+                </ul>
+                <div class="search-container">
+                  <form action="" method="get"  name="form1" target="_blank" id="form1">
+                 <input name="searchWord" type="text" id="searchWord" size="50"   placeholder="请输入关键字" class="search"/>
+                
+                    <button class="search-btn" type="submit" name="button" id="button"  onclick="checkForm();"><i class="fa fa-search"></i></button>
+                 </form>
+                </div>
+            </div>
+        </header>
+<header class="header-wrapper">
+    <div class="header-container">
+        <a href="/scyjt/index.shtml" class="logo">
+            <img src="/scyjt/xhtml/./img/logo.png" alt="四川省应急管理厅 Logo" title="四川省应急管理厅">
+        </a>
+        <div class="words">
+            <p>
+                <img src="/scyjt/xhtml/./img/word.png" style="width: 300px;" class="fr-fic fr-dib">
+            </p>
+        </div>
+    </div>
+</header>
+<nav class="nav-container" id="main_menu">
+    <ul class="nav-body">
+        <li>
+            <img src="/scyjt/xhtml/./img/china.png">
+            四川应急厅
+        </li>
+        <li>
+            <a href="/scyjt/index.shtml" style="">
+                四川应急
+            </a>
+        </li>
+        <li>
+            <a href="https://yjt.sc.gov.cn/scyjt/shengtingdongtai/list.shtml">
+             新闻动态
+            </a>
+        </li>
+        <li>
+            <a href="/scyjt/jigouzhize/list_jgzz.shtml">
+               机构职责
+            </a>
+        </li>
+        <li>
+            <a href="https://yjt.sc.gov.cn/scyjt/gongkaizhinan/govInfoPublic2.shtml">
+                政府信息公开
+            </a>
+        </li>
+        <li>
+            <a href=" https://yjt.sc.gov.cn/scyjt/anquanshengchan/list_yjgl.shtml">
+                应急管理
+            </a>
+        </li>
+        <li>
+            <a href="https://yjt.sc.gov.cn/scyjt/zaixianfangtan/list.shtml">
+               政务互动
+            </a>
+        </li>
+    </ul>
+</nav>
+
+        <section class="detail-container">
+            <div class="body-inner">
+                <nav class="nav" id="nav2">
+                    <b>
+                        当前位置：
+                    </b>
+<a href='/scyjt/index.shtml'  target="_parent">首页</a>＞<a href='https://yjt.sc.gov.cn/scyjt/gongkaizhinan/govInfoPublic2.shtml'  target="_parent">信息公开</a>＞<a href='https://yjt.sc.gov.cn/scyjt/gongkaizhinan/govInfoPublic2.shtml'  target="_parent">政府信息公开</a>＞<a href='https://yjt.sc.gov.cn/scyjt/zhengcewenjian/GovInfoPublic.shtml'  target="_parent">政策文件</a>＞<a href='/scyjt/xzgfxwj/GovPublic_gfxwj.shtml'  target="_parent"><span>行政规范性文件</span></a>
+
+                </nav>
+               <div class="topbox">
+                    <ul class="clearfix">
+                        <li><strong>索 引 号 ：</strong>
+                            <span>
+                                746916859 /2022-00001
+                            </span>
+                        </li>
+                        <li><strong>公文种类：</strong><span><label title="其他">
+                                    通知
+                                </label></span></li>
+                        <li><strong>发布机构：</strong><span title="四川省应急管理厅">
+                                四川省应急管理厅
+                            </span></li>
+                        <li><strong>成文日期：</strong><span>
+                                2022-11-15
+                            </span></li>
+                        <li><strong>发布日期：</strong><span>
+                                2022-11-18
+                            </span></li>
+                        <li><strong>文  号：</strong><span class="n_wh">
+                                川应急规〔2022〕1号
+                            </span></li>
+                        <li><strong>有 效 性 ：</strong><span id="invalidTime">
+                                有效
+                            </span></li>
+                        <li class="fzrq" style="display: none;"><strong>废止日期：</strong> <span id="fzrq_Time">
+                                
+                            </span></li>
+
+                    </ul>
+
+                </div>
+                <div class="body-container">
+                    <div style="width: 78%;">
+                        <h1 class="title zc-title">
+                            四川省应急管理厅关于印发《四川省安全生产考试与证书管理实施细则》的通知（川应急规〔2022〕1号）
+                        </h1>
+
+                        <article class="content fr-view">
+                            <p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">各市（州）应急管理局，各有关单位：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">《四川省安全生产考试与证书管理实施细则》经应急厅2022年第6次厅长办公会审议通过，有效期5年。现印发你们，请认真贯彻执行。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">&ensp;</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: right; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">四川省应急管理厅</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: right; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">2022年11月15日</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">四川省安全生产考试与证书管理实施细则</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">第一章&ensp;总则</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第一条&ensp;</span>为规范和加强安全生产考试与证书管理工作，切实提高从业人员安全素质，根据《中华人民共和国安全生产法》《四川省安全生产条例》《生产经营单位安全培训规定》（原国家安全生产监督管理总局令第3号）、《特种作业人员安全技术培训考核管理规定》（原国家安全生产监督管理总局令第30号）、《安全生产培训管理办法》（原国家安全生产监督管理总局令第44号）、《煤矿安全培训规定》（原国家安全生产监督管理总局令第92号）、《安全生产资格考试与证书管理暂行办法》等法律、法规、规章及有关规定，结合我省实际，制定本细则。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二条</span>&ensp;本细则适用于本省行政区域内危险化学品的生产、经营、储存单位和煤矿、非煤矿山、烟花爆竹、金属冶炼等高危行业生产经营单位（以下统称高危企业）主要负责人、安全生产管理人员安全生产知识和管理能力考核，特种作业人员操作资格考试（以下统称安全生产考试）与证书管理工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三条</span>&ensp;安全生产考试与证书管理工作，坚持教考分离、统一标准、统一题库、统一证书、分级负责原则。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">应急管理厅为省级考核发证部门，负责组织、指导、监督全省安全生产考试与证书管理工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">各市（州）应急管理局为市级考核发证部门，负责组织、指导、监督本行政区域内安全生产考试与证书管理工作。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">第二章&ensp;考试中心（分中心）及考试点</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第四条</span>&ensp;四川省安全生产考试中心（简称省考试中心）在应急管理厅领导下，承担全省安全生产考试管理的具体工作。四川省安全科学技术研究院受应急管理厅委托，承担省考试中心工作，负责全省安全生产考试系统（管理软件、试题库、机房）的管理和应急管理厅直接管理的安全生产考试点工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">各市（州）应急管理局设立安全生产考试分中心（以下简称考试分中心），承担本行政区域内的安全生产考试管理工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第五条</span>&ensp;全省统一使用“四川省安全培训考试综合管理平台”和信息管理系统（以下统称考试信息系统）进行考试和证书管理，相关信息汇集至全国安全培训考试信息管理平台，实现全国范围内相关信息的共享和查询。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第六条</span>&ensp;省考试中心职责</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）配合应急管理厅起草全省安全生产考试相关工作制度及标准；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）承担省级考试题库和特种作业实际操作考试考评细则的开发、管理与维护；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）承担全省考试信息系统的建设、维护和信息管理工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）指导各考试分中心和省直管考试点工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（五）按照应急管理厅有关考试点的规划布局和条件要求，指导全省考试点建设并承担入网前的验收工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（六）组织对省直管考试点的考核，向应急管理厅提交各级考试点考核结果及建议；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（七）按程序制定并发布全省安全生产考试计划；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（八）组织由应急管理厅负责考核的有关人员安全生产考试工作，负责省本级实施考试的档案资料审查和检查工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（九）承担省直管考试点安全生产考试远程视频监控巡考和交叉监考任务派遣工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十）组织全省监考员和特种作业实际操作考试考评员（以下简称考评员）的业务培训考核，并建立全省监考员和考评人员库；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十一）负责建立安全生产考试专家库，组织协调考试专家组的日常工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十二）配合应急管理厅做好安全生产考试违纪行为的调查与处理；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十三）承担本级安全生产考试费的收缴和考务运转经费的使用；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十四）其他有关工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第七条</span>&ensp;考试分中心职责</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）指导本市（州）应急管理局直管考试点工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）建立健全相关考试工作职责、制度、流程；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）制定本级考试计划并向省考试中心报送；&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）负责统筹本级考试点的规划、建设及监督管理，并承担初步验收工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（五）组织对本级考试点的考核，向省考试中心提交考核结果并提出考核建议；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（六）组织由本市（州）应急管理局负责考核的有关人员安全生产考试和省考试中心分配的考试任务，负责本级实施考试的档案资料审查和检查工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（七）承担本地区考试信息系统的维护和信息管理工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（八）承担本市（州）直管考试点安全生产考试远程视频监控巡考和交叉监考任务派遣工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（九）负责本级监考员和考评员的管理并组织参加相关培训；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十）配合所属应急管理局、省考试中心做好违反安全生产考试纪律情况的调查与处理；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十一）承担本级安全生产考试费的收缴和考务运转经费的使用；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十二）其他有关工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第八条</span>&ensp;考试点职责</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）接受所属应急管理部门和考试中心（分中心）监督管理，确保考试工作正常运行；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）承担考试报名工作，并对报考人报名相关资料进行审核和保存，确保其考试资格符合有关规定，并向所属考试中心（分中心）提交考试报名和考试申请；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）组织实施所属考试中心（分中心）分配的安全生产考试任务；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）负责考试点计算机理论考场和特种作业实际操作考场设施设备以及远程视频监控的建设和维护工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（五）负责考试点考务人员的聘用、培训及管理，向所属考试中心（分中心）报备人员变化情况，并服从交叉监考工作安排；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（六）负责对本考试点参考人员违反考试纪律作出现场处理并向所属考试中心（分中心）提交处理情况；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（七）负责对考试过程全程录像并建立档案，高危企业主要负责人和安全生产管理人员考试录像资料保存期限不少于3年，特种作业人员考试录像资料保存期限不少于6年；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（八）负责本考试点实施考试档案资料的审核和保存工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（九）公示考试收费标准，按规定和程序收缴考试费，对考务运转经费规范使用，确保专款专用；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十）其他有关工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第九条</span>&ensp;考试点的设置应当坚持统一规划、合理布局、分级负责、标准建设、高效便民的原则，充分考虑本行政区域内产业结构、考试需求和专业类别等重要因素。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十条</span>&ensp;符合规划的考试点建设（含新建、改建或迁建）由申请单位提交属地市（州）应急管理局批准，相关材料向省考试中心报备。考试点的验收由属地市（州）应急管理局组织初步验收并提出书面意见，由省考试中心组织入网验收。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">省直管考试点的建设申请、入网验收工作由省考试中心承担，报应急管理厅批准。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">入网验收合格的考试点，由应急管理厅向社会公布，并纳入“四川省安全培训考试综合管理平台”。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">第三章&ensp;考试方式</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十一条&ensp;</span>高危企业主要负责人、安全生产管理人员安全生产知识考试在考试点进行，实行计算机考试。特殊情况经省考试中心同意，可使用考试信息系统生成的电子试卷组织单机版考试。考试时间为120分钟，满分为100分，80分以上为合格。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十二条</span>&ensp;特种作业操作资格考试包括安全生产知识考试和实际操作考试。安全生产知识考试合格后，方可进行实际操作考试。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">特种作业安全生产知识考试在考试点进行，实行计算机考试。特殊情况经省考试中心同意，可使用考试信息系统生成的电子试卷组织单机版考试。考试时间为120分钟，满分为100分，80分以上为合格。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">实际操作考试应当在具备实际操作考试条件的考试点，采取现场实际操作或者仿真模拟操作等方式进行，满分为100分，80分以上为合格。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十三条</span>&ensp;高危企业主要负责人、安全生产管理人员和特种作业人员的安全生产考试使用全国统一的考试题库。试卷由计算机在考试信息系统题库中随机生成。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">除高危企业以外其他企业主要负责人、安全生产管理人员及其他从业人员的考试，省考试中心可组织使用省级考核标准和题库。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十四条&ensp;</span>考试不合格的，可在成绩告知之日起30日内，申请补考一次。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">煤矿企业主要负责人和安全生产管理人员经补考仍不合格的，一年内不得再次申请考核。由应急管理厅书面告知其所在煤矿企业或其任免机关调整其工作岗位。特种作业操作资格考试经补考仍不合格的，须重新参加相应的安全技术培训。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">考试中心（分中心）在考试结束后5个工作日内公布考试成绩。考试合格成绩有效期为12个月。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">第四章&ensp;考务管理</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十五条</span>&ensp;各考试分中心按省考试中心要求报送下月考试计划，省考试中心汇总后统一向社会公布。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十六条</span>&ensp;考试中心（分中心）和考试点应当将考试报名所需材料目录及示范文本等在网站和办公场所公示。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十七条</span>&ensp;考试报名统一通过“四川省安全培训考试综合管理平台”进行。符合直接参加考试条件的个人通过考试点或考试中心（分中心）代为报名并提交相关资料；在具备安全培训条件的生产经营单位并按国家安全培训大纲要求完成自主培训的报考人员，由生产经营单位统一代为报名并提交相关资料；报考人员无工作单位或所在单位不具备安全培训条件的，可委托具备安全培训条件的培训机构进行培训，由培训机构统一代为报名并提交相关资料。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">考试报名原则在培训所在地就近选择考试点进行，也可通过本级考试中心（分中心）进行。承担考试报名工作的考试点要严格按国家有关规定对报考人员提交的相关资料进行核查并存档备查。提交资料的真实性、准确性和完整性由报考人员和实施培训的单位负责。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十八条</span>&ensp;已经取得职业高中、技工学校及中专以上学历的毕业生从事与其所学专业相应的特种作业，持学历证明经应急管理部门审核同意，免予相关专业培训，直接参加特种作业操作资格考试。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十九条</span>&ensp;承担考试任务的考试点按考试计划向所属考试中心（分中心）提交考试申请，考试中心（分中心）在接到考试申请3个工作日内进行审查，审查合格后确定考试时间并生成准考证号。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">省考试中心受理考试分中心和省直管考试点的考试申请；考试分中心受理市（州）直管考试点的考试申请。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十条</span>&ensp;考试期间，实行远程视频监控巡考和交叉监考。考试点现场监考由监考人员执行，特种作业实际操作考试由考试点安排考评员进行现场评分。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">现场监考员、考评员在考试过程中应佩戴省考试中心统一制发的工作证件。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十一条</span>&ensp;考试结束后，现场监考员应如实填写考试监考记录表。实操考试结束后，由监考员和考评员通过考试信息系统上传考试成绩。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">第五章&ensp;考试违纪处理</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十二条</span>&ensp;考生违反考试纪律的，考试点或考试中心（分中心）根据有关规定，给予口头警告、责令离开考场并取消本场考试成绩的处理；情节严重或影响恶劣的，一年内不得报名参加安全生产考试。涉嫌违法的，移送司法机关依法追究责任。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十三条</span>&ensp;监考员和考评员违反考试纪律的，考试点或考试中心（分中心）根据有关规定，视其情节、后果给予相应处理；涉嫌违法的，移送司法机关依法追究责任。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十四条</span>&ensp;考试点在组织安全生产考试中出现考试安全事故、严重违纪违规行为的，视其情节、后果，由考试中心（分中心）给予警告、暂停考试的处理；情节严重或影响恶劣的，报请应急管理厅撤销其考试点资格。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十五条</span>&ensp;考生、监考员和考评员对违纪处理决定不服的，可以向作出决定的考试点或考试中心（分中心）申请复核，必要时可向应急管理部门申请复核。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十六条</span>&ensp;处理安全生产考试违纪行为，应当做到事实清楚、证据确凿、定性准确、程序合法。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">第六章&ensp;证书与信息管理</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十七条</span>&ensp;高危企业主要负责人、安全生产管理人员经考核合格后，颁发《安全生产知识和管理能力考核合格证》（以下简称安全合格证）；特种作业人员经考核合格后，颁发《中华人民共和国特种作业操作证》（以下简称特种作业操作证）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">已取得注册安全工程师执业资格证书并经注册的企业主要负责人、安全生产管理人员，可视为安全生产知识和管理能力考核合格。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十八条</span>&ensp;安全合格证和特种作业操作证是证书持有人从事相应工作的有效凭证，其式样和编号执行应急管理部统一规定。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十九条</span>&ensp;安全合格证和特种作业操作证不得涂改、出借、出租和转让。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十条</span>&ensp;安全合格证和特种作业操作证分为实体证书和电子证书（含普通纸质打印版），具有同等法律效力。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">安全合格证及特种作业操作证实行全国统一查询，可在应急管理部网站或专用微信公众号进行查验。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">实体证书遗失或损毁影响使用的，可以使用对应的电子证书，也可以向原考核发证部门申请补发或换发实体证书。换发实体证书的，原证书收回。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十一条</span>&ensp;安全合格证有效期为3年。安全合格证有效期届满需要延期的，应当于有效期届满30日前，向应急管理部门申请办理延期手续。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十二条</span>&ensp;特种作业操作证有效期为6年，每3年复审一次（不含煤矿）。特种作业操作证需要复审或者有效期届满需要延期换证的，应当在期满前60日内，由申请人或其用人单位按照《特种作业人员安全技术培训考核管理规定》提交所需材料，向应急管理部门提出申请。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">第七章&ensp;监督管理</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十三条</span>&ensp;应急管理部门或其委托进行安全生产考试和发证工作的单位及其工作人员应当忠于职守、坚持原则、廉洁自律，认真执行相关法律、法规、规章的规定，并接受社会监督。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十四条</span>&ensp;各级应急管理部门应当加强对本行政区域内高危企业主要负责人、安全生产管理人员，以及所有特种作业人员持证上岗情况进行监督检查，发现违反有关法律、法规和规章的行为，依法依规作出处理。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十五条</span>&ensp;各级应急管理部门要加强对考试点的监督管理，发现考试点弄虚作假或违反有关规定要求的，应当提出警告，责令限期整改；造成严重后果的，取消其组织考试的资格。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十六条</span>&ensp;省考试中心和各考试分中心对所属考试点每年组织一次评估自查，形成书面评估自查报告，报应急管理厅备案。应急管理厅根据各地评估自查情况，每两年对全省考试点组织一次检查评估。对评估不合格的考试点，取消其组织考试的资格。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十七条</span>&ensp;任何单位和个人对违反安全生产考试和证书管理的行为，均有权向应急管理部门举报。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">接到举报的应急管理部门应当按照有关规定对举报情况进行核查和处理，并为举报人保密。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">第八章&ensp;附则</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十八条</span>&ensp;特种作业人员考试收费标准依据四川省发展和改革委员会、四川省财政厅相关规定执行。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十九条</span>&ensp;本细则自下发之日起施行，有效期五年，此前相关规定与本细则不一致的，以本细则为准。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第四十条</span>&ensp;本细则由应急管理厅负责解释。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">附件：1．<img border="0" src="/default/images/icon16/doc.gif"><a href="7711ae11ca344f75a81b976f69289aaf/files/安全生产考试实施程序.docx" target="_blank" type="file">安全生产考试实施程序</a></span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;2．<img border="0" src="/default/images/icon16/doc.gif"><a href="7711ae11ca344f75a81b976f69289aaf/files/安全生产考试监考员和考评员基本规范.docx" target="_blank" type="file">安全生产考试监考员和考评员基本规范</a></span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;3．<img border="0" src="/default/images/icon16/doc.gif"><a href="7711ae11ca344f75a81b976f69289aaf/files/安全生产考试违纪处理规定.docx" target="_blank" type="file">安全生产考试违纪处理规定</a></span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-family: 宋体; font-size: 12pt;"></p>
+
+                        </article>
+
+                        <div class="editor">
+                            【编辑:  吴若霞】
+
+                        </div>
+                        <nav>
+                            <ul class="foot-nav">
+                                <li class="pre">
+                                    <b>
+                                    </b>
+                                    <script>ContentUporNext('7711ae11ca344f75a81b976f69289aaf','_self','PREV')</script>
+
+                                </li>
+                                <li class="next">
+                                    <b>
+                                    </b>
+                                    <script>ContentUporNext('7711ae11ca344f75a81b976f69289aaf','_self','NEXT')</script>
+
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                    <div class="artright">
+                        <div id="artrightbox">
+                            <div id="xqygb22" class="lineLeft">
+                                <div class="fujian" style="text-align:center;">
+ 
+                                      <a href="7711ae11ca344f75a81b976f69289aaf/files/川应急规〔2022〕1号-四川省应急管理厅关于印发《四川省安全生产考试与证书管理实施细则》的通知.pdf">
+		                                <img src="/scyjt/xhtml/./img/gbpdf.png" />
+		                                <p>点击下载此文件</p >
+		                            </a >
+                                     
+                                </div>
+
+
+
+                                <li>
+                                    <div class="zfwj_jdList">
+                                        <div>
+                                            <div class="rightTitle">政策解读：</div>
+                                        </div>
+ 
+                                            <a href="/scyjt/zhengcejiedu/2022/11/18/fdd0b9d8c1be44b58297d22a14c12fbf.shtml" target="_blank" title="title"  >《四川省安全生产考试与证书管理实施细则》政策解读</a>
+                                           
+
+                         
+                         
+
+                                       
+                                    </div>
+                                </li>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+             
+             
+           
+            </div>
+            <form action="#" id="dc" method="post">
+                <input name="__RequestVerificationToken" type="hidden" value="oTZHVWE0Ld0wJo7ecLcaKoB0bTtsQnDOY62_pSYT2CJmenmLaMA4xfwW-D2x-Xdtr8UIzadwXkZ56BEeTXs2Rwjvn_KZsNs2AGxZwgdhoXM1">
+            </form>
+        </section>
+         <footer class="foot-container">
+            <div class="foot-inner">
+                <div class="foot-info">
+                    <div>
+                       	<ul class="link-wrapper">
+					<li>相关链接：
+						<select>                 
+							<option>--------------请选择--------------</option>
+							<option value="http://www.gov.cn/">中国政府网</option>
+							<option value="https://www.mem.gov.cn/">应急管理部</option>
+							<option value="http://www.sc.gov.cn/">四川省人民政府</option>
+
+							<option value="http://www.people.com.cn/">人民网</option>
+							<option value="https://www.scdaily.cn/">四川日报</option>
+							<option value="http://scfy.scssfw.gov.cn/index.shtml">省高级人民法院</option>
+							<option value="http://www.sc.jcy.gov.cn/  ">省人民检察院</option>
+							<option value="http://www.scwsb.gov.cn/">省外事办</option>
+							<option value="http://fgw.sc.gov.cn/">省发展改革委</option>
+							<option value="http://jxt.sc.gov.cn/">经济和信息化厅</option>
+							<option value="http://mzw.sc.gov.cn/ ">省民族宗教委</option>
+							<option value="http://edu.sc.gov.cn/">教育厅</option>
+							<option value="http://kjt.sc.gov.cn/">科技厅</option>
+							<option value="http://gat.sc.gov.cn/  ">公安厅</option>
+							<option value="http://mzt.sc.gov.cn/">民政厅</option>
+							<option value="http://sft.sc.gov.cn/ ">司法厅</option>
+							<option value="http://czt.sc.gov.cn/ ">财政厅</option>
+							<option value="http://rst.sc.gov.cn/">人力资源社会保障厅</option>
+							<option value="http://dnr.sc.gov.cn/ ">自然资源厅</option>
+							<option value="http://sthjt.sc.gov.cn/">生态环境厅</option>
+							<option value="http://jst.sc.gov.cn/">住房城乡建设厅</option>
+							<option value="http://jtt.sc.gov.cn/ ">交通运输厅</option>
+							<option value="http://slt.sc.gov.cn/ ">水利厅</option>
+							<option value="http://nynct.sc.gov.cn/ ">农业农村厅</option>
+							<option value="http://swt.sc.gov.cn/ ">商务厅</option>
+							<option value="http://wlt.sc.gov.cn/">文化和旅游厅</option>
+							<option value="http://wsjkw.sc.gov.cn/ ">省卫生健康委</option>
+							<option value="http://dva.sc.gov.cn/">退役军人厅</option>
+							<option value="http://sjt.sc.gov.cn/">审计厅</option>
+							<option value="http://gzw.sc.gov.cn/">省国资委</option>
+							<option value="http://scjgj.sc.gov.cn/">省市场监管局</option>
+							<option value="http://tyj.sc.gov.cn/  ">省体育局</option>
+							<option value="http://gdj.sc.gov.cn/">省广电局</option>
+							<option value="http://www.scjg.gov.cn/ ">省国防科工办</option>
+							<option value="http://rfb.sc.gov.cn/ ">省人防办</option>
+							<option value="http://xn.caac.gov.cn/ ">民航西南地区管理局</option>
+							<option value="http://dfjrjgj.sc.gov.cn/">省地方金融监管局</option>
+							<option value="https://sc.chinamine-safety.gov.cn/">国家矿山安监局四川局</option>
+							<option value="https://lwj.sc.gov.cn/">省粮食和储备局</option>
+							<option value="http://scb.nea.gov.cn/">四川能源监管办</option>
+							<option value="http://chengdu.customs.gov.cn/">成都海关</option>
+							<option value="http://www.scdzj.gov.cn/ ">省地震局</option>
+							<option value="http://sc.cma.gov.cn/ ">省气象局</option>
+							<option value="http://scsm.mnr.gov.cn/ ">省测绘地理信息局</option>
+							<option value="http://chengdu.pbc.gov.cn/ ">中国人民银行四川省分行</option>
+							<option value="https://www.nfra.gov.cn/branch/sichuan/view/pages/index/index.html">国家金融监督管理总局四川监督局</option>
+							<option value="http://www.csrc.gov.cn/sichuan/ ">四川证监局</option>
+							<option value="http://scca.miit.gov.cn/ ">省通信管理局</option>
+							<option value="http://www.scyol.com/#/home/">团省委</option>
+							<option value="http://www.scredcross.org.cn/ ">省红十字会</option>
+							<option value="http://www.sichuanair.com/">川航集团公司</option>
+							<option value="http://sc.119.gov.cn/ ">省消防救援总队</option>  </select>
+					</li>
+					<li>直属单位：
+						<select>                 
+							<option>--------------请选择--------------</option>
+							
+						    <option value="https://www.scasst.com.cn/">四川省安全科学技术研究院</option>
+							<option value="http://www.scfzjzjyg.com.cn/">四川省防灾减灾教育馆</option> </select>
+					</li>
+					<li>市州链接：
+						<select>                 
+							<option>--------------请选择--------------</option>
+							<option value="http://yjglj.chengdu.gov.cn/">成都市应急局</option>
+							<option value="http://yjglj.cnbz.gov.cn/">巴中市应急局</option>
+							<option value="https://www.deyang.gov.cn/info/iList.jsp?tm_id=2016#%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86">德阳市应急局</option>
+							<option value="http://yjj.luzhou.gov.cn/">泸州市应急局</option>
+							<option value="http://www.zg.gov.cn/zgsrmzf/sajjzfxxg468/pc/list.html?_refluxos=a10">自贡市应急局</option>
+							<option value="http://yjglj.panzhihua.gov.cn/">攀枝花市应急局 </option>
+							<option value="http://yjj.my.gov.cn/">绵阳市应急局 </option>
+							<option value="http://gysyjglj.cngy.gov.cn/">广元市应急局 </option>
+							<option value="http://yjglj.suining.gov.cn/">遂宁市应急局</option>
+							<option value="https://www.neijiang.gov.cn/yjj/zfxxgk/zfxxgkzn/zfxxgk_xxgkzn.shtml">内江市应急局</option>
+							<option value="https://www.leshan.gov.cn/lsswszf/gsgg/92337840/index.html">乐山市应急局</option>
+							<option value="http://www.nanchong.gov.cn/yjglj/">南充市应急局</option>
+							<option value="http://yjglj.yibin.gov.cn/">宜宾市应急局</option>
+							<option value="https://www.guang-an.gov.cn/zfxxgk/zfxxgkzn/pc/list.html?gkfwjg=%E5%B9%BF%E5%AE%89%E5%B8%82%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86%E5%B1%80">广安市应急局</option>
+							<option value="http://yjglj.dazhou.gov.cn/">达州市应急局</option>
+							<option value="http://yjglj.yaan.gov.cn/">雅安市应急局</option>
+							<option value="https://www.ziyang.gov.cn/zysrmzf/bmjgjj/pc/list.html?gkfwjg=%E8%B5%84%E9%98%B3%E5%B8%82%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86%E5%B1%80&cid=1819771618112503808&status=hvzlm">资阳市应急局 </option>
+							<option value="https://www.abazhou.gov.cn/abazhou/c109892/bmxxgk_list.shtml">阿坝州应急局 </option>
+							<option value="http://yjj.gzz.gov.cn/">甘孜州应急局</option>
+							<option value="http://yjglj.lsz.gov.cn/">凉山州应急局</option>  </select>
+					</li>
+				</ul>
+                    </div>
+                    <div>
+                        <ul>
+                            <li>
+                                <a href="/scyjt/wangzhanshengming/list1.shtml">
+                                    网站声明
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/scyjt/lianxiwomen/list1.shtml">
+                                    联系我们
+                                </a>
+                            </li>
+                            <li>
+                                蜀ICP备19017581号-1
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul>
+                            <li>
+                                主办单位：四川省应急管理厅
+                            </li>
+                            <li>
+                                承办单位：四川省应急管理厅宣传动员处
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul>
+                            <li>
+                                网站标识码：5100000051
+                            </li>
+                            <li>
+                                <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=51010402000507">
+                                    公安备案编号：51010402000507
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul class="foot-tags">
+                            <li>
+                                <a href="http://121.43.68.40/exposure/jiucuo.html?site_code=5100000051&url=http%3A%2F%2Fyjt.sc.gov.cn%2F">
+                                    <img src="/scyjt/xhtml/./img/foot-jiucuo.png" class="fr-fic fr-dii">
+                                </a>
+                            </li>
+                            <li>
+                                <a href="http://bszs.conac.cn/sitename?method=show&id=09E877C322A76100E053012819AC0C7E">
+                                    <img src="/scyjt/xhtml/./img/foot-gov.png" class="fr-fic fr-dii">
+                                </a>
+                            </li>
+                          <li class="back-mobile" style="display:none;position:absolute;bottom:20px;left:10px;"><img src="/scyjt/xhtml/./img/back_mobile.jpg" style="width:120px;"></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+   <section class="float-menu float-menu-left">
+    <ul>
+         <!-- <li>
+          <a href="https://b.eqxiu.com/s/8GdczLL2" title="森林防火">
+               <img src="/scyjt/xhtml/./img/foot-float-menu-slfh.gif">
+          </a>
+      </li> -->
+     <li>
+          <a href="https://yjt.sc.gov.cn/scyjt/gongshigonggao/2025/1/10/c4e95b0861f946929c36f63645d31095.shtml" title="我为十五五应急管理规划建言献策">
+               <img src="/scyjt/xhtml/./img/yjglgh.jpg">
+          </a>
+      </li>
+    </ul>
+</section>
+<section class="float-menu float-menu-right">
+    <ul>
+     <!-- <li>
+  <a href="https://mp.weixin.qq.com/s/TwS27OJrdG0Zi_vUMUZ_lQ" title="最美森林草原守护员评选活动">
+       <img src="/scyjt/xhtml/./img/banner-cyshy.gif">
+  </a>
+</li> -->
+         <li>
+           <a href="/scyjt/aqscjbts/list.shtml">
+             <img src="/scyjt/xhtml/./img/foot-float-menu-12350.png">
+           </a>
+      </li>
+      <li>
+        <img src="/scyjt/xhtml/./img/float_aqscjb_index.jpg" alt="安全生产举报">
+      </li>
+         <li>
+           <a href="https://yjt.sc.gov.cn/scyjt/aqscjbts/2024/6/6/23e637a341704750a0d347419afc0981.shtml"  target='_self'>
+              <img src="/scyjt/xhtml/./img/ts.png">
+           </a>
+      </li>
+    </ul>
+
+</section>
+<!--<div class="floatWindow">
+    <h3 class="floatWindow-close">×关闭</h3>
+         <a href="https://yjt.sc.gov.cn/scyjt/gongshigonggao/2025/3/21/d00311bbc871458eb326c9b2bbb2467e.shtml" title="">
+               <img src="/scyjt/xhtml/./img/xunshi_bac_img.jpg">
+          </a>
+    </div> -->
+      
+        <script type="text/javascript">
+         (function (w) {
+
+            var trs = {};
+
+            trs.share = {};
+
+
+            var _top = (screen.height - 600) / 2,
+                _left = (screen.width - 600) / 2,
+                _pic="";
+
+            $("article  img").each(function (i) {
+                    _pic = "https://yjt.sc.gov.cn/" + $(this).attr("src");
+
+            });
+
+            trs.share.shareToSinaWB = function (event) {
+                event.preventDefault();
+                var _shareUrl = 'http://v.t.sina.com.cn/share/share.php?&appkey=3875658675';     //真实的appkey，必选参数
+                _shareUrl += '&url=' + encodeURIComponent(document.location);     //参数url设置分享的内容链接|默认当前页location，可选参数
+                _shareUrl += '&title=' + encodeURIComponent("@Model.Title");    //参数title设置分享的标题|默认当前页标题，可选参数
+                _shareUrl += '&source=' + encodeURIComponent("@Model.Source");
+                _shareUrl += '&sourceUrl=' + encodeURIComponent("@Model.ReferenceUrl");
+                _shareUrl += '&content=' + 'utf-8';   //参数content设置页面编码gb2312|utf-8，可选参数
+                _shareUrl += '&pic=' + encodeURIComponent(_pic);  //参数pic设置图片链接|默认为空，可选参数
+                window.open(_shareUrl, '_blank', 'width=' + 600 + ',height=' + 600 + ',top=' + _top + ',left=' + _left + ',toolbar=no,menubar=no,scrollbars=no, resizable=1,location=no,status=0');
+            }
+
+            trs.share.shareToWeiXin = function (event) {
+                event.preventDefault();
+                window.open('http://www.sc.gov.cn/10462/xhtml/erwe.html?url=' + document.location);
+                }
+
+            w.trs = trs;
+
+
+        })(window);
+       </script>
+        <div style="position: fixed; z-index: 999; height: 100%; width: 100%; display: none; top: 0px; left: 0px; background: rgba(0, 0, 0, 0.8);">
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%; width: 100%; font-size: 36px; color: white;">
+            </div>
+        </div>
+        <script>
+            function ContentUporNext(_nNowPageID, _target, _type) {
+                if (!content_str) return false;
+                if (content_str.lastIndexOf(",") == content_str.length - 1) {
+                    content_str = content_str.substring(0, content_str.length - 1);
+                }
+                var tst = content_str.split(",");
+                for (var i = 0; i < tst.length; i++) {
+                    var iscan = tst[i].indexOf(_nNowPageID + ":");
+                    if (iscan != -1) {
+                        if (i == 0) { ///此时没有上一篇 var prevReg = /^[PREV]|[prev]$/;
+                            if ("PREV" != _type) {
+                                var content_tst = tst[i + 1].split(":");
+                                document.write("
+            <a href="" +="" content_tst[2]="" ""="" target="" _target="">
+                " + content_tst[1] + "
+                <font face="Webdings ">
+                    4
+                </font>
+            </a>
+            ");
+                            }
+                        } else if (i == tst.length - 1) { //此时没有下一篇 if ("NEXT" != _type) { var content_tst = tst[i - 1].split(":"); document.write("
+                            < a href = "" += ""content_tst[2] = """" = ""target = ""_target = "" > <font face = "Webdings " > 3 < /font>
+                " + content_tst[1] + "
+             "); } } else { if ("PREV " == _type) { var content_up = tst[i - 1].split(": "); document.write(" < a href="/scyjt/xhtml/"" += ""content_up[2] = """" = ""target = ""_target = "" > <font face="Webdings "> 3 < /font > " + content_up[1] + ""); } if ("NEXT " == _type) { var content_next = tst[i + 1].split(": "); document.write(" < a href = "" += ""content_next[2] = """" = ""target = ""_target = "" > " + content_next[1] + " < font face = "Webdings " > 4 < /font>
+             "); } } break; } } }
+        "
+        </font > </font>/
+        </script>
+        <font face="Webdings ">
+            <font face="Webdings ">
+                <div class="xl-chrome-ext-bar" id="xl_chrome_ext_{4DB361DE-01F7-4376-B494-639E489D19ED}" style="display: none;">
+                    <div class="xl-chrome-ext-bar__logo">
+                    </div>
+                    <a id="xl_chrome_ext_download" href="javascript:;" class="xl-chrome-ext-bar__option">
+                        下载视频
+                    </a>
+                    <a id="xl_chrome_ext_close" href="javascript:;" class="xl-chrome-ext-bar__close">
+                    </a>
+                </div>
+            </font>
+        </font>
+  </div>
+        <div class="mobile">
+            <div class="container">
+                <div class="top-back">
+                    <div class="top-container">
+                        <img src="/scyjt/xhtml/./img/mobileImg/arrow-left.svg" alt="" class="back">
+                        <span class="top-title">
+                       行政规范性文件
+                      </span>
+                        <div class="top-right">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-title">
+                    四川省应急管理厅关于印发《四川省安全生产考试与证书管理实施细则》的通知（川应急规〔2022〕1号）
+                </div>
+                <div class="time">
+                    <span>发布时间：2022-11-18</span>
+                    <span>
+                  
+                        教育训练处
+                    </span>
+                </div>
+                <article class="article-details">
+                    <p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">各市（州）应急管理局，各有关单位：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">《四川省安全生产考试与证书管理实施细则》经应急厅2022年第6次厅长办公会审议通过，有效期5年。现印发你们，请认真贯彻执行。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">&ensp;</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: right; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">四川省应急管理厅</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: right; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">2022年11月15日</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">四川省安全生产考试与证书管理实施细则</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">第一章&ensp;总则</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第一条&ensp;</span>为规范和加强安全生产考试与证书管理工作，切实提高从业人员安全素质，根据《中华人民共和国安全生产法》《四川省安全生产条例》《生产经营单位安全培训规定》（原国家安全生产监督管理总局令第3号）、《特种作业人员安全技术培训考核管理规定》（原国家安全生产监督管理总局令第30号）、《安全生产培训管理办法》（原国家安全生产监督管理总局令第44号）、《煤矿安全培训规定》（原国家安全生产监督管理总局令第92号）、《安全生产资格考试与证书管理暂行办法》等法律、法规、规章及有关规定，结合我省实际，制定本细则。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二条</span>&ensp;本细则适用于本省行政区域内危险化学品的生产、经营、储存单位和煤矿、非煤矿山、烟花爆竹、金属冶炼等高危行业生产经营单位（以下统称高危企业）主要负责人、安全生产管理人员安全生产知识和管理能力考核，特种作业人员操作资格考试（以下统称安全生产考试）与证书管理工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三条</span>&ensp;安全生产考试与证书管理工作，坚持教考分离、统一标准、统一题库、统一证书、分级负责原则。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">应急管理厅为省级考核发证部门，负责组织、指导、监督全省安全生产考试与证书管理工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">各市（州）应急管理局为市级考核发证部门，负责组织、指导、监督本行政区域内安全生产考试与证书管理工作。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">第二章&ensp;考试中心（分中心）及考试点</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第四条</span>&ensp;四川省安全生产考试中心（简称省考试中心）在应急管理厅领导下，承担全省安全生产考试管理的具体工作。四川省安全科学技术研究院受应急管理厅委托，承担省考试中心工作，负责全省安全生产考试系统（管理软件、试题库、机房）的管理和应急管理厅直接管理的安全生产考试点工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">各市（州）应急管理局设立安全生产考试分中心（以下简称考试分中心），承担本行政区域内的安全生产考试管理工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第五条</span>&ensp;全省统一使用“四川省安全培训考试综合管理平台”和信息管理系统（以下统称考试信息系统）进行考试和证书管理，相关信息汇集至全国安全培训考试信息管理平台，实现全国范围内相关信息的共享和查询。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第六条</span>&ensp;省考试中心职责</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）配合应急管理厅起草全省安全生产考试相关工作制度及标准；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）承担省级考试题库和特种作业实际操作考试考评细则的开发、管理与维护；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）承担全省考试信息系统的建设、维护和信息管理工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）指导各考试分中心和省直管考试点工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（五）按照应急管理厅有关考试点的规划布局和条件要求，指导全省考试点建设并承担入网前的验收工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（六）组织对省直管考试点的考核，向应急管理厅提交各级考试点考核结果及建议；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（七）按程序制定并发布全省安全生产考试计划；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（八）组织由应急管理厅负责考核的有关人员安全生产考试工作，负责省本级实施考试的档案资料审查和检查工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（九）承担省直管考试点安全生产考试远程视频监控巡考和交叉监考任务派遣工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十）组织全省监考员和特种作业实际操作考试考评员（以下简称考评员）的业务培训考核，并建立全省监考员和考评人员库；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十一）负责建立安全生产考试专家库，组织协调考试专家组的日常工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十二）配合应急管理厅做好安全生产考试违纪行为的调查与处理；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十三）承担本级安全生产考试费的收缴和考务运转经费的使用；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十四）其他有关工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第七条</span>&ensp;考试分中心职责</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）指导本市（州）应急管理局直管考试点工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）建立健全相关考试工作职责、制度、流程；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）制定本级考试计划并向省考试中心报送；&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）负责统筹本级考试点的规划、建设及监督管理，并承担初步验收工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（五）组织对本级考试点的考核，向省考试中心提交考核结果并提出考核建议；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（六）组织由本市（州）应急管理局负责考核的有关人员安全生产考试和省考试中心分配的考试任务，负责本级实施考试的档案资料审查和检查工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（七）承担本地区考试信息系统的维护和信息管理工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（八）承担本市（州）直管考试点安全生产考试远程视频监控巡考和交叉监考任务派遣工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（九）负责本级监考员和考评员的管理并组织参加相关培训；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十）配合所属应急管理局、省考试中心做好违反安全生产考试纪律情况的调查与处理；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十一）承担本级安全生产考试费的收缴和考务运转经费的使用；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十二）其他有关工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第八条</span>&ensp;考试点职责</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）接受所属应急管理部门和考试中心（分中心）监督管理，确保考试工作正常运行；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）承担考试报名工作，并对报考人报名相关资料进行审核和保存，确保其考试资格符合有关规定，并向所属考试中心（分中心）提交考试报名和考试申请；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）组织实施所属考试中心（分中心）分配的安全生产考试任务；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）负责考试点计算机理论考场和特种作业实际操作考场设施设备以及远程视频监控的建设和维护工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（五）负责考试点考务人员的聘用、培训及管理，向所属考试中心（分中心）报备人员变化情况，并服从交叉监考工作安排；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（六）负责对本考试点参考人员违反考试纪律作出现场处理并向所属考试中心（分中心）提交处理情况；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（七）负责对考试过程全程录像并建立档案，高危企业主要负责人和安全生产管理人员考试录像资料保存期限不少于3年，特种作业人员考试录像资料保存期限不少于6年；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（八）负责本考试点实施考试档案资料的审核和保存工作；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（九）公示考试收费标准，按规定和程序收缴考试费，对考务运转经费规范使用，确保专款专用；</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十）其他有关工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第九条</span>&ensp;考试点的设置应当坚持统一规划、合理布局、分级负责、标准建设、高效便民的原则，充分考虑本行政区域内产业结构、考试需求和专业类别等重要因素。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十条</span>&ensp;符合规划的考试点建设（含新建、改建或迁建）由申请单位提交属地市（州）应急管理局批准，相关材料向省考试中心报备。考试点的验收由属地市（州）应急管理局组织初步验收并提出书面意见，由省考试中心组织入网验收。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">省直管考试点的建设申请、入网验收工作由省考试中心承担，报应急管理厅批准。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">入网验收合格的考试点，由应急管理厅向社会公布，并纳入“四川省安全培训考试综合管理平台”。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">第三章&ensp;考试方式</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十一条&ensp;</span>高危企业主要负责人、安全生产管理人员安全生产知识考试在考试点进行，实行计算机考试。特殊情况经省考试中心同意，可使用考试信息系统生成的电子试卷组织单机版考试。考试时间为120分钟，满分为100分，80分以上为合格。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十二条</span>&ensp;特种作业操作资格考试包括安全生产知识考试和实际操作考试。安全生产知识考试合格后，方可进行实际操作考试。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">特种作业安全生产知识考试在考试点进行，实行计算机考试。特殊情况经省考试中心同意，可使用考试信息系统生成的电子试卷组织单机版考试。考试时间为120分钟，满分为100分，80分以上为合格。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">实际操作考试应当在具备实际操作考试条件的考试点，采取现场实际操作或者仿真模拟操作等方式进行，满分为100分，80分以上为合格。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十三条</span>&ensp;高危企业主要负责人、安全生产管理人员和特种作业人员的安全生产考试使用全国统一的考试题库。试卷由计算机在考试信息系统题库中随机生成。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">除高危企业以外其他企业主要负责人、安全生产管理人员及其他从业人员的考试，省考试中心可组织使用省级考核标准和题库。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十四条&ensp;</span>考试不合格的，可在成绩告知之日起30日内，申请补考一次。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">煤矿企业主要负责人和安全生产管理人员经补考仍不合格的，一年内不得再次申请考核。由应急管理厅书面告知其所在煤矿企业或其任免机关调整其工作岗位。特种作业操作资格考试经补考仍不合格的，须重新参加相应的安全技术培训。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">考试中心（分中心）在考试结束后5个工作日内公布考试成绩。考试合格成绩有效期为12个月。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">第四章&ensp;考务管理</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十五条</span>&ensp;各考试分中心按省考试中心要求报送下月考试计划，省考试中心汇总后统一向社会公布。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十六条</span>&ensp;考试中心（分中心）和考试点应当将考试报名所需材料目录及示范文本等在网站和办公场所公示。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十七条</span>&ensp;考试报名统一通过“四川省安全培训考试综合管理平台”进行。符合直接参加考试条件的个人通过考试点或考试中心（分中心）代为报名并提交相关资料；在具备安全培训条件的生产经营单位并按国家安全培训大纲要求完成自主培训的报考人员，由生产经营单位统一代为报名并提交相关资料；报考人员无工作单位或所在单位不具备安全培训条件的，可委托具备安全培训条件的培训机构进行培训，由培训机构统一代为报名并提交相关资料。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">考试报名原则在培训所在地就近选择考试点进行，也可通过本级考试中心（分中心）进行。承担考试报名工作的考试点要严格按国家有关规定对报考人员提交的相关资料进行核查并存档备查。提交资料的真实性、准确性和完整性由报考人员和实施培训的单位负责。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十八条</span>&ensp;已经取得职业高中、技工学校及中专以上学历的毕业生从事与其所学专业相应的特种作业，持学历证明经应急管理部门审核同意，免予相关专业培训，直接参加特种作业操作资格考试。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第十九条</span>&ensp;承担考试任务的考试点按考试计划向所属考试中心（分中心）提交考试申请，考试中心（分中心）在接到考试申请3个工作日内进行审查，审查合格后确定考试时间并生成准考证号。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">省考试中心受理考试分中心和省直管考试点的考试申请；考试分中心受理市（州）直管考试点的考试申请。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十条</span>&ensp;考试期间，实行远程视频监控巡考和交叉监考。考试点现场监考由监考人员执行，特种作业实际操作考试由考试点安排考评员进行现场评分。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">现场监考员、考评员在考试过程中应佩戴省考试中心统一制发的工作证件。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十一条</span>&ensp;考试结束后，现场监考员应如实填写考试监考记录表。实操考试结束后，由监考员和考评员通过考试信息系统上传考试成绩。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">第五章&ensp;考试违纪处理</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十二条</span>&ensp;考生违反考试纪律的，考试点或考试中心（分中心）根据有关规定，给予口头警告、责令离开考场并取消本场考试成绩的处理；情节严重或影响恶劣的，一年内不得报名参加安全生产考试。涉嫌违法的，移送司法机关依法追究责任。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十三条</span>&ensp;监考员和考评员违反考试纪律的，考试点或考试中心（分中心）根据有关规定，视其情节、后果给予相应处理；涉嫌违法的，移送司法机关依法追究责任。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十四条</span>&ensp;考试点在组织安全生产考试中出现考试安全事故、严重违纪违规行为的，视其情节、后果，由考试中心（分中心）给予警告、暂停考试的处理；情节严重或影响恶劣的，报请应急管理厅撤销其考试点资格。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十五条</span>&ensp;考生、监考员和考评员对违纪处理决定不服的，可以向作出决定的考试点或考试中心（分中心）申请复核，必要时可向应急管理部门申请复核。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十六条</span>&ensp;处理安全生产考试违纪行为，应当做到事实清楚、证据确凿、定性准确、程序合法。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">第六章&ensp;证书与信息管理</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十七条</span>&ensp;高危企业主要负责人、安全生产管理人员经考核合格后，颁发《安全生产知识和管理能力考核合格证》（以下简称安全合格证）；特种作业人员经考核合格后，颁发《中华人民共和国特种作业操作证》（以下简称特种作业操作证）。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">已取得注册安全工程师执业资格证书并经注册的企业主要负责人、安全生产管理人员，可视为安全生产知识和管理能力考核合格。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十八条</span>&ensp;安全合格证和特种作业操作证是证书持有人从事相应工作的有效凭证，其式样和编号执行应急管理部统一规定。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第二十九条</span>&ensp;安全合格证和特种作业操作证不得涂改、出借、出租和转让。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十条</span>&ensp;安全合格证和特种作业操作证分为实体证书和电子证书（含普通纸质打印版），具有同等法律效力。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">安全合格证及特种作业操作证实行全国统一查询，可在应急管理部网站或专用微信公众号进行查验。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">实体证书遗失或损毁影响使用的，可以使用对应的电子证书，也可以向原考核发证部门申请补发或换发实体证书。换发实体证书的，原证书收回。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十一条</span>&ensp;安全合格证有效期为3年。安全合格证有效期届满需要延期的，应当于有效期届满30日前，向应急管理部门申请办理延期手续。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十二条</span>&ensp;特种作业操作证有效期为6年，每3年复审一次（不含煤矿）。特种作业操作证需要复审或者有效期届满需要延期换证的，应当在期满前60日内，由申请人或其用人单位按照《特种作业人员安全技术培训考核管理规定》提交所需材料，向应急管理部门提出申请。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">第七章&ensp;监督管理</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十三条</span>&ensp;应急管理部门或其委托进行安全生产考试和发证工作的单位及其工作人员应当忠于职守、坚持原则、廉洁自律，认真执行相关法律、法规、规章的规定，并接受社会监督。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十四条</span>&ensp;各级应急管理部门应当加强对本行政区域内高危企业主要负责人、安全生产管理人员，以及所有特种作业人员持证上岗情况进行监督检查，发现违反有关法律、法规和规章的行为，依法依规作出处理。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十五条</span>&ensp;各级应急管理部门要加强对考试点的监督管理，发现考试点弄虚作假或违反有关规定要求的，应当提出警告，责令限期整改；造成严重后果的，取消其组织考试的资格。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十六条</span>&ensp;省考试中心和各考试分中心对所属考试点每年组织一次评估自查，形成书面评估自查报告，报应急管理厅备案。应急管理厅根据各地评估自查情况，每两年对全省考试点组织一次检查评估。对评估不合格的考试点，取消其组织考试的资格。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十七条</span>&ensp;任何单位和个人对违反安全生产考试和证书管理的行为，均有权向应急管理部门举报。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">接到举报的应急管理部门应当按照有关规定对举报情况进行核查和处理，并为举报人保密。</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: center; line-height: 2; font-size: 12pt;"><span style="font-weight: bold; font-family: 微软雅黑;">第八章&ensp;附则</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十八条</span>&ensp;特种作业人员考试收费标准依据四川省发展和改革委员会、四川省财政厅相关规定执行。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第三十九条</span>&ensp;本细则自下发之日起施行，有效期五年，此前相关规定与本细则不一致的，以本细则为准。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><span style="font-weight: bold;">第四十条</span>&ensp;本细则由应急管理厅负责解释。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">附件：1．<img border="0" src="/default/images/icon16/doc.gif"><a href="7711ae11ca344f75a81b976f69289aaf/files/安全生产考试实施程序.docx" target="_blank" type="file">安全生产考试实施程序</a></span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;2．<img border="0" src="/default/images/icon16/doc.gif"><a href="7711ae11ca344f75a81b976f69289aaf/files/安全生产考试监考员和考评员基本规范.docx" target="_blank" type="file">安全生产考试监考员和考评员基本规范</a></span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;3．<img border="0" src="/default/images/icon16/doc.gif"><a href="7711ae11ca344f75a81b976f69289aaf/files/安全生产考试违纪处理规定.docx" target="_blank" type="file">安全生产考试违纪处理规定</a></span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-family: 宋体; font-size: 12pt;"></p>
+                  
+                </article>
+ 
+                      <div class="relation">
+                          <span>
+               【相关链接】  <a href="/scyjt/zhengcejiedu/2022/11/18/fdd0b9d8c1be44b58297d22a14c12fbf.shtml" target="_blank" title="title"  >《四川省安全生产考试与证书管理实施细则》政策解读</a>
+                 </span>
+                      </div>
+                   
+
+        
+        
+
+                <div class="article-page">
+                    <div class="foward-next">
+                        <div class="pre">
+                            <b>
+                               上一篇:
+                            </b>
+                            <script>ContentUporNext('7711ae11ca344f75a81b976f69289aaf','_self','PREV')</script>
+
+                          
+                        </div>
+                        <div class="next">
+                            <b>
+                                 下一篇:
+                            </b>
+                            <script>ContentUporNext('7711ae11ca344f75a81b976f69289aaf','_self','NEXT')</script>
+
+                          
+                        </div>
+                    </div>
+                </div>
+                <!-- <form action="#" id="dc" method="post">
+                    <input name="__RequestVerificationToken" type="hidden" value="oTZHVWE0Ld0wJo7ecLcaKoB0bTtsQnDOY62_pSYT2CJmenmLaMA4xfwW-D2x-Xdtr8UIzadwXkZ56BEeTXs2Rwjvn_KZsNs2AGxZwgdhoXM1">
+                </form> -->
+           <div class="bottom-select">
+            <div class="select-item">
+                <span>相关链接</span>
+                <select name="" id="" class="select-option">
+                    <option value="/scyjt/xhtml/">请选择...</option>
+                  <option value="http://www.gov.cn/">中国政府网</option>
+							<option value="https://www.mem.gov.cn/">应急管理部</option>
+							<option value="http://www.sc.gov.cn/">四川省人民政府</option>
+
+							<option value="http://www.people.com.cn/">人民网</option>
+							<option value="https://www.scdaily.cn/">四川日报</option>
+							<option value="http://scfy.scssfw.gov.cn/index.shtml">省高级人民法院</option>
+							<option value="http://www.sc.jcy.gov.cn/  ">省人民检察院</option>
+							<option value="http://www.scwsb.gov.cn/">省外事办</option>
+							<option value="http://fgw.sc.gov.cn/">省发展改革委</option>
+							<option value="http://jxt.sc.gov.cn/">经济和信息化厅</option>
+							<option value="http://mzw.sc.gov.cn/ ">省民族宗教委</option>
+							<option value="http://edu.sc.gov.cn/">教育厅</option>
+							<option value="http://kjt.sc.gov.cn/">科技厅</option>
+							<option value="http://gat.sc.gov.cn/  ">公安厅</option>
+							<option value="http://mzt.sc.gov.cn/">民政厅</option>
+							<option value="http://sft.sc.gov.cn/ ">司法厅</option>
+							<option value="http://czt.sc.gov.cn/ ">财政厅</option>
+							<option value="http://rst.sc.gov.cn/">人力资源社会保障厅</option>
+							<option value="http://dnr.sc.gov.cn/ ">自然资源厅</option>
+							<option value="http://sthjt.sc.gov.cn/">生态环境厅</option>
+							<option value="http://jst.sc.gov.cn/">住房城乡建设厅</option>
+							<option value="http://jtt.sc.gov.cn/ ">交通运输厅</option>
+							<option value="http://slt.sc.gov.cn/ ">水利厅</option>
+							<option value="http://nynct.sc.gov.cn/ ">农业农村厅</option>
+							<option value="http://swt.sc.gov.cn/ ">商务厅</option>
+							<option value="http://wlt.sc.gov.cn/">文化和旅游厅</option>
+							<option value="http://wsjkw.sc.gov.cn/ ">省卫生健康委</option>
+							<option value="http://dva.sc.gov.cn/">退役军人厅</option>
+							<option value="http://sjt.sc.gov.cn/">审计厅</option>
+							<option value="http://gzw.sc.gov.cn/">省国资委</option>
+							<option value="http://scjgj.sc.gov.cn/">省市场监管局</option>
+							<option value="http://tyj.sc.gov.cn/  ">省体育局</option>
+							<option value="http://gdj.sc.gov.cn/">省广电局</option>
+							<option value="http://www.scjg.gov.cn/ ">省国防科工办</option>
+							<option value="http://rfb.sc.gov.cn/ ">省人防办</option>
+							<option value="http://xn.caac.gov.cn/ ">民航西南地区管理局</option>
+							<option value="http://dfjrjgj.sc.gov.cn/">省地方金融监管局</option>
+							<option value="https://sc.chinamine-safety.gov.cn/">国家矿山安监局四川局</option>
+							<option value="https://lwj.sc.gov.cn/">省粮食和储备局</option>
+							<option value="http://scb.nea.gov.cn/">四川能源监管办</option>
+							<option value="http://chengdu.customs.gov.cn/">成都海关</option>
+							<option value="http://www.scdzj.gov.cn/ ">省地震局</option>
+							<option value="http://sc.cma.gov.cn/ ">省气象局</option>
+							<option value="http://scsm.mnr.gov.cn/ ">省测绘地理信息局</option>
+							<option value="http://chengdu.pbc.gov.cn/ ">中国人民银行四川省分行</option>
+							<option value="https://www.nfra.gov.cn/branch/sichuan/view/pages/index/index.html">国家金融监督管理总局四川监督局</option>
+							<option value="http://www.csrc.gov.cn/sichuan/ ">四川证监局</option>
+							<option value="http://scca.miit.gov.cn/ ">省通信管理局</option>
+							<option value="http://www.scyol.com/#/home/">团省委</option>
+							<option value="http://www.scredcross.org.cn/ ">省红十字会</option>
+							<option value="http://www.sichuanair.com/">川航集团公司</option>
+							<option value="http://sc.119.gov.cn/ ">省消防救援总队</option>  </select>
+            </div>
+            <div class="select-item select-items">
+                <span>直属单位</span>
+                <select name="" id="" class="select-option">
+                    <option value="/scyjt/xhtml/">请选择...</option>
+                    
+               <!--  <option value="http://www.scasst.com.cn/">四川省安全科学技术研究院</option>!-->
+							<option value="http://www.scfzjzjyg.com.cn/">四川省防灾减灾教育馆</option> </select>
+                </select>
+            </div>
+            <div class="select-item select-items">
+                <span>市州连接</span>
+                <select name="" id="" class="select-option">
+                    <option value="/scyjt/xhtml/">请选择...</option>
+							<option value="http://yjglj.chengdu.gov.cn/">成都市应急局</option>
+							<option value="http://yjglj.cnbz.gov.cn/">巴中市应急局</option>
+							<option value="https://www.deyang.gov.cn/info/iList.jsp?tm_id=2016#%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86">德阳市应急局</option>
+							<option value="http://yjj.luzhou.gov.cn/">泸州市应急局</option>
+							<option value="http://www.zg.gov.cn/zgsrmzf/sajjzfxxg468/pc/list.html?_refluxos=a10">自贡市应急局</option>
+							<option value="http://yjglj.panzhihua.gov.cn/">攀枝花市应急局 </option>
+							<option value="http://yjj.my.gov.cn/">绵阳市应急局 </option>
+							<option value="http://gysyjglj.cngy.gov.cn/">广元市应急局 </option>
+							<option value="http://yjglj.suining.gov.cn/">遂宁市应急局</option>
+							<option value="https://www.neijiang.gov.cn/yjj/zfxxgk/zfxxgkzn/zfxxgk_xxgkzn.shtml">内江市应急局</option>
+							<option value="https://www.leshan.gov.cn/lsswszf/gsgg/92337840/index.html">乐山市应急局</option>
+							<option value="http://www.nanchong.gov.cn/yjglj/">南充市应急局</option>
+							<option value="http://yjglj.yibin.gov.cn/">宜宾市应急局</option>
+							<option value="https://www.guang-an.gov.cn/zfxxgk/zfxxgkzn/pc/list.html?gkfwjg=%E5%B9%BF%E5%AE%89%E5%B8%82%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86%E5%B1%80">广安市应急局</option>
+							<option value="http://yjglj.dazhou.gov.cn/">达州市应急局</option>
+							<option value="http://yjglj.yaan.gov.cn/">雅安市应急局</option>
+							<option value="https://www.ziyang.gov.cn/zysrmzf/bmjgjj/pc/list.html?gkfwjg=%E8%B5%84%E9%98%B3%E5%B8%82%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86%E5%B1%80&cid=1819771618112503808&status=hvzlm">资阳市应急局 </option>
+							<option value="https://www.abazhou.gov.cn/abazhou/c109892/bmxxgk_list.shtml">阿坝州应急局 </option>
+							<option value="http://yjj.gzz.gov.cn/">甘孜州应急局</option>
+							<option value="http://yjglj.lsz.gov.cn/">凉山州应急局</option>  </select>
+
+                </select>
+            </div>
+            <div class="contact">
+                <span>网站声明</span>
+                <span>联系我们</span>
+            </div>
+            <div class="unit">
+                主办单位：四川省应急管理厅
+            </div>
+            <div class="copy">承办单位：四川省应急管理厅宣传动员处 四川省安全科学技术研究院
+            </div>
+            <div class="switch-mode">
+                <span class="switch-mobile">移动端</span>
+                <span class="switch-pc">电脑端</span>
+            </div>
+            <div class="bottom-picture">
+                <a href="http://121.43.68.40/exposure/jiucuo.html?site_code=5100000051&url=http%3A%2F%2Fa.yjt.scaqjg.com%2F"> <img src="/scyjt/xhtml/./img/mobileImg/foot-jiucuo.png" alt="" class="jiucuo"></a>
+               <a href="http://bszs.conac.cn/sitename?method=show&id=09E877C322A76100E053012819AC0C7E"> <img src="/scyjt/xhtml/./img/mobileImg/foot-gov.png" alt="" class="gov"></a>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="footer-container">
+                <span>网站标识码：5100000051 </span>
+               <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=51010402000507"><span>公安备案编号: 51010402000507 </span></a> 
+                <span>蜀ICP备19017581号-1</span>
+            </div>
+        </div>
+                  <div class="cover"  style="top: 0px;position: fixed;">
+    <div class="top">
+        <div class="top-container">
+            <img src="/scyjt/xhtml/./img/mobileImg/logo.png" alt="">
+            <div id="close">×</div>
+        </div>
+    </div>
+    <div class="s-side">
+        <ul>
+            <!--这部分是导航栏信息。-->
+            <li class="s-firstItem first">
+                <!-- <i class="fa fa-home"></i> -->
+                <a href="https://yjt.sc.gov.cn/" class="first-a">
+                    <img src="/scyjt/xhtml/./img/mobileImg/category-news-icon.png" alt="" class="icon">
+                    <span class="first-title">首页</span>
+                </a>
+            </li>
+            <li class="first">
+                <div class="d-firstNav s-firstNav">
+                    <!-- <i class="fa fa-bars"></i> -->
+                    <div class="leftNav">
+                        <img src="/scyjt/xhtml/./img/mobileImg/category-news-icon.png" alt="" class="icon">
+                        <span class="first-title">新闻动态</span>
+                    </div>
+                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                </div>
+                <ul class="d-firstDrop s-firstDrop">
+                    <a href="/scyjt/yaowenzhuanzai/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>要闻转载</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/shengtingdongtai/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>省厅动态</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/shizhoudongtai/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>市州动态</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/meitijujiao/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>媒体聚焦</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/shuanzhisheng/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>蜀安之声</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/tupianbaodao/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>图片报道</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/shipinbobao/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>视频播报</span>
+                        </li>
+                    </a>
+                    <a
+                        href="/scyjt/anquanyinhuanbaoguangtai/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>安全隐患曝光台</span>
+                        </li>
+                    </a>
+                </ul>
+            </li>
+            <li class="first">
+                <div class="d-firstNav s-firstNav">
+                    <!-- <i class="fa fa-bars"></i> -->
+                    <div class="leftNav">
+                        <img src="/scyjt/xhtml/./img/test/org-icon.png" alt="" class="icon">
+                        <span class="first-title">省厅介绍</span>
+                    </div>
+                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                </div>
+                <ul class="d-firstDrop s-firstDrop">
+                    <a href="/scyjt/tinglingdao/leaderlist.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>厅领导</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/jigouzhize/list_jgzz.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>机构职责</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/jiguanchushi/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>机关处室</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/zhishudanwei/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>直属单位</span>
+                        </li>
+                    </a>
+                </ul>
+            </li>
+            <li class="first">
+                <div class="d-firstNav s-firstNav" >
+                    <!-- <i class="fa fa-bars"></i> -->
+                    <div class="leftNav">
+                        <img src="/scyjt/xhtml/./img/test/gov-publish-icon.png" alt="" class="icon">
+                        <span class="first-title">信息公开</span>
+                    </div>
+                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                </div>
+                <ul class="d-firstDrop s-firstDrop">
+                    <li>
+                        <div class="d-secondNav s-secondNav" >
+                            <div>
+                                <span class="circle"></span>
+                                <span>政策</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            <li class="s-thirdItem">
+                                <a href=""><span>规范性文件</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/falv/govPublic_list1.shtml"><span>法律法规</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href=""><span>其他文件</span></a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/gongkaizhinan/govInfoPublic2.shtml"> <span>政府信息公开指南</span></a>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/zfxxgkzd/govPublic_list1.shtml"><span>政府信息公开制度</span></a>
+                    </li>
+                    <li>
+                        <div class="d-secondNav s-secondNav" >
+                            <div>
+                                <span class="circle"></span>
+                                <span>法定主动公开内容</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            <a href="https://yjt.sc.gov.cn/scyjt/jigouzhize/list_jgzz.shtml">
+                                <li class="s-thirdItem">
+                                    <span>机关简介</span>
+                                </li>
+                            </a>
+                            <a href="/scyjt/ghxx/govPublic_list1.shtml">
+                                <li class="s-thirdItem">
+                                    <span>规划信息</span>
+                                </li>
+                            </a>
+                            <a href="/scyjt/tongjifenxi/govPublic_list1.shtml">
+                                <li class="s-thirdItem">
+                                    <span>统计信息</span>
+                                </li>
+                            </a>
+                            <li>
+                                <div class="d-fourNav s-fourNav">
+                                    <div >
+                                        <span>行政许可、处罚</span>
+                                    </div>
+                                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                                </div>
+                                <ul class="d-fourDrop s-fourDrop">
+                                   
+                                        <a href="/scyjt/xingzhengxukegongshi/govPublic_list1.shtml"> <li class="s-fourItem">
+                                            <span>行政许可公示</span>
+                                        </li></a>
+                                       <a href="/scyjt/xingzhengchufagongshi/govPublic_list1.shtml"><li class="s-fourItem">
+                                        <span>行政处罚公示</span>
+                                    </li></a>
+                                        
+                                     
+                                </ul>
+                            </li>
+                            <li>
+                                <div class="d-fourNav s-fourNav">
+                                    <div >
+                                        <span>事故及灾害查处</span>
+                                    </div>
+                                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                                </div>
+                                <ul class="d-fourDrop s-fourDrop">
+                                   
+                                        <a href="/scyjt/gpdb/govPublic_list1.shtml"> <li class="s-fourItem">
+                                            <span>挂牌督办</span>
+                                        </li></a>
+                                       <a href="/scyjt/dcbg/govPublic_list1.shtml"><li class="s-fourItem">
+                                        <span>调查报告</span>
+                                    </li></a>
+                                        
+                                     
+                                </ul>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/caizhengyujuesuan/govPublic_list1.shtml"><span>预算决算</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/sfxm/govPublic_list1.shtml"><span>收费项目</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/zfcg/govPublic_list1.shtml"><span>政府采购</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/juecegongkai/govPublic_list1.shtml"><span>应急管理</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/zhongdaminshengxinxi/govPublic_list1.shtml"><span>重大民生信息</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/gongkaizhaolu/govPublic_list1.shtml"><span>招考录用</span></a>
+                            </li>
+                            <li>
+                                <div class="d-fourNav s-fourNav">
+                                    <div >
+                                        <span>其他法定信息</span>
+                                    </div>
+                                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                                </div>
+                                <ul class="d-fourDrop s-fourDrop">
+                                   
+                                        <a href="/scyjt/rddb/govPublic_list1.shtml"> <li class="s-fourItem">
+                                            <span>提案议案</span>
+                                        </li></a>
+                                       <a href="/scyjt/gongshigonggao/govPublic_list1.shtml"><li class="s-fourItem">
+                                        <span>公示公告</span>
+                                    </li></a>
+                                        
+                                     
+                                </ul>
+                            </li>
+                          
+                           
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="d-secondNav s-secondNav" >
+                            <div>
+                                <span class="circle"></span>
+                                <span>政府信息公开年报</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/xxgkgzndbg/govPublic_list1.shtml"><span>政府信息公开工作年度报告</span></a>
+                            </li>
+                           
+                            
+                        </ul>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/ysqgk/govInfoPublic2.shtml"> <span>依申请公开</span></a>
+                    </li>
+                </ul>
+            </li>
+            <li class="first">
+                <div class="d-firstNav s-firstNav" >
+                    <!-- <i class="fa fa-bars"></i> -->
+                    <div class="leftNav">
+                        <img src="/scyjt/xhtml/./img/test/emg-icon.png" alt="" class="icon">
+                        <span class="first-title">应急管理</span>
+                    </div>
+                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                </div>
+                <ul class="d-firstDrop s-firstDrop">
+                   
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/anquanshengchan/list_yjgl.shtml"><span>地方应急</span></a>
+                    </li>
+
+                    <li>
+                        <div class="d-secondNav s-secondNav" target="https://www.baidu.com/">
+                            <div>
+                                <span class="circle"></span>
+                                <span>科普知识</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/shengchananquan/list.shtml"><span>生产安全</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/zhanyikepu/list.shtml"><span>应急科普</span></a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li class="s-firstItem first">
+                <!-- <i class="fa fa-home"></i> -->
+                <img src="/scyjt/xhtml/./img/test/service-icon.png" alt="" class="icon">
+                <a href="http://www.sczwfw.gov.cn/jiq/front/item/bmft_index?deptCode=746916859&areaCode=510000000000"><span class="first-title">办事服务</span></a>
+            </li>
+            <li class="first">
+                <div class="d-firstNav s-firstNav" target="https://www.baidu.com/">
+                    <!-- <i class="fa fa-bars"></i> -->
+                    <div class="leftNav">
+                        <img src="/scyjt/xhtml/./img/test/chat-icon.png" alt="" class="icon">
+                        <span class="first-title">政务互动</span>
+                    </div>
+                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                </div>
+                <ul class="d-firstDrop s-firstDrop">
+                    <li>
+                        <div class="d-secondNav s-secondNav" target="https://www.baidu.com/">
+                            <div>
+                                <span class="circle"></span>
+                                <span>互动交流</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            <li class="s-thirdItem">
+                                <a href="https://yjt.sc.gov.cn/scyjt/xxxz/hd_notice.shtml"><span>写信须知</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="https://yjt.sc.gov.cn/scyjt/xjlb/mail_list.shtml"><span>信件列表</span></a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/zaixianfangtan/list.shtml"><span>在线访谈</span></a>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/chaxunxitong/list.shtml"><span>查询系统</span></a>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="https://www.scanquan.com.cn/#/login"><span>风险评测与承诺公告</span></a>
+                    </li>
+                    <li>
+                        <div class="d-secondNav s-secondNav" >
+                            <div>
+                                <span class="circle"></span>
+                                <span>安全生产诚信体系建设</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            <li class="s-thirdItem">
+                                <a href=""><span>法律法规政策</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href=""><span>备忘录</span></a>
+                            </li><li class="s-thirdItem">
+                                <a href=""><span>红黑名单</span></a>
+                            </li><li class="s-thirdItem">
+                                <a href=""><span>工作信息</span></a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+            </div>
+      </div>
+    </body>
+    <script src="/scyjt/xhtml/./js/checkPcOrMobile.js">
+    </script>
+</html>

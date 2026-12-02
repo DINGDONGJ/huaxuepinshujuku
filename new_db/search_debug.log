@@ -549,3 +549,13 @@
 2026-11-30T18:28:21.745668 search:processed-count 16
 2026-11-30T18:28:21.745902 search:query-analysis targets=[]
 2026-11-30T18:28:21.747510 search:label-available True
+2026-12-02T11:28:54.979984 search:start keyword='64-17-5'
+2026-12-02T11:28:55.017903 search:db-connected
+2026-12-02T11:28:55.034968 search:exact-matches count=1
+2026-12-02T11:28:55.035150 search:chemical-id 2
+2026-12-02T11:28:55.037032 search:basic-info found=True
+2026-12-02T11:28:55.038476 search:msds-count 16
+2026-12-02T11:28:55.038674 search:db-closed
+2026-12-02T11:28:55.038826 search:processed-count 16
+2026-12-02T11:28:55.038951 search:query-analysis targets=[]
+2026-12-02T11:28:55.040802 search:label-available True

@@ -1,0 +1,1205 @@
+<script type="text/javascript">
+function ContentUporNext(_nNowPageID,_target,_type){
+if(!content_str)return false;
+if(content_str.lastIndexOf("#####")==content_str.length-5){
+content_str = content_str.substring(0,content_str.length-5);
+}
+var tst = content_str.split("#####");
+for(var i=0;i<tst.length;i++){
+var iscan = tst[i].indexOf(_nNowPageID+"@@@@@");
+if(iscan != -1){
+if(i==0){///此时没有上一篇
+var prevReg = /^[PREV]|[prev]$/;
+if("PREV" !=_type){
+var content_tst = tst[i+1].split("@@@@@");
+document.write("<a href='"+content_tst[2]+"' target='"+_target+"'>"+content_tst[1]+"</a>");
+}
+}else if(i==tst.length-1){//此时没有下一篇
+if("NEXT" !=_type){
+var content_tst = tst[i-1].split("@@@@@");
+document.write("<a href='"+content_tst[2]+"' target='"+_target+"'>"+content_tst[1]+"</a>");
+}
+}else{
+if("PREV" ==_type){
+var content_up = tst[i-1].split("@@@@@");
+document.write("<a href='"+content_up[2]+"' target='"+_target+"'>"+content_up[1]+"</a>");
+}
+if("NEXT" ==_type){
+var content_next = tst[i+1].split("@@@@@");
+document.write("<a href='"+content_next[2]+"' target='"+_target+"'>"+content_next[1]+"</a>");
+}
+}
+break;
+}
+}
+}
+</script><script type="text/javascript" src='/scyjt/xzgfxwj/js/content_page.js'></script>
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="keywords" content="四川省,应急管理,应急厅,应急管理厅">
+        <meta name="description" content="四川省应急管理厅,四川应急管理,四川应急,四川应急厅 ">
+        <meta name="baidu-site-verification" content="EezwHzosVa">
+         <meta name="ContentSource" content="危险化学品安全监管处">
+        
+<meta name="SiteName" content="四川省应急管理厅"/>
+<meta name="SiteDomain" content="yjt.sc.gov.cn"/>
+<meta name="SiteIDCode" content="5100000051"/>
+<meta name="ColumnName" content="行政规范性文件" />
+<meta name="ColumnDescription" content="行政规范性文件栏目"/>
+<meta name="ColumnKeywords" content="规范性文件,政策文件,规范性"/>
+<meta name="ColumnType" content="政策文件"/>
+<meta name="ArticleTitle" content="关于贯彻落实《危险化学品生产建设项目安全风险防控指南（试行）》的意见（川应急规〔2023〕2号）"/>
+<meta name="PubDate" content="2024-01-02 10:27:21"/>
+<meta name="Keywords" content="关于贯彻落实《危险化学品生产建设项目安全风险防控指南（试行）》的意见（川应急规〔2023〕2号）"/>
+<meta name="Description" content="关于贯彻落实《危险化学品生产建设项目
+安全风险防控指南（试行）》的意见
+"/>
+
+<meta name="others" content="页面生成时间 2024-01-02 10:27:21" />
+<meta name="template,templategroup,version" content="97aa8f599e7c41b1b25bb7933a2c78e8,default,2.0" />
+<title>
+             行政规范性文件  
+            四川省应急管理厅
+        </title>
+        <script src="/scyjt/xhtml/./js/checkIsPcForDetail.js">
+        </script>
+<link href="/scyjt/xhtml/css/normalize.css" rel="stylesheet">
+        <link href="/scyjt/xhtml/css/default.min.css" rel="stylesheet">
+    
+        <link href="/scyjt/xhtml/css/index.min.css" rel="stylesheet">
+
+        <link href="/scyjt/xhtml/css/font-awesome.min.css" rel="stylesheet">
+
+       <link href="/scyjt/xhtml/css/froala_style.min.css" rel="stylesheet">
+
+        <base target="_blank">
+
+    </head>
+ <body style="">
+   <div class="pc">
+    <header class="top-bar-container">
+
+            <div class="top-bar-wrapper">
+                <ul class="menu-wrapper">
+                    <li>
+                        <a href="https://weibo.com/u/3881660513?refer_flag=1005055014_&is_hot=1" target="_blank">
+                            <img src="/scyjt/xhtml/./img/sina-weibo.png">
+                            官方微博
+                        </a>
+                    </li>
+                    <li class="wechat">
+                        <a>
+                            <img src="/scyjt/xhtml/./img/wechat.png">
+                            官方微信
+                            <img src="/scyjt/xhtml/./img/wechatCode.jpg" class="qr-code">
+                        </a>
+                    </li>
+                    
+                    <li>
+                      <a href="javascript:void(0)" id="zh_cn_tw" target="_self">
+                          <img src="/scyjt/xhtml/./img/chinese-simple-traditional.png">
+                            <span>简／繁</span>
+                        </a>
+                     
+                    </li>
+                      <li>
+                  <a id="toolbarCtrl" href="javascript:void(0);" onclick="openToolbar();" title="无障碍辅助工具">  <span>无障碍</span></a>
+                     
+                    </li>
+                </ul>
+                <div class="search-container">
+                  <form action="" method="get"  name="form1" target="_blank" id="form1">
+                 <input name="searchWord" type="text" id="searchWord" size="50"   placeholder="请输入关键字" class="search"/>
+                
+                    <button class="search-btn" type="submit" name="button" id="button"  onclick="checkForm();"><i class="fa fa-search"></i></button>
+                 </form>
+                </div>
+            </div>
+        </header>
+<header class="header-wrapper">
+    <div class="header-container">
+        <a href="/scyjt/index.shtml" class="logo">
+            <img src="/scyjt/xhtml/./img/logo.png" alt="四川省应急管理厅 Logo" title="四川省应急管理厅">
+        </a>
+        <div class="words">
+            <p>
+                <img src="/scyjt/xhtml/./img/word.png" style="width: 300px;" class="fr-fic fr-dib">
+            </p>
+        </div>
+    </div>
+</header>
+<nav class="nav-container" id="main_menu">
+    <ul class="nav-body">
+        <li>
+            <img src="/scyjt/xhtml/./img/china.png">
+            四川应急厅
+        </li>
+        <li>
+            <a href="/scyjt/index.shtml" style="">
+                四川应急
+            </a>
+        </li>
+        <li>
+            <a href="https://yjt.sc.gov.cn/scyjt/shengtingdongtai/list.shtml">
+             新闻动态
+            </a>
+        </li>
+        <li>
+            <a href="/scyjt/jigouzhize/list_jgzz.shtml">
+               机构职责
+            </a>
+        </li>
+        <li>
+            <a href="https://yjt.sc.gov.cn/scyjt/gongkaizhinan/govInfoPublic2.shtml">
+                政府信息公开
+            </a>
+        </li>
+        <li>
+            <a href=" https://yjt.sc.gov.cn/scyjt/anquanshengchan/list_yjgl.shtml">
+                应急管理
+            </a>
+        </li>
+        <li>
+            <a href="https://yjt.sc.gov.cn/scyjt/zaixianfangtan/list.shtml">
+               政务互动
+            </a>
+        </li>
+    </ul>
+</nav>
+
+        <section class="detail-container">
+            <div class="body-inner">
+                <nav class="nav" id="nav2">
+                    <b>
+                        当前位置：
+                    </b>
+<a href='/scyjt/index.shtml'  target="_parent">首页</a>＞<a href='https://yjt.sc.gov.cn/scyjt/gongkaizhinan/govInfoPublic2.shtml'  target="_parent">信息公开</a>＞<a href='https://yjt.sc.gov.cn/scyjt/gongkaizhinan/govInfoPublic2.shtml'  target="_parent">政府信息公开</a>＞<a href='https://yjt.sc.gov.cn/scyjt/zhengcewenjian/GovInfoPublic.shtml'  target="_parent">政策文件</a>＞<a href='/scyjt/xzgfxwj/GovPublic_gfxwj.shtml'  target="_parent"><span>行政规范性文件</span></a>
+
+                </nav>
+               <div class="topbox">
+                    <ul class="clearfix">
+                        <li><strong>索 引 号 ：</strong>
+                            <span>
+                                746916859 /2023-00002
+                            </span>
+                        </li>
+                        <li><strong>公文种类：</strong><span><label title="其他">
+                                    意见
+                                </label></span></li>
+                        <li><strong>发布机构：</strong><span title="四川省应急管理厅">
+                                四川省应急管理厅
+                            </span></li>
+                        <li><strong>成文日期：</strong><span>
+                                2023-05-12
+                            </span></li>
+                        <li><strong>发布日期：</strong><span>
+                                2023-05-19
+                            </span></li>
+                        <li><strong>文  号：</strong><span class="n_wh">
+                                川应急规〔2023〕2号
+                            </span></li>
+                        <li><strong>有 效 性 ：</strong><span id="invalidTime">
+                                有效
+                            </span></li>
+                        <li class="fzrq" style="display: none;"><strong>废止日期：</strong> <span id="fzrq_Time">
+                                
+                            </span></li>
+
+                    </ul>
+
+                </div>
+                <div class="body-container">
+                    <div style="width: 78%;">
+                        <h1 class="title zc-title">
+                            关于贯彻落实《危险化学品生产建设项目安全风险防控指南（试行）》的意见（川应急规〔2023〕2号）
+                        </h1>
+
+                        <article class="content fr-view">
+                            <p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-size: 12pt;">各市（州）应急管理局、发展和改革委员会、经济和信息化局、生态环境局、市场监督管理局：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">为认真贯彻落实应急管理部、国家发展和改革委员会、工业和信息化部、国家市场监督管理总局《关于印发〈危险化学品生产建设项目安全风险防控指南（试行）〉的通知》（应急〔2022〕52号，以下简称《指南》），现就进一步加强危险化学品生产建设项目（以下简称项目）安全风险防控提出如下意见，请认真贯彻落实。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">一、严格项目准入条件</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）设立最低固定资产投资额度。新建独立供地的项目固定资产投资最低额度原则上不低于1亿元（不包含土地费用；列入国家《产业结构调整指导目录》鼓励类的项目、外商投资的列入《鼓励外商投资产业目录》的项目、省内现有化工企业“搬迁入园”项目以及化工试验项目除外）。化工园区可结合自身实际制定不低于此数额的项目固定资产最低投资额度。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）强化转移项目安全风险管控。化工园区及其属地人民政府、有关部门要严格转移项目（包括工艺技术、主要管理团队为省外转移或省内跨地区转移）承接条件。承接转移项目前，要对其产业政策风险、工艺技术风险、管理团队能力等进行综合评估，形成项目安全风险防控评估报告，为项目决策咨询服务提供依据。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）严控项目安全准入条件。严格执行《产业结构调整指导目录》，严禁新、改、扩建淘汰类项目，禁止新建限制类项目；严格执行《四川省危险化学品“禁限控”目录》及园区产业发展规划，禁止建设不符合主体功能区建设要求的项目。严格审批新建、扩建涉及硝化、重氮化、过氧化危险化工工艺或者生产硝酸铵等爆炸性危险化学品，以及反应工艺危险度4级及以上的项目；禁止新建涉及光气及光气化危险化工工艺的项目。新、改、扩建项目禁止使用淘汰类、限制类工艺、设备，以及《危险化学品生产使用企业老旧装置安全风险评估指南（试行）》中规定的老旧装置和不符合安全条件的利旧设备。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）落实化工项目进区入园要求。除与其他行业生产装置配套建设的化工项目外，新建、扩建化工项目必须进入省政府认定的一般或较低安全风险等级化工园区。未经认定或取消认定的化工园区、高风险和较高风险化工园区以及化工园区以外区域不得新、改、扩建化工项目（安全、环保、节能和智能化改造项目除外）。国家和省对化工项目进入化工园区有其他规定的，从其规定。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">二、建立健全安全风险防控机制</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（五）建立产业发展规划编制协调沟通机制。各级经济和信息化部门牵头建立健全化工产业发展规划编制协调沟通机制。化工产业发展规划应当充分考虑本地区地理条件、化工产业的生产要素、产业链条、监管力量、人才储备等情况。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（六）建立项目决策咨询服务机制。设区的市级和化工园区建立完善本地区项目决策咨询服务机制，明确安全风险评估与论证的程序和要求。拟引进项目时，化工园区应组织招商、规划、应急管理等部门进行决策咨询服务，提出是否准入的书面意见。对涉及“两重点一重大”（即重点监管的危险化工工艺、重点监管的危险化学品和危险化学品重大危险源）的项目，由设区的市级投资主管部门会商发展改革、经济和信息化、自然资源、生态环境、应急管理等有关部门，开展项目决策咨询服务，形成书面决策意见。准入意见及决策意见作为项目立项的重要依据，主要内容包括但不限于项目产业政策符合性、规划符合性、可行性、先进性、安全性等。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（七）健全分级分类安全审查机制。国务院投资主管部门审批（核准、备案），涉及硝化、氯化、氟化、重氮化、过氧化危险化工工艺，生产剧毒化学品以及跨市（州）的危险化学品生产建设项目，由应急厅负责安全审查；其余危险化学品生产建设项目由设区的市级应急管理部门负责安全审查。涉及剧毒化学品生产和涉及硝化、氯化、氟化、重氮化、过氧化危险化工工艺的危险化学品生产企业，由应急厅负责安全生产许可证颁发工作；其余危险化学品生产企业由设区的市级应急管理部门负责安全生产许可证颁发工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（八）完善国内首次使用化工工艺技术安全论证制度。项目拟采用的化工工艺技术属于国内首次使用的，应当编制安全可靠性论证报告，经设区的市级应急管理部门、经济和信息化部门同意后，提请应急厅、经济和信息化厅组织论证。应急厅、经济和信息化厅组织反应评估、工艺、设备、电气仪表、安全等方面专家对照《指南》规定的安全可靠性论证报告内容进行论证，并根据专家组论证结果出具论证意见。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（九）明确反应安全风险评估要求。建设单位在委托开展反应安全风险评估时，必须向评估机构提供真实、全面、有效的工艺数据，确保评估结论的真实性、有效性。反应安全风险评估机构需要具备国家要求的相应资质条件，并具备必要的工艺技术、工程技术、热安全和热动力学技术团队和实验能力，保证相关设备和测试方法及时得到校验和比对，保证测试数据的准确性。企业满足相关要求，且反应安全风险评估对象只是企业内部的工艺及化学品的，可以自行开展反应安全风险评估工作。对应当进行反应安全风险评估的项目开展安全评价时，评价报告中要包括反应安全风险评估机构资质条件和反应安全风险评估报告提出的安全风险控制措施落实情况。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十）强化工业化试验装置安全风险防控。按照“谁批准、谁负责”的原则，由项目批准部门牵头负责监管工业化试验装置建设、运行、拆除过程中的安全风险防控工作。建设涉及危险化学品生产的工业化试验装置的企业，应参照安全设施“三同时”相关规定编制安全评价报告、安全设施设计专篇、竣工验收报告。利用现有装置开展工业化试验的，应当委托设计单位参照危险化学品建设项目的规定进行安全设施设计诊断，符合安全要求的方可试验。工业化试验装置运行一般不超过3年，确因试验需要延期的，须经原批准部门同意。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">三、全过程安全风险防控</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十一）严格安全评价与安全设施设计审查。项目安全评价报告的评价结论应包含项目准入和决策意见、项目风险分析、项目安全风险防控体系等内容。项目（装置）初步设计、HAZOP（危险和可操作性）分析、安全设施设计专篇编制与施工图设计原则上应由同一单位完成。新建项目的规模、布局、功能、性能和关键技术措施应当满足适用于该项目类型的强制性工程项目类规范要求，消防、防火等设计应当满足《消防设施通用规范》（GB 55036）、《建筑防火通用规范》（GB 55037）等强制性通用技术类规范要求。在不与强制性工程建设规范相抵触的情况下，应当同时执行相关地方标准中的强制性条文；一般情况下还应当执行与强制性工程建设规范配套的推荐性工程建设国家标准和行业标准。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十二）强化企业风险管控主体责任落实。建设单位及其主要负责人、实际控制人要落实安全生产和环境保护主体责任。涉及环保设施设备的新、改、扩建项目，应严格执行环境保护和安全生产“三同时”制度，依法取得相应许可，确保环境保护和安全生产风险可控后方可施工和投入生产、使用。在开展环保设施设备的设计、施工、验收、投入生产或使用运行时，要充分考虑安全因素，开展安全风险辨识评估，按照相关标准规范设置安全防控措施。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十三）加强项目建设阶段安全监管。属地相关行业主管、监管部门和化工园区应加强项目建设阶段的监督检查，严查施工、监理等单位不具有相应资质以及非法违法分包、转包等行为，督促建设单位严格管控施工安全条件准备风险、设备材料质量风险和施工质量风险。建设阶段总平面布置、工艺技术和关键设备发生重大变化的，应由原设计单位或不低于原设计单位资质等级的设计单位进行安全设施设计变更，并向原审查部门申请安全设施设计变更审查，获得批准后方可实施。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十四）强化试生产安全风险防控。设区的市级危险化学品安全专业委员会组织有关部门研究明确本地区企业工业化试验、试生产期间购买、销售危险化学品的条件、程序等相关政策。试生产前，建设单位应将试生产方案和论证意见报送所在地设区的市级和县级应急管理部门，并按要求将重大危险源监测预警、视频监控等安全生产数据接入应急管理部门和化工园区监管信息平台。鼓励大型化工企业在试生产阶段按照安全生产标准化要求进行安全管理。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十五）落实项目竣工验收要求。建设单位组织项目安全设施竣工验收，应当有工艺、设备、仪表、电气、安全管理、消防等涵盖项目涉及的所有专业内容人员参加。参加验收人员应当对项目是否满足《指南》中规定的竣工验收条件逐一确认，作出是否通过验收的书面结论，并由所有参加验收人员签字确认。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">四、其他</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十六）《指南》和意见适用范围。依法应取得危险化学品安全生产许可、使用许可的新建、改建、扩建危险化学品建设项目必须符合《指南》及本意见规定的程序性和实质性要求；涉及危险化学品重大危险源或重点监管的危险化工工艺的精细化工、医药等建设项目参照《指南》及本意见要求执行；其他化工建设项目根据实际情况参照执行有关条款。《指南》印发时已开展实质性建设或试生产的项目，按照当时有效的规范要求执行。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十七）工作落实要求。各市（州）应急管理、发展改革、经济和信息化、生态环境、市场监管部门和化工园区应当结合本地区实际，依法依规抓好《指南》和本意见要求贯彻落实，进一步细化和明确安全风险防控工作机制和相关内容，有效管控危险化学品生产建设项目安全风险。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十八）意见解释和实施。本意见由应急厅会同省发展改革委、经济和信息化厅、生态环境厅、省市场监管局负责解释，自2023年7月1日起施行，有效期五年。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><br>
+</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: right; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">四川省应急管理厅&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp; 四川省发展和改革委员会</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: right; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">四川省经济和信息化厅&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp; 四川省生态环境厅</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: right; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">四川省市场监督管理局</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: right; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">2023年5月12日</span></p>
+
+                        </article>
+
+                        <div class="editor">
+                            【编辑:  吴若霞】
+
+                        </div>
+                        <nav>
+                            <ul class="foot-nav">
+                                <li class="pre">
+                                    <b>
+                                    </b>
+                                    <script>ContentUporNext('97e9876fa89a45e9a11e059af9bd3653','_self','PREV')</script>
+
+                                </li>
+                                <li class="next">
+                                    <b>
+                                    </b>
+                                    <script>ContentUporNext('97e9876fa89a45e9a11e059af9bd3653','_self','NEXT')</script>
+
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                    <div class="artright">
+                        <div id="artrightbox">
+                            <div id="xqygb22" class="lineLeft">
+                                <div class="fujian" style="text-align:center;">
+ 
+                                      <a href="97e9876fa89a45e9a11e059af9bd3653/files/川应急规〔2023〕2号.pdf">
+		                                <img src="/scyjt/xhtml/./img/gbpdf.png" />
+		                                <p>点击下载此文件</p >
+		                            </a >
+                                     
+                                </div>
+
+
+
+                                <li>
+                                    <div class="zfwj_jdList">
+                                        <div>
+                                            <div class="rightTitle">政策解读：</div>
+                                        </div>
+ 
+                                            <a href="/scyjt/zhengcejiedu/2023/5/19/3dd326edbc324e9a83c4c2031e42de0b.shtml" target="_blank" title="title"  >《关于贯彻落实〈危险化学品生产建设项目安全风险防控指南（试行）〉的意见》解读</a>
+                                           
+
+                         
+                         
+
+                                       
+                                    </div>
+                                </li>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+             
+             
+           
+            </div>
+            <form action="#" id="dc" method="post">
+                <input name="__RequestVerificationToken" type="hidden" value="oTZHVWE0Ld0wJo7ecLcaKoB0bTtsQnDOY62_pSYT2CJmenmLaMA4xfwW-D2x-Xdtr8UIzadwXkZ56BEeTXs2Rwjvn_KZsNs2AGxZwgdhoXM1">
+            </form>
+        </section>
+         <footer class="foot-container">
+            <div class="foot-inner">
+                <div class="foot-info">
+                    <div>
+                       	<ul class="link-wrapper">
+					<li>相关链接：
+						<select>                 
+							<option>--------------请选择--------------</option>
+							<option value="http://www.gov.cn/">中国政府网</option>
+							<option value="https://www.mem.gov.cn/">应急管理部</option>
+							<option value="http://www.sc.gov.cn/">四川省人民政府</option>
+
+							<option value="http://www.people.com.cn/">人民网</option>
+							<option value="https://www.scdaily.cn/">四川日报</option>
+							<option value="http://scfy.scssfw.gov.cn/index.shtml">省高级人民法院</option>
+							<option value="http://www.sc.jcy.gov.cn/  ">省人民检察院</option>
+							<option value="http://www.scwsb.gov.cn/">省外事办</option>
+							<option value="http://fgw.sc.gov.cn/">省发展改革委</option>
+							<option value="http://jxt.sc.gov.cn/">经济和信息化厅</option>
+							<option value="http://mzw.sc.gov.cn/ ">省民族宗教委</option>
+							<option value="http://edu.sc.gov.cn/">教育厅</option>
+							<option value="http://kjt.sc.gov.cn/">科技厅</option>
+							<option value="http://gat.sc.gov.cn/  ">公安厅</option>
+							<option value="http://mzt.sc.gov.cn/">民政厅</option>
+							<option value="http://sft.sc.gov.cn/ ">司法厅</option>
+							<option value="http://czt.sc.gov.cn/ ">财政厅</option>
+							<option value="http://rst.sc.gov.cn/">人力资源社会保障厅</option>
+							<option value="http://dnr.sc.gov.cn/ ">自然资源厅</option>
+							<option value="http://sthjt.sc.gov.cn/">生态环境厅</option>
+							<option value="http://jst.sc.gov.cn/">住房城乡建设厅</option>
+							<option value="http://jtt.sc.gov.cn/ ">交通运输厅</option>
+							<option value="http://slt.sc.gov.cn/ ">水利厅</option>
+							<option value="http://nynct.sc.gov.cn/ ">农业农村厅</option>
+							<option value="http://swt.sc.gov.cn/ ">商务厅</option>
+							<option value="http://wlt.sc.gov.cn/">文化和旅游厅</option>
+							<option value="http://wsjkw.sc.gov.cn/ ">省卫生健康委</option>
+							<option value="http://dva.sc.gov.cn/">退役军人厅</option>
+							<option value="http://sjt.sc.gov.cn/">审计厅</option>
+							<option value="http://gzw.sc.gov.cn/">省国资委</option>
+							<option value="http://scjgj.sc.gov.cn/">省市场监管局</option>
+							<option value="http://tyj.sc.gov.cn/  ">省体育局</option>
+							<option value="http://gdj.sc.gov.cn/">省广电局</option>
+							<option value="http://www.scjg.gov.cn/ ">省国防科工办</option>
+							<option value="http://rfb.sc.gov.cn/ ">省人防办</option>
+							<option value="http://xn.caac.gov.cn/ ">民航西南地区管理局</option>
+							<option value="http://dfjrjgj.sc.gov.cn/">省地方金融监管局</option>
+							<option value="https://sc.chinamine-safety.gov.cn/">国家矿山安监局四川局</option>
+							<option value="https://lwj.sc.gov.cn/">省粮食和储备局</option>
+							<option value="http://scb.nea.gov.cn/">四川能源监管办</option>
+							<option value="http://chengdu.customs.gov.cn/">成都海关</option>
+							<option value="http://www.scdzj.gov.cn/ ">省地震局</option>
+							<option value="http://sc.cma.gov.cn/ ">省气象局</option>
+							<option value="http://scsm.mnr.gov.cn/ ">省测绘地理信息局</option>
+							<option value="http://chengdu.pbc.gov.cn/ ">中国人民银行四川省分行</option>
+							<option value="https://www.nfra.gov.cn/branch/sichuan/view/pages/index/index.html">国家金融监督管理总局四川监督局</option>
+							<option value="http://www.csrc.gov.cn/sichuan/ ">四川证监局</option>
+							<option value="http://scca.miit.gov.cn/ ">省通信管理局</option>
+							<option value="http://www.scyol.com/#/home/">团省委</option>
+							<option value="http://www.scredcross.org.cn/ ">省红十字会</option>
+							<option value="http://www.sichuanair.com/">川航集团公司</option>
+							<option value="http://sc.119.gov.cn/ ">省消防救援总队</option>  </select>
+					</li>
+					<li>直属单位：
+						<select>                 
+							<option>--------------请选择--------------</option>
+							
+						    <option value="https://www.scasst.com.cn/">四川省安全科学技术研究院</option>
+							<option value="http://www.scfzjzjyg.com.cn/">四川省防灾减灾教育馆</option> </select>
+					</li>
+					<li>市州链接：
+						<select>                 
+							<option>--------------请选择--------------</option>
+							<option value="http://yjglj.chengdu.gov.cn/">成都市应急局</option>
+							<option value="http://yjglj.cnbz.gov.cn/">巴中市应急局</option>
+							<option value="https://www.deyang.gov.cn/info/iList.jsp?tm_id=2016#%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86">德阳市应急局</option>
+							<option value="http://yjj.luzhou.gov.cn/">泸州市应急局</option>
+							<option value="http://www.zg.gov.cn/zgsrmzf/sajjzfxxg468/pc/list.html?_refluxos=a10">自贡市应急局</option>
+							<option value="http://yjglj.panzhihua.gov.cn/">攀枝花市应急局 </option>
+							<option value="http://yjj.my.gov.cn/">绵阳市应急局 </option>
+							<option value="http://gysyjglj.cngy.gov.cn/">广元市应急局 </option>
+							<option value="http://yjglj.suining.gov.cn/">遂宁市应急局</option>
+							<option value="https://www.neijiang.gov.cn/yjj/zfxxgk/zfxxgkzn/zfxxgk_xxgkzn.shtml">内江市应急局</option>
+							<option value="https://www.leshan.gov.cn/lsswszf/gsgg/92337840/index.html">乐山市应急局</option>
+							<option value="http://www.nanchong.gov.cn/yjglj/">南充市应急局</option>
+							<option value="http://yjglj.yibin.gov.cn/">宜宾市应急局</option>
+							<option value="https://www.guang-an.gov.cn/zfxxgk/zfxxgkzn/pc/list.html?gkfwjg=%E5%B9%BF%E5%AE%89%E5%B8%82%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86%E5%B1%80">广安市应急局</option>
+							<option value="http://yjglj.dazhou.gov.cn/">达州市应急局</option>
+							<option value="http://yjglj.yaan.gov.cn/">雅安市应急局</option>
+							<option value="https://www.ziyang.gov.cn/zysrmzf/bmjgjj/pc/list.html?gkfwjg=%E8%B5%84%E9%98%B3%E5%B8%82%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86%E5%B1%80&cid=1819771618112503808&status=hvzlm">资阳市应急局 </option>
+							<option value="https://www.abazhou.gov.cn/abazhou/c109892/bmxxgk_list.shtml">阿坝州应急局 </option>
+							<option value="http://yjj.gzz.gov.cn/">甘孜州应急局</option>
+							<option value="http://yjglj.lsz.gov.cn/">凉山州应急局</option>  </select>
+					</li>
+				</ul>
+                    </div>
+                    <div>
+                        <ul>
+                            <li>
+                                <a href="/scyjt/wangzhanshengming/list1.shtml">
+                                    网站声明
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/scyjt/lianxiwomen/list1.shtml">
+                                    联系我们
+                                </a>
+                            </li>
+                            <li>
+                                蜀ICP备19017581号-1
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul>
+                            <li>
+                                主办单位：四川省应急管理厅
+                            </li>
+                            <li>
+                                承办单位：四川省应急管理厅宣传动员处
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul>
+                            <li>
+                                网站标识码：5100000051
+                            </li>
+                            <li>
+                                <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=51010402000507">
+                                    公安备案编号：51010402000507
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul class="foot-tags">
+                            <li>
+                                <a href="http://121.43.68.40/exposure/jiucuo.html?site_code=5100000051&url=http%3A%2F%2Fyjt.sc.gov.cn%2F">
+                                    <img src="/scyjt/xhtml/./img/foot-jiucuo.png" class="fr-fic fr-dii">
+                                </a>
+                            </li>
+                            <li>
+                                <a href="http://bszs.conac.cn/sitename?method=show&id=09E877C322A76100E053012819AC0C7E">
+                                    <img src="/scyjt/xhtml/./img/foot-gov.png" class="fr-fic fr-dii">
+                                </a>
+                            </li>
+                          <li class="back-mobile" style="display:none;position:absolute;bottom:20px;left:10px;"><img src="/scyjt/xhtml/./img/back_mobile.jpg" style="width:120px;"></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+   <section class="float-menu float-menu-left">
+    <ul>
+         <!-- <li>
+          <a href="https://b.eqxiu.com/s/8GdczLL2" title="森林防火">
+               <img src="/scyjt/xhtml/./img/foot-float-menu-slfh.gif">
+          </a>
+      </li> -->
+     <li>
+          <a href="https://yjt.sc.gov.cn/scyjt/gongshigonggao/2025/1/10/c4e95b0861f946929c36f63645d31095.shtml" title="我为十五五应急管理规划建言献策">
+               <img src="/scyjt/xhtml/./img/yjglgh.jpg">
+          </a>
+      </li>
+    </ul>
+</section>
+<section class="float-menu float-menu-right">
+    <ul>
+     <!-- <li>
+  <a href="https://mp.weixin.qq.com/s/TwS27OJrdG0Zi_vUMUZ_lQ" title="最美森林草原守护员评选活动">
+       <img src="/scyjt/xhtml/./img/banner-cyshy.gif">
+  </a>
+</li> -->
+         <li>
+           <a href="/scyjt/aqscjbts/list.shtml">
+             <img src="/scyjt/xhtml/./img/foot-float-menu-12350.png">
+           </a>
+      </li>
+      <li>
+        <img src="/scyjt/xhtml/./img/float_aqscjb_index.jpg" alt="安全生产举报">
+      </li>
+         <li>
+           <a href="https://yjt.sc.gov.cn/scyjt/aqscjbts/2024/6/6/23e637a341704750a0d347419afc0981.shtml"  target='_self'>
+              <img src="/scyjt/xhtml/./img/ts.png">
+           </a>
+      </li>
+    </ul>
+
+</section>
+<!--<div class="floatWindow">
+    <h3 class="floatWindow-close">×关闭</h3>
+         <a href="https://yjt.sc.gov.cn/scyjt/gongshigonggao/2025/3/21/d00311bbc871458eb326c9b2bbb2467e.shtml" title="">
+               <img src="/scyjt/xhtml/./img/xunshi_bac_img.jpg">
+          </a>
+    </div> -->
+      
+        <script type="text/javascript">
+         (function (w) {
+
+            var trs = {};
+
+            trs.share = {};
+
+
+            var _top = (screen.height - 600) / 2,
+                _left = (screen.width - 600) / 2,
+                _pic="";
+
+            $("article  img").each(function (i) {
+                    _pic = "https://yjt.sc.gov.cn/" + $(this).attr("src");
+
+            });
+
+            trs.share.shareToSinaWB = function (event) {
+                event.preventDefault();
+                var _shareUrl = 'http://v.t.sina.com.cn/share/share.php?&appkey=3875658675';     //真实的appkey，必选参数
+                _shareUrl += '&url=' + encodeURIComponent(document.location);     //参数url设置分享的内容链接|默认当前页location，可选参数
+                _shareUrl += '&title=' + encodeURIComponent("@Model.Title");    //参数title设置分享的标题|默认当前页标题，可选参数
+                _shareUrl += '&source=' + encodeURIComponent("@Model.Source");
+                _shareUrl += '&sourceUrl=' + encodeURIComponent("@Model.ReferenceUrl");
+                _shareUrl += '&content=' + 'utf-8';   //参数content设置页面编码gb2312|utf-8，可选参数
+                _shareUrl += '&pic=' + encodeURIComponent(_pic);  //参数pic设置图片链接|默认为空，可选参数
+                window.open(_shareUrl, '_blank', 'width=' + 600 + ',height=' + 600 + ',top=' + _top + ',left=' + _left + ',toolbar=no,menubar=no,scrollbars=no, resizable=1,location=no,status=0');
+            }
+
+            trs.share.shareToWeiXin = function (event) {
+                event.preventDefault();
+                window.open('http://www.sc.gov.cn/10462/xhtml/erwe.html?url=' + document.location);
+                }
+
+            w.trs = trs;
+
+
+        })(window);
+       </script>
+        <div style="position: fixed; z-index: 999; height: 100%; width: 100%; display: none; top: 0px; left: 0px; background: rgba(0, 0, 0, 0.8);">
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%; width: 100%; font-size: 36px; color: white;">
+            </div>
+        </div>
+        <script>
+            function ContentUporNext(_nNowPageID, _target, _type) {
+                if (!content_str) return false;
+                if (content_str.lastIndexOf(",") == content_str.length - 1) {
+                    content_str = content_str.substring(0, content_str.length - 1);
+                }
+                var tst = content_str.split(",");
+                for (var i = 0; i < tst.length; i++) {
+                    var iscan = tst[i].indexOf(_nNowPageID + ":");
+                    if (iscan != -1) {
+                        if (i == 0) { ///此时没有上一篇 var prevReg = /^[PREV]|[prev]$/;
+                            if ("PREV" != _type) {
+                                var content_tst = tst[i + 1].split(":");
+                                document.write("
+            <a href="" +="" content_tst[2]="" ""="" target="" _target="">
+                " + content_tst[1] + "
+                <font face="Webdings ">
+                    4
+                </font>
+            </a>
+            ");
+                            }
+                        } else if (i == tst.length - 1) { //此时没有下一篇 if ("NEXT" != _type) { var content_tst = tst[i - 1].split(":"); document.write("
+                            < a href = "" += ""content_tst[2] = """" = ""target = ""_target = "" > <font face = "Webdings " > 3 < /font>
+                " + content_tst[1] + "
+             "); } } else { if ("PREV " == _type) { var content_up = tst[i - 1].split(": "); document.write(" < a href="/scyjt/xhtml/"" += ""content_up[2] = """" = ""target = ""_target = "" > <font face="Webdings "> 3 < /font > " + content_up[1] + ""); } if ("NEXT " == _type) { var content_next = tst[i + 1].split(": "); document.write(" < a href = "" += ""content_next[2] = """" = ""target = ""_target = "" > " + content_next[1] + " < font face = "Webdings " > 4 < /font>
+             "); } } break; } } }
+        "
+        </font > </font>/
+        </script>
+        <font face="Webdings ">
+            <font face="Webdings ">
+                <div class="xl-chrome-ext-bar" id="xl_chrome_ext_{4DB361DE-01F7-4376-B494-639E489D19ED}" style="display: none;">
+                    <div class="xl-chrome-ext-bar__logo">
+                    </div>
+                    <a id="xl_chrome_ext_download" href="javascript:;" class="xl-chrome-ext-bar__option">
+                        下载视频
+                    </a>
+                    <a id="xl_chrome_ext_close" href="javascript:;" class="xl-chrome-ext-bar__close">
+                    </a>
+                </div>
+            </font>
+        </font>
+  </div>
+        <div class="mobile">
+            <div class="container">
+                <div class="top-back">
+                    <div class="top-container">
+                        <img src="/scyjt/xhtml/./img/mobileImg/arrow-left.svg" alt="" class="back">
+                        <span class="top-title">
+                       行政规范性文件
+                      </span>
+                        <div class="top-right">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-title">
+                    关于贯彻落实《危险化学品生产建设项目安全风险防控指南（试行）》的意见（川应急规〔2023〕2号）
+                </div>
+                <div class="time">
+                    <span>发布时间：2023-05-19</span>
+                    <span>
+                  
+                        危险化学品安全监管处
+                    </span>
+                </div>
+                <article class="article-details">
+                    <p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-size: 12pt;">各市（州）应急管理局、发展和改革委员会、经济和信息化局、生态环境局、市场监督管理局：</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">为认真贯彻落实应急管理部、国家发展和改革委员会、工业和信息化部、国家市场监督管理总局《关于印发〈危险化学品生产建设项目安全风险防控指南（试行）〉的通知》（应急〔2022〕52号，以下简称《指南》），现就进一步加强危险化学品生产建设项目（以下简称项目）安全风险防控提出如下意见，请认真贯彻落实。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">一、严格项目准入条件</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（一）设立最低固定资产投资额度。新建独立供地的项目固定资产投资最低额度原则上不低于1亿元（不包含土地费用；列入国家《产业结构调整指导目录》鼓励类的项目、外商投资的列入《鼓励外商投资产业目录》的项目、省内现有化工企业“搬迁入园”项目以及化工试验项目除外）。化工园区可结合自身实际制定不低于此数额的项目固定资产最低投资额度。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（二）强化转移项目安全风险管控。化工园区及其属地人民政府、有关部门要严格转移项目（包括工艺技术、主要管理团队为省外转移或省内跨地区转移）承接条件。承接转移项目前，要对其产业政策风险、工艺技术风险、管理团队能力等进行综合评估，形成项目安全风险防控评估报告，为项目决策咨询服务提供依据。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（三）严控项目安全准入条件。严格执行《产业结构调整指导目录》，严禁新、改、扩建淘汰类项目，禁止新建限制类项目；严格执行《四川省危险化学品“禁限控”目录》及园区产业发展规划，禁止建设不符合主体功能区建设要求的项目。严格审批新建、扩建涉及硝化、重氮化、过氧化危险化工工艺或者生产硝酸铵等爆炸性危险化学品，以及反应工艺危险度4级及以上的项目；禁止新建涉及光气及光气化危险化工工艺的项目。新、改、扩建项目禁止使用淘汰类、限制类工艺、设备，以及《危险化学品生产使用企业老旧装置安全风险评估指南（试行）》中规定的老旧装置和不符合安全条件的利旧设备。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（四）落实化工项目进区入园要求。除与其他行业生产装置配套建设的化工项目外，新建、扩建化工项目必须进入省政府认定的一般或较低安全风险等级化工园区。未经认定或取消认定的化工园区、高风险和较高风险化工园区以及化工园区以外区域不得新、改、扩建化工项目（安全、环保、节能和智能化改造项目除外）。国家和省对化工项目进入化工园区有其他规定的，从其规定。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">二、建立健全安全风险防控机制</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（五）建立产业发展规划编制协调沟通机制。各级经济和信息化部门牵头建立健全化工产业发展规划编制协调沟通机制。化工产业发展规划应当充分考虑本地区地理条件、化工产业的生产要素、产业链条、监管力量、人才储备等情况。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（六）建立项目决策咨询服务机制。设区的市级和化工园区建立完善本地区项目决策咨询服务机制，明确安全风险评估与论证的程序和要求。拟引进项目时，化工园区应组织招商、规划、应急管理等部门进行决策咨询服务，提出是否准入的书面意见。对涉及“两重点一重大”（即重点监管的危险化工工艺、重点监管的危险化学品和危险化学品重大危险源）的项目，由设区的市级投资主管部门会商发展改革、经济和信息化、自然资源、生态环境、应急管理等有关部门，开展项目决策咨询服务，形成书面决策意见。准入意见及决策意见作为项目立项的重要依据，主要内容包括但不限于项目产业政策符合性、规划符合性、可行性、先进性、安全性等。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（七）健全分级分类安全审查机制。国务院投资主管部门审批（核准、备案），涉及硝化、氯化、氟化、重氮化、过氧化危险化工工艺，生产剧毒化学品以及跨市（州）的危险化学品生产建设项目，由应急厅负责安全审查；其余危险化学品生产建设项目由设区的市级应急管理部门负责安全审查。涉及剧毒化学品生产和涉及硝化、氯化、氟化、重氮化、过氧化危险化工工艺的危险化学品生产企业，由应急厅负责安全生产许可证颁发工作；其余危险化学品生产企业由设区的市级应急管理部门负责安全生产许可证颁发工作。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（八）完善国内首次使用化工工艺技术安全论证制度。项目拟采用的化工工艺技术属于国内首次使用的，应当编制安全可靠性论证报告，经设区的市级应急管理部门、经济和信息化部门同意后，提请应急厅、经济和信息化厅组织论证。应急厅、经济和信息化厅组织反应评估、工艺、设备、电气仪表、安全等方面专家对照《指南》规定的安全可靠性论证报告内容进行论证，并根据专家组论证结果出具论证意见。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（九）明确反应安全风险评估要求。建设单位在委托开展反应安全风险评估时，必须向评估机构提供真实、全面、有效的工艺数据，确保评估结论的真实性、有效性。反应安全风险评估机构需要具备国家要求的相应资质条件，并具备必要的工艺技术、工程技术、热安全和热动力学技术团队和实验能力，保证相关设备和测试方法及时得到校验和比对，保证测试数据的准确性。企业满足相关要求，且反应安全风险评估对象只是企业内部的工艺及化学品的，可以自行开展反应安全风险评估工作。对应当进行反应安全风险评估的项目开展安全评价时，评价报告中要包括反应安全风险评估机构资质条件和反应安全风险评估报告提出的安全风险控制措施落实情况。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十）强化工业化试验装置安全风险防控。按照“谁批准、谁负责”的原则，由项目批准部门牵头负责监管工业化试验装置建设、运行、拆除过程中的安全风险防控工作。建设涉及危险化学品生产的工业化试验装置的企业，应参照安全设施“三同时”相关规定编制安全评价报告、安全设施设计专篇、竣工验收报告。利用现有装置开展工业化试验的，应当委托设计单位参照危险化学品建设项目的规定进行安全设施设计诊断，符合安全要求的方可试验。工业化试验装置运行一般不超过3年，确因试验需要延期的，须经原批准部门同意。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">三、全过程安全风险防控</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十一）严格安全评价与安全设施设计审查。项目安全评价报告的评价结论应包含项目准入和决策意见、项目风险分析、项目安全风险防控体系等内容。项目（装置）初步设计、HAZOP（危险和可操作性）分析、安全设施设计专篇编制与施工图设计原则上应由同一单位完成。新建项目的规模、布局、功能、性能和关键技术措施应当满足适用于该项目类型的强制性工程项目类规范要求，消防、防火等设计应当满足《消防设施通用规范》（GB 55036）、《建筑防火通用规范》（GB 55037）等强制性通用技术类规范要求。在不与强制性工程建设规范相抵触的情况下，应当同时执行相关地方标准中的强制性条文；一般情况下还应当执行与强制性工程建设规范配套的推荐性工程建设国家标准和行业标准。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十二）强化企业风险管控主体责任落实。建设单位及其主要负责人、实际控制人要落实安全生产和环境保护主体责任。涉及环保设施设备的新、改、扩建项目，应严格执行环境保护和安全生产“三同时”制度，依法取得相应许可，确保环境保护和安全生产风险可控后方可施工和投入生产、使用。在开展环保设施设备的设计、施工、验收、投入生产或使用运行时，要充分考虑安全因素，开展安全风险辨识评估，按照相关标准规范设置安全防控措施。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十三）加强项目建设阶段安全监管。属地相关行业主管、监管部门和化工园区应加强项目建设阶段的监督检查，严查施工、监理等单位不具有相应资质以及非法违法分包、转包等行为，督促建设单位严格管控施工安全条件准备风险、设备材料质量风险和施工质量风险。建设阶段总平面布置、工艺技术和关键设备发生重大变化的，应由原设计单位或不低于原设计单位资质等级的设计单位进行安全设施设计变更，并向原审查部门申请安全设施设计变更审查，获得批准后方可实施。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十四）强化试生产安全风险防控。设区的市级危险化学品安全专业委员会组织有关部门研究明确本地区企业工业化试验、试生产期间购买、销售危险化学品的条件、程序等相关政策。试生产前，建设单位应将试生产方案和论证意见报送所在地设区的市级和县级应急管理部门，并按要求将重大危险源监测预警、视频监控等安全生产数据接入应急管理部门和化工园区监管信息平台。鼓励大型化工企业在试生产阶段按照安全生产标准化要求进行安全管理。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十五）落实项目竣工验收要求。建设单位组织项目安全设施竣工验收，应当有工艺、设备、仪表、电气、安全管理、消防等涵盖项目涉及的所有专业内容人员参加。参加验收人员应当对项目是否满足《指南》中规定的竣工验收条件逐一确认，作出是否通过验收的书面结论，并由所有参加验收人员签字确认。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑; font-weight: bold;">四、其他</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十六）《指南》和意见适用范围。依法应取得危险化学品安全生产许可、使用许可的新建、改建、扩建危险化学品建设项目必须符合《指南》及本意见规定的程序性和实质性要求；涉及危险化学品重大危险源或重点监管的危险化工工艺的精细化工、医药等建设项目参照《指南》及本意见要求执行；其他化工建设项目根据实际情况参照执行有关条款。《指南》印发时已开展实质性建设或试生产的项目，按照当时有效的规范要求执行。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十七）工作落实要求。各市（州）应急管理、发展改革、经济和信息化、生态环境、市场监管部门和化工园区应当结合本地区实际，依法依规抓好《指南》和本意见要求贯彻落实，进一步细化和明确安全风险防控工作机制和相关内容，有效管控危险化学品生产建设项目安全风险。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">（十八）意见解释和实施。本意见由应急厅会同省发展改革委、经济和信息化厅、生态环境厅、省市场监管局负责解释，自2023年7月1日起施行，有效期五年。</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;"><br>
+</span></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"></p>
+<p align="" style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: justify; line-height: 2; font-size: 12pt;"></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: right; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">四川省应急管理厅&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp; 四川省发展和改革委员会</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: right; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">四川省经济和信息化厅&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp; 四川省生态环境厅</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: right; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">四川省市场监督管理局</span></p>
+<p style="margin-top: 2em; margin-bottom: 0.5em; text-indent: 2em; text-align: right; line-height: 2; font-size: 12pt;"><span style="font-family: 微软雅黑;">2023年5月12日</span></p>
+                  
+                </article>
+ 
+                      <div class="relation">
+                          <span>
+               【相关链接】  <a href="/scyjt/zhengcejiedu/2023/5/19/3dd326edbc324e9a83c4c2031e42de0b.shtml" target="_blank" title="title"  >《关于贯彻落实〈危险化学品生产建设项目安全风险防控指南（试行）〉的意见》解读</a>
+                 </span>
+                      </div>
+                   
+
+        
+        
+
+                <div class="article-page">
+                    <div class="foward-next">
+                        <div class="pre">
+                            <b>
+                               上一篇:
+                            </b>
+                            <script>ContentUporNext('97e9876fa89a45e9a11e059af9bd3653','_self','PREV')</script>
+
+                          
+                        </div>
+                        <div class="next">
+                            <b>
+                                 下一篇:
+                            </b>
+                            <script>ContentUporNext('97e9876fa89a45e9a11e059af9bd3653','_self','NEXT')</script>
+
+                          
+                        </div>
+                    </div>
+                </div>
+                <!-- <form action="#" id="dc" method="post">
+                    <input name="__RequestVerificationToken" type="hidden" value="oTZHVWE0Ld0wJo7ecLcaKoB0bTtsQnDOY62_pSYT2CJmenmLaMA4xfwW-D2x-Xdtr8UIzadwXkZ56BEeTXs2Rwjvn_KZsNs2AGxZwgdhoXM1">
+                </form> -->
+           <div class="bottom-select">
+            <div class="select-item">
+                <span>相关链接</span>
+                <select name="" id="" class="select-option">
+                    <option value="/scyjt/xhtml/">请选择...</option>
+                  <option value="http://www.gov.cn/">中国政府网</option>
+							<option value="https://www.mem.gov.cn/">应急管理部</option>
+							<option value="http://www.sc.gov.cn/">四川省人民政府</option>
+
+							<option value="http://www.people.com.cn/">人民网</option>
+							<option value="https://www.scdaily.cn/">四川日报</option>
+							<option value="http://scfy.scssfw.gov.cn/index.shtml">省高级人民法院</option>
+							<option value="http://www.sc.jcy.gov.cn/  ">省人民检察院</option>
+							<option value="http://www.scwsb.gov.cn/">省外事办</option>
+							<option value="http://fgw.sc.gov.cn/">省发展改革委</option>
+							<option value="http://jxt.sc.gov.cn/">经济和信息化厅</option>
+							<option value="http://mzw.sc.gov.cn/ ">省民族宗教委</option>
+							<option value="http://edu.sc.gov.cn/">教育厅</option>
+							<option value="http://kjt.sc.gov.cn/">科技厅</option>
+							<option value="http://gat.sc.gov.cn/  ">公安厅</option>
+							<option value="http://mzt.sc.gov.cn/">民政厅</option>
+							<option value="http://sft.sc.gov.cn/ ">司法厅</option>
+							<option value="http://czt.sc.gov.cn/ ">财政厅</option>
+							<option value="http://rst.sc.gov.cn/">人力资源社会保障厅</option>
+							<option value="http://dnr.sc.gov.cn/ ">自然资源厅</option>
+							<option value="http://sthjt.sc.gov.cn/">生态环境厅</option>
+							<option value="http://jst.sc.gov.cn/">住房城乡建设厅</option>
+							<option value="http://jtt.sc.gov.cn/ ">交通运输厅</option>
+							<option value="http://slt.sc.gov.cn/ ">水利厅</option>
+							<option value="http://nynct.sc.gov.cn/ ">农业农村厅</option>
+							<option value="http://swt.sc.gov.cn/ ">商务厅</option>
+							<option value="http://wlt.sc.gov.cn/">文化和旅游厅</option>
+							<option value="http://wsjkw.sc.gov.cn/ ">省卫生健康委</option>
+							<option value="http://dva.sc.gov.cn/">退役军人厅</option>
+							<option value="http://sjt.sc.gov.cn/">审计厅</option>
+							<option value="http://gzw.sc.gov.cn/">省国资委</option>
+							<option value="http://scjgj.sc.gov.cn/">省市场监管局</option>
+							<option value="http://tyj.sc.gov.cn/  ">省体育局</option>
+							<option value="http://gdj.sc.gov.cn/">省广电局</option>
+							<option value="http://www.scjg.gov.cn/ ">省国防科工办</option>
+							<option value="http://rfb.sc.gov.cn/ ">省人防办</option>
+							<option value="http://xn.caac.gov.cn/ ">民航西南地区管理局</option>
+							<option value="http://dfjrjgj.sc.gov.cn/">省地方金融监管局</option>
+							<option value="https://sc.chinamine-safety.gov.cn/">国家矿山安监局四川局</option>
+							<option value="https://lwj.sc.gov.cn/">省粮食和储备局</option>
+							<option value="http://scb.nea.gov.cn/">四川能源监管办</option>
+							<option value="http://chengdu.customs.gov.cn/">成都海关</option>
+							<option value="http://www.scdzj.gov.cn/ ">省地震局</option>
+							<option value="http://sc.cma.gov.cn/ ">省气象局</option>
+							<option value="http://scsm.mnr.gov.cn/ ">省测绘地理信息局</option>
+							<option value="http://chengdu.pbc.gov.cn/ ">中国人民银行四川省分行</option>
+							<option value="https://www.nfra.gov.cn/branch/sichuan/view/pages/index/index.html">国家金融监督管理总局四川监督局</option>
+							<option value="http://www.csrc.gov.cn/sichuan/ ">四川证监局</option>
+							<option value="http://scca.miit.gov.cn/ ">省通信管理局</option>
+							<option value="http://www.scyol.com/#/home/">团省委</option>
+							<option value="http://www.scredcross.org.cn/ ">省红十字会</option>
+							<option value="http://www.sichuanair.com/">川航集团公司</option>
+							<option value="http://sc.119.gov.cn/ ">省消防救援总队</option>  </select>
+            </div>
+            <div class="select-item select-items">
+                <span>直属单位</span>
+                <select name="" id="" class="select-option">
+                    <option value="/scyjt/xhtml/">请选择...</option>
+                    
+               <!--  <option value="http://www.scasst.com.cn/">四川省安全科学技术研究院</option>!-->
+							<option value="http://www.scfzjzjyg.com.cn/">四川省防灾减灾教育馆</option> </select>
+                </select>
+            </div>
+            <div class="select-item select-items">
+                <span>市州连接</span>
+                <select name="" id="" class="select-option">
+                    <option value="/scyjt/xhtml/">请选择...</option>
+							<option value="http://yjglj.chengdu.gov.cn/">成都市应急局</option>
+							<option value="http://yjglj.cnbz.gov.cn/">巴中市应急局</option>
+							<option value="https://www.deyang.gov.cn/info/iList.jsp?tm_id=2016#%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86">德阳市应急局</option>
+							<option value="http://yjj.luzhou.gov.cn/">泸州市应急局</option>
+							<option value="http://www.zg.gov.cn/zgsrmzf/sajjzfxxg468/pc/list.html?_refluxos=a10">自贡市应急局</option>
+							<option value="http://yjglj.panzhihua.gov.cn/">攀枝花市应急局 </option>
+							<option value="http://yjj.my.gov.cn/">绵阳市应急局 </option>
+							<option value="http://gysyjglj.cngy.gov.cn/">广元市应急局 </option>
+							<option value="http://yjglj.suining.gov.cn/">遂宁市应急局</option>
+							<option value="https://www.neijiang.gov.cn/yjj/zfxxgk/zfxxgkzn/zfxxgk_xxgkzn.shtml">内江市应急局</option>
+							<option value="https://www.leshan.gov.cn/lsswszf/gsgg/92337840/index.html">乐山市应急局</option>
+							<option value="http://www.nanchong.gov.cn/yjglj/">南充市应急局</option>
+							<option value="http://yjglj.yibin.gov.cn/">宜宾市应急局</option>
+							<option value="https://www.guang-an.gov.cn/zfxxgk/zfxxgkzn/pc/list.html?gkfwjg=%E5%B9%BF%E5%AE%89%E5%B8%82%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86%E5%B1%80">广安市应急局</option>
+							<option value="http://yjglj.dazhou.gov.cn/">达州市应急局</option>
+							<option value="http://yjglj.yaan.gov.cn/">雅安市应急局</option>
+							<option value="https://www.ziyang.gov.cn/zysrmzf/bmjgjj/pc/list.html?gkfwjg=%E8%B5%84%E9%98%B3%E5%B8%82%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86%E5%B1%80&cid=1819771618112503808&status=hvzlm">资阳市应急局 </option>
+							<option value="https://www.abazhou.gov.cn/abazhou/c109892/bmxxgk_list.shtml">阿坝州应急局 </option>
+							<option value="http://yjj.gzz.gov.cn/">甘孜州应急局</option>
+							<option value="http://yjglj.lsz.gov.cn/">凉山州应急局</option>  </select>
+
+                </select>
+            </div>
+            <div class="contact">
+                <span>网站声明</span>
+                <span>联系我们</span>
+            </div>
+            <div class="unit">
+                主办单位：四川省应急管理厅
+            </div>
+            <div class="copy">承办单位：四川省应急管理厅宣传动员处 四川省安全科学技术研究院
+            </div>
+            <div class="switch-mode">
+                <span class="switch-mobile">移动端</span>
+                <span class="switch-pc">电脑端</span>
+            </div>
+            <div class="bottom-picture">
+                <a href="http://121.43.68.40/exposure/jiucuo.html?site_code=5100000051&url=http%3A%2F%2Fa.yjt.scaqjg.com%2F"> <img src="/scyjt/xhtml/./img/mobileImg/foot-jiucuo.png" alt="" class="jiucuo"></a>
+               <a href="http://bszs.conac.cn/sitename?method=show&id=09E877C322A76100E053012819AC0C7E"> <img src="/scyjt/xhtml/./img/mobileImg/foot-gov.png" alt="" class="gov"></a>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="footer-container">
+                <span>网站标识码：5100000051 </span>
+               <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=51010402000507"><span>公安备案编号: 51010402000507 </span></a> 
+                <span>蜀ICP备19017581号-1</span>
+            </div>
+        </div>
+                  <div class="cover"  style="top: 0px;position: fixed;">
+    <div class="top">
+        <div class="top-container">
+            <img src="/scyjt/xhtml/./img/mobileImg/logo.png" alt="">
+            <div id="close">×</div>
+        </div>
+    </div>
+    <div class="s-side">
+        <ul>
+            <!--这部分是导航栏信息。-->
+            <li class="s-firstItem first">
+                <!-- <i class="fa fa-home"></i> -->
+                <a href="https://yjt.sc.gov.cn/" class="first-a">
+                    <img src="/scyjt/xhtml/./img/mobileImg/category-news-icon.png" alt="" class="icon">
+                    <span class="first-title">首页</span>
+                </a>
+            </li>
+            <li class="first">
+                <div class="d-firstNav s-firstNav">
+                    <!-- <i class="fa fa-bars"></i> -->
+                    <div class="leftNav">
+                        <img src="/scyjt/xhtml/./img/mobileImg/category-news-icon.png" alt="" class="icon">
+                        <span class="first-title">新闻动态</span>
+                    </div>
+                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                </div>
+                <ul class="d-firstDrop s-firstDrop">
+                    <a href="/scyjt/yaowenzhuanzai/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>要闻转载</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/shengtingdongtai/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>省厅动态</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/shizhoudongtai/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>市州动态</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/meitijujiao/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>媒体聚焦</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/shuanzhisheng/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>蜀安之声</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/tupianbaodao/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>图片报道</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/shipinbobao/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>视频播报</span>
+                        </li>
+                    </a>
+                    <a
+                        href="/scyjt/anquanyinhuanbaoguangtai/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>安全隐患曝光台</span>
+                        </li>
+                    </a>
+                </ul>
+            </li>
+            <li class="first">
+                <div class="d-firstNav s-firstNav">
+                    <!-- <i class="fa fa-bars"></i> -->
+                    <div class="leftNav">
+                        <img src="/scyjt/xhtml/./img/test/org-icon.png" alt="" class="icon">
+                        <span class="first-title">省厅介绍</span>
+                    </div>
+                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                </div>
+                <ul class="d-firstDrop s-firstDrop">
+                    <a href="/scyjt/tinglingdao/leaderlist.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>厅领导</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/jigouzhize/list_jgzz.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>机构职责</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/jiguanchushi/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>机关处室</span>
+                        </li>
+                    </a>
+                    <a href="/scyjt/zhishudanwei/list.shtml">
+                        <li class="s-secondItem">
+                            <span class="circle"></span>
+                            <span>直属单位</span>
+                        </li>
+                    </a>
+                </ul>
+            </li>
+            <li class="first">
+                <div class="d-firstNav s-firstNav" >
+                    <!-- <i class="fa fa-bars"></i> -->
+                    <div class="leftNav">
+                        <img src="/scyjt/xhtml/./img/test/gov-publish-icon.png" alt="" class="icon">
+                        <span class="first-title">信息公开</span>
+                    </div>
+                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                </div>
+                <ul class="d-firstDrop s-firstDrop">
+                    <li>
+                        <div class="d-secondNav s-secondNav" >
+                            <div>
+                                <span class="circle"></span>
+                                <span>政策</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            <li class="s-thirdItem">
+                                <a href=""><span>规范性文件</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/falv/govPublic_list1.shtml"><span>法律法规</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href=""><span>其他文件</span></a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/gongkaizhinan/govInfoPublic2.shtml"> <span>政府信息公开指南</span></a>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/zfxxgkzd/govPublic_list1.shtml"><span>政府信息公开制度</span></a>
+                    </li>
+                    <li>
+                        <div class="d-secondNav s-secondNav" >
+                            <div>
+                                <span class="circle"></span>
+                                <span>法定主动公开内容</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            <a href="https://yjt.sc.gov.cn/scyjt/jigouzhize/list_jgzz.shtml">
+                                <li class="s-thirdItem">
+                                    <span>机关简介</span>
+                                </li>
+                            </a>
+                            <a href="/scyjt/ghxx/govPublic_list1.shtml">
+                                <li class="s-thirdItem">
+                                    <span>规划信息</span>
+                                </li>
+                            </a>
+                            <a href="/scyjt/tongjifenxi/govPublic_list1.shtml">
+                                <li class="s-thirdItem">
+                                    <span>统计信息</span>
+                                </li>
+                            </a>
+                            <li>
+                                <div class="d-fourNav s-fourNav">
+                                    <div >
+                                        <span>行政许可、处罚</span>
+                                    </div>
+                                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                                </div>
+                                <ul class="d-fourDrop s-fourDrop">
+                                   
+                                        <a href="/scyjt/xingzhengxukegongshi/govPublic_list1.shtml"> <li class="s-fourItem">
+                                            <span>行政许可公示</span>
+                                        </li></a>
+                                       <a href="/scyjt/xingzhengchufagongshi/govPublic_list1.shtml"><li class="s-fourItem">
+                                        <span>行政处罚公示</span>
+                                    </li></a>
+                                        
+                                     
+                                </ul>
+                            </li>
+                            <li>
+                                <div class="d-fourNav s-fourNav">
+                                    <div >
+                                        <span>事故及灾害查处</span>
+                                    </div>
+                                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                                </div>
+                                <ul class="d-fourDrop s-fourDrop">
+                                   
+                                        <a href="/scyjt/gpdb/govPublic_list1.shtml"> <li class="s-fourItem">
+                                            <span>挂牌督办</span>
+                                        </li></a>
+                                       <a href="/scyjt/dcbg/govPublic_list1.shtml"><li class="s-fourItem">
+                                        <span>调查报告</span>
+                                    </li></a>
+                                        
+                                     
+                                </ul>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/caizhengyujuesuan/govPublic_list1.shtml"><span>预算决算</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/sfxm/govPublic_list1.shtml"><span>收费项目</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/zfcg/govPublic_list1.shtml"><span>政府采购</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/juecegongkai/govPublic_list1.shtml"><span>应急管理</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/zhongdaminshengxinxi/govPublic_list1.shtml"><span>重大民生信息</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/gongkaizhaolu/govPublic_list1.shtml"><span>招考录用</span></a>
+                            </li>
+                            <li>
+                                <div class="d-fourNav s-fourNav">
+                                    <div >
+                                        <span>其他法定信息</span>
+                                    </div>
+                                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                                </div>
+                                <ul class="d-fourDrop s-fourDrop">
+                                   
+                                        <a href="/scyjt/rddb/govPublic_list1.shtml"> <li class="s-fourItem">
+                                            <span>提案议案</span>
+                                        </li></a>
+                                       <a href="/scyjt/gongshigonggao/govPublic_list1.shtml"><li class="s-fourItem">
+                                        <span>公示公告</span>
+                                    </li></a>
+                                        
+                                     
+                                </ul>
+                            </li>
+                          
+                           
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="d-secondNav s-secondNav" >
+                            <div>
+                                <span class="circle"></span>
+                                <span>政府信息公开年报</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/xxgkgzndbg/govPublic_list1.shtml"><span>政府信息公开工作年度报告</span></a>
+                            </li>
+                           
+                            
+                        </ul>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/ysqgk/govInfoPublic2.shtml"> <span>依申请公开</span></a>
+                    </li>
+                </ul>
+            </li>
+            <li class="first">
+                <div class="d-firstNav s-firstNav" >
+                    <!-- <i class="fa fa-bars"></i> -->
+                    <div class="leftNav">
+                        <img src="/scyjt/xhtml/./img/test/emg-icon.png" alt="" class="icon">
+                        <span class="first-title">应急管理</span>
+                    </div>
+                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                </div>
+                <ul class="d-firstDrop s-firstDrop">
+                   
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/anquanshengchan/list_yjgl.shtml"><span>地方应急</span></a>
+                    </li>
+
+                    <li>
+                        <div class="d-secondNav s-secondNav" target="https://www.baidu.com/">
+                            <div>
+                                <span class="circle"></span>
+                                <span>科普知识</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/shengchananquan/list.shtml"><span>生产安全</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="/scyjt/zhanyikepu/list.shtml"><span>应急科普</span></a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li class="s-firstItem first">
+                <!-- <i class="fa fa-home"></i> -->
+                <img src="/scyjt/xhtml/./img/test/service-icon.png" alt="" class="icon">
+                <a href="http://www.sczwfw.gov.cn/jiq/front/item/bmft_index?deptCode=746916859&areaCode=510000000000"><span class="first-title">办事服务</span></a>
+            </li>
+            <li class="first">
+                <div class="d-firstNav s-firstNav" target="https://www.baidu.com/">
+                    <!-- <i class="fa fa-bars"></i> -->
+                    <div class="leftNav">
+                        <img src="/scyjt/xhtml/./img/test/chat-icon.png" alt="" class="icon">
+                        <span class="first-title">政务互动</span>
+                    </div>
+                    <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                </div>
+                <ul class="d-firstDrop s-firstDrop">
+                    <li>
+                        <div class="d-secondNav s-secondNav" target="https://www.baidu.com/">
+                            <div>
+                                <span class="circle"></span>
+                                <span>互动交流</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            <li class="s-thirdItem">
+                                <a href="https://yjt.sc.gov.cn/scyjt/xxxz/hd_notice.shtml"><span>写信须知</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href="https://yjt.sc.gov.cn/scyjt/xjlb/mail_list.shtml"><span>信件列表</span></a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/zaixianfangtan/list.shtml"><span>在线访谈</span></a>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="/scyjt/chaxunxitong/list.shtml"><span>查询系统</span></a>
+                    </li>
+                    <li class="s-secondItem">
+                        <span class="circle"></span>
+                        <a href="https://www.scanquan.com.cn/#/login"><span>风险评测与承诺公告</span></a>
+                    </li>
+                    <li>
+                        <div class="d-secondNav s-secondNav" >
+                            <div>
+                                <span class="circle"></span>
+                                <span>安全生产诚信体系建设</span>
+                            </div>
+                            <img src="/scyjt/xhtml/./img/mobileImg/arrow-right.svg" alt="" class="arrow">
+                        </div>
+                        <ul class="d-secondDrop s-secondDrop">
+                            <li class="s-thirdItem">
+                                <a href=""><span>法律法规政策</span></a>
+                            </li>
+                            <li class="s-thirdItem">
+                                <a href=""><span>备忘录</span></a>
+                            </li><li class="s-thirdItem">
+                                <a href=""><span>红黑名单</span></a>
+                            </li><li class="s-thirdItem">
+                                <a href=""><span>工作信息</span></a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+            </div>
+      </div>
+    </body>
+    <script src="/scyjt/xhtml/./js/checkPcOrMobile.js">
+    </script>
+</html>

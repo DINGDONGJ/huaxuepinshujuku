@@ -25,21 +25,18 @@
 - 爬虫脚本：`new_db/scrape_to_json.py`
 - 语义索引构建：`new_db/build_semantic_index.py`
 - 法规映射配置：`new_db/regulation_mapping.json`
-- 法规内容索引器：`new_db/regulation_content_indexer.py`
+- 法规内容索引器：`new_db/regulation_library.py`
 - AI 相容性分析：`new_db/ai_analyzer.py`
 
 当前数据资产规模：
 
 - `new_db/msds_json`：2609 个 JSON 文件
 - `database_backup_clean_utf8.sql`：2609 条化学品、2609 条 MSDS 文档、41736 条 MSDS 章节
-- `new_db/化学品法规pdf`：475 个法规 PDF
-- `new_db/化学品法规md`：474 个法规 Markdown
-- `new_db/安全生产条例`：4,736 个 DOC/DOCX 法规原件，独立建立 Word 索引
+- `new_db/条例`：法规原件和配对 Markdown，支持任意层级的子目录
 - `new_db/协议pdf`：3 个协议/声明 PDF
 
 说明：
 
-- 法规 PDF 比法规 Markdown 多 1 个，因此“法规内容索引”并未覆盖全部 PDF。
 - 自动语义回退在普通搜索未命中时触发。首次触发会加载本地模型。
 
 ## 功能概览
@@ -61,19 +58,13 @@
 
 `/api/search` 对多个模糊候选返回 `ambiguous` 和候选列表，需用化学品 ID 确认；未找到数据库匹配时会自动尝试语义搜索，也可通过 `use_semantic: false` 禁用。
 
-法规内容索引继续包含 Markdown/PDF 配对资料，并单独索引 `new_db/安全生产条例` 下的 DOC 和 DOCX。Word 推荐优先匹配 MSDS 第 15 章明确标注“列入”的法规名称和名录主题；同名文件按名称分组，只返回文件名日期较新的一个版本。文件名日期不代表法规已核实现行有效。接口在 Word 法规条目增加 `format` 和 `download_url`，点击条目会下载原文件。
-
 导入和删除接口需设置 `ADMIN_API_KEY`，请求头使用 `X-Admin-Key`。未设置时写接口返回 `503`，页面在首次管理操作时提示输入密钥。
 
 ### 2. 法规匹配
 
-法规匹配分两层：
+服务递归扫描 `new_db/条例` 中的 PDF、DOC 和 DOCX。文件复制完成后，后台自动识别新增、替换和删除的文件，并更新本地索引。
 
-- 配置型匹配：根据 MSDS 第 2、9、11、14、15 章，从 `new_db/regulation_mapping.json` 映射法规
-- 内容型匹配：根据 `new_db/regulation_content_index.json` 的关键词倒排索引补充推荐
-- Word 法规匹配：单独读取 DOC/DOCX 索引，结合 MSDS 第 15 章已列入状态及法规名称匹配
-
-首页“文件库”可以分页检索法规 PDF、DOC、DOCX、名录副本和协议文件。PDF 通过内置查看器预览。DOC/DOCX 在 Windows 上由 WPS 临时转换为 PDF 预览，原件另有下载入口。接口返回文件格式、来源、预览地址和下载地址。
+法规查询依据 MSDS 引用、名录列入状态、CAS、化学品名称和危险类别匹配标题及正文。页面按匹配度平铺文件，同名文件按完整相对路径区分。首页“文件库”提供分页、文件名搜索及格式筛选。PDF 直接预览，Word 在 Windows 上由 WPS 临时转换为 PDF，下载提供原件。
 
 ### 3. 语义搜索
 
@@ -110,9 +101,8 @@
    ├─ semantic_search_engine.py
    ├─ build_semantic_index.py
    ├─ regulation_mapping.json
-   ├─ regulation_content_index.json
-   ├─ 化学品法规pdf/
-   ├─ 化学品法规md/
+   ├─ regulation_library.py
+   ├─ 条例/
    ├─ msds_json/
    ├─ templates/
    └─ 协议pdf/
